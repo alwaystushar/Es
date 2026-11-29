@@ -365,7 +365,9 @@
   margin-bottom: calc((var(--header-height) + var(--header-offset)) * -1);
   background: transparent;
   box-shadow: none;
-  transition: transform var(--duration-normal) var(--ease-standard);
+  transition:
+    transform var(--duration-normal) var(--ease-standard),
+    background-color var(--duration-normal) var(--ease-standard);
 }
 
 .site-header.is-hidden {
@@ -377,8 +379,9 @@
   z-index: calc(var(--z-sticky) + 3);
 }
 
+/* Light sections — solid bar so logo + Menu stay readable over cards/copy */
+.site-header:not(.is-on-dark),
 .site-header.is-menu-open {
-  /* White chrome is applied after the panel starts sliding — not on click. */
   background: #f9fcfb;
 }
 
@@ -672,8 +675,8 @@
 .site-header:not(.is-on-dark) .menu-toggle,
 .site-header.is-menu-open .btn.menu-toggle,
 .site-header.is-menu-open .menu-toggle {
-  border-color: var(--color-border-soft);
-  background: transparent;
+  border-color: #d0e2da;
+  background: #ffffff;
   backdrop-filter: none;
   -webkit-backdrop-filter: none;
   color: var(--color-ink);
@@ -3580,10 +3583,14 @@
   gap: 0.75rem;
   width: min(100%, 41.875rem);
   margin: 0 auto 4rem;
-  padding: 0.25rem 0.25rem 0.25rem 1rem;
+  /* Logical padding so the green submit stays inset in LTR and RTL */
+  padding-block: 0.25rem;
+  padding-inline-start: 1rem;
+  padding-inline-end: 0.25rem;
   border: 0.0625rem solid #dbebe4;
   border-radius: 1rem;
   background: var(--color-white);
+  overflow: hidden;
 }
 
 .home-programs__field {
@@ -3603,6 +3610,13 @@
   font-size: 1rem;
   line-height: 1.4;
   outline: none;
+}
+
+.home-programs__field input::-webkit-search-decoration,
+.home-programs__field input::-webkit-search-cancel-button,
+.home-programs__field input::-webkit-search-results-button,
+.home-programs__field input::-webkit-search-results-decoration {
+  display: none;
 }
 
 .home-programs__field input::placeholder {
@@ -10700,10 +10714,13 @@ a.contact-detail__value:hover {
   background: #ffffff;
   border: 0.0625rem solid #dbebe4;
   border-radius: 1rem;
-  padding: 0.25rem 0.25rem 0.25rem 1rem;
+  padding-block: 0.25rem;
+  padding-inline-start: 1rem;
+  padding-inline-end: 0.25rem;
   gap: 0.5rem;
   box-shadow: none;
   filter: none;
+  overflow: hidden;
 }
 
 .knowledge-page-search__input-group {

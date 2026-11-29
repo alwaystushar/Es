@@ -125,10 +125,12 @@ export function Header() {
       if (open || y < 72) setHidden(false);
       else if (delta > 8) setHidden(true);
       else if (delta < -8) setHidden(false);
-      const probe = (headerRef.current?.getBoundingClientRect().height || 68) * 0.55;
+      const headerH = headerRef.current?.getBoundingClientRect().height || 68;
+      /* Require the dark zone to cover most of the header band — a leftover hero
+         edge under the probe alone was keeping white Menu over light sections. */
       const dark = [...document.querySelectorAll<HTMLElement>("[data-header-tone='light']")].some((zone) => {
         const rect = zone.getBoundingClientRect();
-        return rect.top <= probe && rect.bottom >= probe;
+        return rect.top <= headerH * 0.1 && rect.bottom >= headerH * 0.85;
       });
       if (toneRef.current !== dark) {
         toneRef.current = dark;
