@@ -19,7 +19,9 @@ export function ExpertProfileDetail({ expert }: ExpertProfileDetailProps) {
       <div className="section-container expert-detail__layout">
         <div className="expert-detail__main">
           <div className="expert-detail__about-block">
-            <h2 className="expert-detail__heading">About the Expert</h2>
+            <h2 className="expert-detail__heading">
+              <T>About the Expert</T>
+            </h2>
             <p className="expert-detail__lede">
               <T>{expert.about}</T>
             </p>
@@ -29,7 +31,9 @@ export function ExpertProfileDetail({ expert }: ExpertProfileDetailProps) {
             <article className="expert-panel">
               <div className="expert-panel__head">
                 <Icon src="/assets/icons/expert-grad.svg" />
-                <h3 className="expert-panel__title">Qualifications &amp; Credentials</h3>
+                <h3 className="expert-panel__title">
+                  <T>Qualifications & Credentials</T>
+                </h3>
               </div>
               <div className="expert-panel__rule" aria-hidden="true" />
               <p className="expert-panel__body">
@@ -40,7 +44,9 @@ export function ExpertProfileDetail({ expert }: ExpertProfileDetailProps) {
             <article className="expert-panel">
               <div className="expert-panel__head">
                 <Icon src="/assets/icons/expert-book.svg" />
-                <h3 className="expert-panel__title">Areas of Expertise</h3>
+                <h3 className="expert-panel__title">
+                  <T>Areas of Expertise</T>
+                </h3>
               </div>
               <div className="expert-panel__rule" aria-hidden="true" />
               <ul className="expert-areas" role="list">
@@ -67,7 +73,9 @@ export function ExpertProfileDetail({ expert }: ExpertProfileDetailProps) {
             <div className="expert-programs__top">
               <div className="expert-programs__head">
                 <Icon src="/assets/icons/expert-book.svg" />
-                <h2 className="expert-programs__title">Programs Delivered</h2>
+                <h2 className="expert-programs__title">
+                  <T>Programs Delivered</T>
+                </h2>
               </div>
               <ul className="expert-programs__list" role="list">
                 {expert.programsDelivered.map((program) => (

@@ -11,7 +11,7 @@ import {
 import { CustomSelect } from "@/components/ui/CustomSelect";
 import { Icon } from "@/components/ui/Icon";
 import { RevealLines } from "@/components/animation/RevealLines";
-import { LocalizedImage, T } from "@/i18n/locale";
+import { LocalizedImage, T, tr, useLocale } from "@/i18n/locale";
 
 const PAGE_SIZE = 4;
 
@@ -31,6 +31,7 @@ function subjectForSeminar(slug: string) {
 }
 
 export function SeminarsCatalog() {
+  const { locale } = useLocale();
   const [filter, setFilter] = useState<SeminarFilter>("Upcoming");
   const [subject, setSubject] = useState<(typeof seminarSubjectAreas)[number]>("All Subject Areas");
   const [query, setQuery] = useState("");
@@ -93,7 +94,7 @@ export function SeminarsCatalog() {
                 type="search"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                placeholder="Find your perfect course."
+                placeholder={tr(locale, "Find your perfect course.")}
               />
             </label>
             <CustomSelect
@@ -107,7 +108,7 @@ export function SeminarsCatalog() {
           </div>
         </div>
 
-        <div className="seminars-catalog__filters" role="tablist" aria-label="Seminar filters">
+        <div className="seminars-catalog__filters" role="tablist" aria-label={tr(locale, "Seminar filters")}>
           {seminarFilters.map((item) => (
             <button
               key={item}

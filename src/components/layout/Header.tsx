@@ -282,7 +282,7 @@ export function Header() {
           </Link>
         </div>
 
-        <nav className="desktop-nav" aria-label="Primary">
+        <nav className="desktop-nav" aria-label={tr(locale, "Primary")}>
           <div className="desktop-nav__links">
             {navigation.map((item) => (
               <NavLabel key={item.label} label={item.label} href={item.href} current={isNavActive(pathname, item.href)} />
@@ -324,7 +324,7 @@ export function Header() {
               className={["mobile-nav-panel", open ? "is-interactive" : ""].filter(Boolean).join(" ")}
               aria-hidden={!open}
             >
-              <nav ref={navRef} id="mobile-navigation" className="mobile-nav" aria-label="Mobile">
+              <nav ref={navRef} id="mobile-navigation" className="mobile-nav" aria-label={tr(locale, "Mobile")}>
                 {navigation.map((item) => (
                   <Link
                     key={item.label}

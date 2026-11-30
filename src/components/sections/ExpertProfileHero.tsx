@@ -1,7 +1,6 @@
-import Image from "next/image";
 import Link from "next/link";
 import { Eyebrow } from "@/components/ui/Eyebrow";
-import { T } from "@/i18n/locale";
+import { LocalizedImage, T } from "@/i18n/locale";
 import type { Expert } from "@/data/experts";
 
 type ExpertProfileHeroProps = {
@@ -21,7 +20,7 @@ export function ExpertProfileHero({ expert }: ExpertProfileHeroProps) {
 
       {/* Figma 3047:47533 — portrait 550.79×660.95 @ 97.21, 117.82 */}
       <div className="expert-profile-hero__photo">
-        <Image
+        <LocalizedImage
           src="/assets/images/experts/profile-hero.webp"
           alt={expert.photoAlt}
           fill
@@ -40,7 +39,7 @@ export function ExpertProfileHero({ expert }: ExpertProfileHeroProps) {
             <Eyebrow>ES Learning Experts</Eyebrow>
           </Link>
           <h1 id="expert-profile-name" className="expert-profile-hero__name">
-            {expert.name}
+            <T>{expert.name}</T>
           </h1>
         </div>
         <p className="expert-profile-hero__role">

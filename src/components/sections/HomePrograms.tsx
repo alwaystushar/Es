@@ -13,10 +13,11 @@ import { RevealLines } from "@/components/animation/RevealLines";
 import { useDocumentDirection } from "@/hooks/useDocumentDirection";
 import { useMediaQuery } from "@/hooks/useMediaQuery";
 import { MQ_PHONE } from "@/lib/breakpoints";
-import { T } from "@/i18n/locale";
+import { T, tr, useLocale } from "@/i18n/locale";
 import "swiper/css";
 
 export function HomePrograms() {
+  const { locale } = useLocale();
   const [query, setQuery] = useState("");
   const swiper = useRef<SwiperInstance | null>(null);
   const direction = useDocumentDirection();
@@ -63,10 +64,10 @@ export function HomePrograms() {
               type="search"
               value={query}
               onChange={(event) => setQuery(event.target.value)}
-              placeholder="Find your perfect course."
+              placeholder={tr(locale, "Find your perfect course.")}
             />
           </label>
-          <button type="submit" className="home-programs__search-btn" aria-label="Search programs">
+          <button type="submit" className="home-programs__search-btn" aria-label={tr(locale, "Search programs")}>
             <Icon src="/assets/icons/search.svg" width={24} height={24} />
           </button>
         </form>
@@ -115,7 +116,7 @@ export function HomePrograms() {
                 plain
                 dot="none"
                 className="icon-button"
-                aria-label="Previous program"
+                aria-label={tr(locale, "Previous program")}
                 onClick={() => swiper.current?.slidePrev()}
               >
                 <Icon src="/assets/icons/arrow-a.svg" width={20} height={20} />
@@ -124,7 +125,7 @@ export function HomePrograms() {
                 plain
                 dot="none"
                 className="icon-button icon-button--next"
-                aria-label="Next program"
+                aria-label={tr(locale, "Next program")}
                 onClick={() => swiper.current?.slideNext()}
               >
                 <Icon src="/assets/icons/arrow-a.svg" width={20} height={20} />

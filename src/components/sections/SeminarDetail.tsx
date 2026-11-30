@@ -192,7 +192,7 @@ export function SeminarDetail({ seminar }: SeminarDetailProps) {
             </div>
           </div>
 
-          <aside className="seminar-register-card" aria-label="Register to attend">
+          <aside className="seminar-register-card" aria-label={tr(locale, "Register to attend")}>
             <h2 className="seminar-register-card__title">
               <T>Register to Attend</T>
             </h2>

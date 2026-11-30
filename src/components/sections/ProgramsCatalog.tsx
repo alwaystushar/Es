@@ -9,7 +9,7 @@ import { Eyebrow } from "@/components/ui/Eyebrow";
 import { Icon } from "@/components/ui/Icon";
 import { ProgramListCard } from "@/components/ui/ProgramListCard";
 import { RevealLines } from "@/components/animation/RevealLines";
-import { T } from "@/i18n/locale";
+import { T, tr, useLocale } from "@/i18n/locale";
 import { useDocumentDirection } from "@/hooks/useDocumentDirection";
 import { useMediaQuery } from "@/hooks/useMediaQuery";
 import { MQ_PHONE } from "@/lib/breakpoints";
@@ -21,6 +21,7 @@ const subjectOptions = programSubjectAreas.map((label) => ({
 }));
 
 export function ProgramsCatalog() {
+  const { locale } = useLocale();
   const [filter, setFilter] = useState<(typeof programFilters)[number]>("All Programs");
   const [subject, setSubject] = useState<(typeof programSubjectAreas)[number]>("All Subject Areas");
   const [query, setQuery] = useState("");
@@ -81,7 +82,7 @@ export function ProgramsCatalog() {
               type="search"
               value={query}
               onChange={(event) => setQuery(event.target.value)}
-              placeholder="Find your perfect course."
+              placeholder={tr(locale, "Find your perfect course.")}
             />
           </label>
           <CustomSelect
@@ -95,7 +96,7 @@ export function ProgramsCatalog() {
         </div>
 
         {isPhone ? (
-          <div className="programs-catalog__filters-track" role="tablist" aria-label="Program filters">
+          <div className="programs-catalog__filters-track" role="tablist" aria-label={tr(locale, "Program filters")}>
             <Swiper
               key={direction}
               className="programs-catalog-filters-swiper"
@@ -120,7 +121,7 @@ export function ProgramsCatalog() {
             </Swiper>
           </div>
         ) : (
-          <div className="programs-catalog__filters" role="tablist" aria-label="Program filters">
+          <div className="programs-catalog__filters" role="tablist" aria-label={tr(locale, "Program filters")}>
             {filterChips}
           </div>
         )}

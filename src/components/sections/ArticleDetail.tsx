@@ -1,3 +1,5 @@
+"use client";
+
 import Link from "next/link";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { Button } from "@/components/ui/Button";
@@ -5,7 +7,7 @@ import { RevealLines } from "@/components/animation/RevealLines";
 import { RevealImage } from "@/components/animation/RevealImage";
 import { Journey } from "@/components/sections/Journey";
 import { ArticleShare } from "@/components/sections/ArticleShare";
-import { LocalizedImage, T } from "@/i18n/locale";
+import { LocalizedImage, T, tr, useLocale } from "@/i18n/locale";
 import type { KnowledgeArticle } from "@/data/knowledge";
 
 type ArticleDetailProps = {
@@ -18,6 +20,7 @@ function publishedText(article: KnowledgeArticle) {
 }
 
 export function ArticleDetail({ article, related }: ArticleDetailProps) {
+  const { locale } = useLocale();
   const heroImage = article.heroImage ?? article.image;
   const sections = article.sections ?? [];
   const bodyFallback = article.body.split("\n\n").filter(Boolean);
@@ -88,7 +91,7 @@ export function ArticleDetail({ article, related }: ArticleDetailProps) {
         </div>
       </section>
 
-      <section className="article-body" aria-label="Article">
+      <section className="article-body" aria-label={tr(locale, "Article")}>
         <div className="section-container article-body__grid">
           <aside className="article-sidebar">
             {article.contentType ? (

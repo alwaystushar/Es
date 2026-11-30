@@ -75,41 +75,41 @@ export function ContactPageSection() {
               </span>
               <select name="audience" defaultValue="">
                 <option value="" disabled>
-                  Select: Individual / Professional or Organization
+                  {tr(locale, "Select: Individual / Professional or Organization")}
                 </option>
-                <option value="individual">Individual / Professional</option>
-                <option value="organization">Organization</option>
+                <option value="individual">{tr(locale, "Individual / Professional")}</option>
+                <option value="organization">{tr(locale, "Organization")}</option>
               </select>
             </label>
             <label className="field">
               <span>
                 <T>Full name</T>
               </span>
-              <input name="name" autoComplete="name" placeholder="Enter your full name" required />
+              <input name="name" autoComplete="name" placeholder={tr(locale, "Enter your full name")} required />
             </label>
             <label className="field">
               <span>
                 <T>Email address</T>
               </span>
-              <input name="email" type="email" autoComplete="email" placeholder="Enter your email address" required />
+              <input name="email" type="email" autoComplete="email" placeholder={tr(locale, "Enter your email address")} required />
             </label>
             <label className="field">
               <span>
                 <T>Mobile number</T>
               </span>
-              <input name="mobile" type="tel" autoComplete="tel" placeholder="Enter your mobile number" required />
+              <input name="mobile" type="tel" autoComplete="tel" placeholder={tr(locale, "Enter your mobile number")} required />
             </label>
             <label className="field">
               <span>
                 <T>Organization (Optional)</T>
               </span>
-              <input name="organization" autoComplete="organization" placeholder="Enter your organization" />
+              <input name="organization" autoComplete="organization" placeholder={tr(locale, "Enter your organization")} />
             </label>
             <label className="field">
               <span>
                 <T>How can we help?</T>
               </span>
-              <textarea name="message" placeholder="Describe your enquiry or requirements" required />
+              <textarea name="message" placeholder={tr(locale, "Describe your enquiry or requirements")} required />
             </label>
             {error ? <p className="form-error">{tr(locale, error)}</p> : null}
             {sent ? (

@@ -115,8 +115,7 @@
 }
 
 html {
-  /* Floor rem on narrow viewports so 1vw desktop scaling stays readable on phone */
-  font-size: clamp(14px, 1vw, 19.2px) !important;
+  font-size: 1vw !important;
   scroll-behavior: auto;
   -webkit-text-size-adjust: none;
   scrollbar-width: none;
@@ -138,7 +137,7 @@ body {
   background: var(--color-background);
   color: var(--color-ink);
   font-family: var(--font-primary);
-  font-size: clamp(14px, 1vw, 19.2px) !important;
+  font-size: 1vw !important;
   font-weight: var(--font-weight-regular);
   line-height: var(--line-height-heading);
   letter-spacing: var(--letter-spacing-normal);

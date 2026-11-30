@@ -19,7 +19,7 @@ export function ContactHero() {
       <div className="section-container contact-hero__layout">
         <Eyebrow>Contact</Eyebrow>
         <RevealLines id="contact-hero-title" as="h1" className="contact-hero__title" playOnMount>
-          Let&apos;s start learning something together
+          Let's start learning something together
         </RevealLines>
         <div className="contact-hero__action">
           <Button variant="solid" href="/signin">

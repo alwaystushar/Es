@@ -69,7 +69,9 @@ export function ProgramDetailHero({
               <span className="program-detail-hero__score">{rating}</span>
               <Stars />
               <span className="review-dot program-detail-hero__dot" aria-hidden="true" />
-              <span className="program-detail-hero__review-count">({reviews})</span>
+              <span className="program-detail-hero__review-count">
+                (<T>{reviews}</T>)
+              </span>
             </div>
           )}
         </div>
@@ -78,7 +80,9 @@ export function ProgramDetailHero({
           {trainerName ? (
             <div className="program-detail-meta-item">
               <Icon src="/assets/icons/program-detail/meta-person.svg" width={16} height={16} />
-              <span>{trainerName}</span>
+              <span>
+                <T>{trainerName}</T>
+              </span>
             </div>
           ) : null}
           <div className="program-detail-meta-item">
@@ -89,7 +93,9 @@ export function ProgramDetailHero({
           </div>
           <div className="program-detail-meta-item">
             <Icon src="/assets/icons/program-detail/meta-clock.svg" width={16} height={16} />
-            <span>4 Pm</span>
+            <span>
+              <T>4 Pm</T>
+            </span>
           </div>
           <div className="program-detail-meta-item">
             <Icon src="/assets/icons/program-detail/meta-globe.svg" width={16} height={16} />

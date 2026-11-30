@@ -1,8 +1,10 @@
+"use client";
+
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { RevealLines } from "@/components/animation/RevealLines";
 import { ContactPageForm } from "@/components/forms/ContactPageForm";
 import { siteConfig } from "@/config/site";
-import { T } from "@/i18n/locale";
+import { T, tr, useLocale } from "@/i18n/locale";
 
 function ContactIcon({ src }: { src: string }) {
   return (
@@ -12,15 +14,16 @@ function ContactIcon({ src }: { src: string }) {
 }
 
 export function ContactSection() {
+  const { locale } = useLocale();
   return (
-    <section className="contact-section" aria-label="Contact information and form">
+    <section className="contact-section" aria-label={tr(locale, "Contact information and form")}>
       <div className="section-container">
         <div className="contact-section__layout">
           <div className="contact-section__info">
             <div className="contact-section__heading-block">
               <Eyebrow>Get in touch</Eyebrow>
               <RevealLines as="h2" className="contact-section__heading">
-                Let&apos;s begin with one conversation
+                Let's begin with one conversation
               </RevealLines>
             </div>
 

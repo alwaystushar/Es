@@ -1,8 +1,7 @@
-import Image from "next/image";
 import Link from "next/link";
 import { Button } from "@/components/ui/Button";
 import { RevealLines } from "@/components/animation/RevealLines";
-import { T } from "@/i18n/locale";
+import { LocalizedImage, T } from "@/i18n/locale";
 import type { Expert } from "@/data/experts";
 
 type ExpertGridProps = {
@@ -40,7 +39,7 @@ export function ExpertGrid({ experts }: ExpertGridProps) {
                     />
                   ) : null}
                   <div className={`expert-card__photo expert-card__photo--${index + 1}`}>
-                    <Image
+                    <LocalizedImage
                       src={expert.photo}
                       alt={expert.photoAlt}
                       fill

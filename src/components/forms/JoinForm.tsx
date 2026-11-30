@@ -103,7 +103,7 @@ export function JoinForm() {
                       autoComplete="username"
                       value={username}
                       onChange={(e) => setUsername(e.target.value)}
-                      placeholder="username"
+                      placeholder={tr(locale, "username")}
                       required
                     />
                     {usernameOk ? (

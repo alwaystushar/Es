@@ -7,7 +7,7 @@ import { Eyebrow } from "@/components/ui/Eyebrow";
 import { FieldWash } from "@/components/ui/FieldWash";
 import { Stars } from "@/components/ui/Stars";
 import { RevealLines } from "@/components/animation/RevealLines";
-import { LocalizedImage, T } from "@/i18n/locale";
+import { LocalizedImage, T, tr, useLocale } from "@/i18n/locale";
 
 type Program = (typeof programCatalog)[number];
 
@@ -25,6 +25,7 @@ type ProgramDetailProps = {
 };
 
 export function ProgramDetail({ program }: ProgramDetailProps) {
+  const { locale } = useLocale();
   const [tab, setTab] = useState<(typeof tabs)[number]>("Overview");
 
   return (
@@ -154,9 +155,9 @@ export function ProgramDetail({ program }: ProgramDetailProps) {
               </span>
               <select defaultValue="">
                 <option value="" disabled>
-                  Select Date
+                  {tr(locale, "Select Date")}
                 </option>
-                <option>Coming soon</option>
+                <option>{tr(locale, "Coming soon")}</option>
               </select>
             </label>
             <label className="field">
@@ -165,10 +166,10 @@ export function ProgramDetail({ program }: ProgramDetailProps) {
               </span>
               <select defaultValue="">
                 <option value="" disabled>
-                  Select Location
+                  {tr(locale, "Select Location")}
                 </option>
-                <option>Riyadh</option>
-                <option>Online</option>
+                <option>{tr(locale, "Riyadh")}</option>
+                <option>{tr(locale, "Online")}</option>
               </select>
             </label>
             <Button href={`/register?program=${encodeURIComponent(program.slug)}`}>Register Now</Button>

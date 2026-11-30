@@ -1,11 +1,10 @@
 "use client";
 
 import { useState } from "react";
-import Image from "next/image";
 import { Button } from "@/components/ui/Button";
 import { CustomSelect } from "@/components/ui/CustomSelect";
 import { Icon } from "@/components/ui/Icon";
-import { T } from "@/i18n/locale";
+import { LocalizedImage, T, tr, useLocale } from "@/i18n/locale";
 import { faqItems } from "@/data/contact";
 import type { Expert } from "@/data/experts";
 
@@ -102,6 +101,7 @@ function TabEyebrow({ children }: { children: string }) {
 }
 
 export function ProgramDetailTabs({ slug, price, compareAt, expert }: ProgramDetailTabsProps) {
+  const { locale } = useLocale();
   const [activeTab, setActiveTab] = useState<TabId>("overview");
   const [openFaq, setOpenFaq] = useState<string>(faqItems[0].id);
   const [sessionDate, setSessionDate] = useState("");
@@ -113,7 +113,7 @@ export function ProgramDetailTabs({ slug, price, compareAt, expert }: ProgramDet
     <div className="program-tabs-section">
       <div className="program-tabs-nav">
         <div className="section-container">
-          <div className="program-tabs-bar" role="tablist" aria-label="Program sections">
+          <div className="program-tabs-bar" role="tablist" aria-label={tr(locale, "Program sections")}>
             {tabs.map((tab) => (
               <button
                 key={tab.id}
@@ -133,7 +133,11 @@ export function ProgramDetailTabs({ slug, price, compareAt, expert }: ProgramDet
       <div className="section-container">
         <div className="program-tabs-layout">
           <div className="program-tabs-main">
-            <div className="program-tab-panel" role="tabpanel" aria-label={tabs.find((t) => t.id === activeTab)?.label}>
+            <div
+              className="program-tab-panel"
+              role="tabpanel"
+              aria-label={tr(locale, tabs.find((t) => t.id === activeTab)?.label ?? "Overview")}
+            >
               {activeTab === "overview" && (
                 <div className="program-tab-overview">
                   <div className="program-tab-panel__intro">
@@ -223,7 +227,7 @@ export function ProgramDetailTabs({ slug, price, compareAt, expert }: ProgramDet
                   </div>
                   <div className="program-trainer-card">
                     <div className="program-trainer-card__photo">
-                      <Image
+                      <LocalizedImage
                         src={expert.photo}
                         alt={expert.photoAlt}
                         fill
@@ -232,7 +236,9 @@ export function ProgramDetailTabs({ slug, price, compareAt, expert }: ProgramDet
                       />
                     </div>
                     <div className="program-trainer-card__info">
-                      <h3 className="program-trainer-card__name">{expert.name}</h3>
+                      <h3 className="program-trainer-card__name">
+                        <T>{expert.name}</T>
+                      </h3>
                       <p className="program-trainer-card__role">
                         <T>{expert.role}</T>
                       </p>
@@ -311,7 +317,11 @@ export function ProgramDetailTabs({ slug, price, compareAt, expert }: ProgramDet
                       <div key={review.author} className="program-review-card">
                         <div className="program-review-card__meta">
                           <strong className="program-review-card__author">{review.author}</strong>
-                          <span className="stars stars--small" role="img" aria-label={`${review.rating} out of 5 stars`}>
+                          <span
+                            className="stars stars--small"
+                            role="img"
+                            aria-label={`${review.rating} ${tr(locale, "out of 5 stars")}`}
+                          >
                             {Array.from({ length: review.rating }, (_, i) => (
                               <img key={i} src="/assets/icons/program-detail/star.svg" alt="" width={12} height={12} />
                             ))}
@@ -353,7 +363,7 @@ export function ProgramDetailTabs({ slug, price, compareAt, expert }: ProgramDet
             </div>
           </div>
 
-          <aside className="program-register-sidebar" aria-label="Register for this program">
+          <aside className="program-register-sidebar" aria-label={tr(locale, "Register for this program")}>
             <div className="program-register-card">
               <div className="program-register-card__header">
                 <p className="program-register-card__label">
