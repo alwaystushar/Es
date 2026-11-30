@@ -9507,6 +9507,12 @@ a.contact-detail__value:hover {
   border-radius: 0.75rem;
 }
 
+.program-outline-item__body {
+  flex: 1;
+  min-width: 0;
+  text-align: start;
+}
+
 .program-outline-item__title {
   display: block;
   margin-bottom: 0.3125rem;
@@ -9514,6 +9520,7 @@ a.contact-detail__value:hover {
   font-size: 1.25rem;
   font-weight: 400;
   line-height: 1.6;
+  text-align: start;
 }
 
 .program-outline-item__desc {
@@ -9521,6 +9528,7 @@ a.contact-detail__value:hover {
   color: #818f87;
   font-size: 1rem;
   line-height: 1.5;
+  text-align: start;
 }
 
 .program-outline-item__step {
@@ -9531,6 +9539,8 @@ a.contact-detail__value:hover {
   font-weight: 400;
   line-height: 1.1;
   text-align: end;
+  direction: ltr;
+  unicode-bidi: isolate;
 }
 
 /* Trainer tab */

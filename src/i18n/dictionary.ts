@@ -780,4 +780,23 @@ export const dictionary: Record<string, string> = {
   "Please select how you are contacting us.": "يرجى اختيار صفة التواصل معنا.",
   "Please describe how we can help (at least 10 characters).": "يرجى وصف كيف يمكننا مساعدتك (١٠ أحرف على الأقل).",
   "If you bring practical and training experience in one of our specialist areas, we'd be pleased to hear from you.": "إذا كانت لديك خبرة عملية وتدريبية في أحد مجالاتنا المتخصصة، يسعدنا التواصل معك.",
+  /* —— program outline / reviews —— */
+  "BPM Foundations": "أساسيات إدارة عمليات الأعمال",
+  "Core BPM concepts, process types and how processes contribute to organizational performance.": "مفاهيم إدارة العمليات الأساسية وأنواع العمليات وكيف تسهم في أداء المؤسسة.",
+  "Understanding the Current Process": "فهم العملية الحالية",
+  "Assess the current state, collect information and identify gaps and opportunities.": "قيّم الوضع الحالي، واجمع المعلومات، وحدد الفجوات والفرص.",
+  "Process Analysis": "تحليل العمليات",
+  "Use data and structured techniques to find root causes and opportunities for improvement.": "استخدم البيانات والأساليب المنظمة لإيجاد الأسباب الجذرية وفرص التحسين.",
+  "Process Redesign": "إعادة تصميم العمليات",
+  "Design future-state processes and develop a roadmap for implementation.": "صمّم عمليات الحالة المستقبلية وضع خارطة طريق للتنفيذ.",
+  "Recommendations & Implementation": "التوصيات والتنفيذ",
+  "Prepare recommendations and an implementation plan, applying the learning through the final project.": "أعد التوصيات وخطة التنفيذ، وطبّق ما تعلمته عبر المشروع النهائي.",
+  "Highly practical program. I applied the frameworks directly in my next project.": "برنامج عملي جدًا. طبّقت الأطر مباشرة في مشروعي التالي.",
+  "Imran brings the content to life with real-world examples. Excellent trainer.": "يُحيي عمران المحتوى بأمثلة من الواقع. مدرب ممتاز.",
+  "Solid content and well-structured delivery. I would recommend this to any process professional.": "محتوى قوي وتقديم منظم. أنصح به أي محترف في العمليات.",
+  /* —— overview bullets —— */
+  "Understand the current process and identify gaps.": "افهم العملية الحالية وحدد الفجوات.",
+  "Redesign processes and create an implementable To-Be model.": "أعد تصميم العمليات وأنشئ نموذجًا مستقبليًا قابلًا للتنفيذ.",
+  "Build recommendations and an actionable implementation plan.": "ابنِ توصيات وخطة تنفيذ قابلة للتطبيق.",
+  "Complete an applied project and prepare for the BPT-PS exam.": "أكمل مشروعًا تطبيقيًا واستعد لامتحان BPT-PS.",
 };
