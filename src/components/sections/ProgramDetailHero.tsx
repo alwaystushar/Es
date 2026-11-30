@@ -69,9 +69,11 @@ export function ProgramDetailHero({
               <span className="program-detail-hero__score">{rating}</span>
               <Stars />
               <span className="review-dot program-detail-hero__dot" aria-hidden="true" />
-              <span className="program-detail-hero__review-count">
-                (<T>{reviews}</T>)
-              </span>
+              {reviews ? (
+                <span className="program-detail-hero__review-count">
+                  (<T>{reviews}</T>)
+                </span>
+              ) : null}
             </div>
           )}
         </div>
