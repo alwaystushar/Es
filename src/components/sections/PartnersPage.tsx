@@ -4,6 +4,15 @@ import { RevealLines } from "@/components/animation/RevealLines";
 import { LocalizedImage, T } from "@/i18n/locale";
 import { partnerBodies, partnersPageHero } from "@/data/partners-page";
 
+const partnerClientLogos = [
+  { name: "Aramco", src: "/assets/logos/clients/strip-1-aramco.webp", width: 270, height: 204 },
+  { name: "Saudi Customs", src: "/assets/logos/clients/strip-2-saudi-customs.webp", width: 353, height: 204 },
+  { name: "SABIC", src: "/assets/logos/clients/strip-3-sabic.webp", width: 195, height: 204 },
+  { name: "SCHS", src: "/assets/logos/clients/strip-4-schs.webp", width: 309, height: 204 },
+  { name: "Bank Albilad", src: "/assets/logos/clients/strip-5-bank-albilad.webp", width: 274, height: 204 },
+  { name: "MHRSD", src: "/assets/logos/clients/strip-6-mhrsd.webp", width: 219, height: 204 },
+] as const;
+
 function PartnerClientStrip() {
   return (
     <div className="partners-row__logos">
@@ -14,6 +23,18 @@ function PartnerClientStrip() {
         height={204}
         className="partners-row__strip"
       />
+      <div className="partners-row__mobile-grid">
+        {partnerClientLogos.map((logo) => (
+          <LocalizedImage
+            key={logo.name}
+            src={logo.src}
+            alt={logo.name}
+            width={logo.width}
+            height={logo.height}
+            className="partners-row__mobile-logo"
+          />
+        ))}
+      </div>
     </div>
   );
 }

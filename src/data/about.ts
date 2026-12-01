@@ -79,26 +79,26 @@ export const aboutExperts = [
   {
     name: "Imran Al-Mikhlafi",
     role: "Certified business process management expert",
-    image: "/assets/images/experts/expert-about-1.webp",
-    imagePosition: { x: "50%", y: "50%", offsetX: "0px", offsetY: "2.25rem" },
+    image: "/assets/images/experts/card-1.webp",
+    imagePosition: { x: "50%", y: "18%", offsetX: "0px", offsetY: "0px" },
   },
   {
     name: "Imran Al-Mikhlafi",
     role: "Certified business process management expert",
     image: "/assets/images/experts/expert-2.webp",
-    imagePosition: { x: "50%", y: "14%", offsetX: "0px", offsetY: "0px" },
-  },
-  {
-    name: "Imran Al-Mikhlafi",
-    role: "Certified business process management expert",
-    image: "/assets/images/experts/expert-3.webp",
     imagePosition: { x: "50%", y: "12%", offsetX: "0px", offsetY: "0px" },
   },
   {
     name: "Imran Al-Mikhlafi",
     role: "Certified business process management expert",
-    image: "/assets/images/experts/expert-about-4.webp",
-    imagePosition: { x: "50%", y: "14%", offsetX: "0px", offsetY: "0px" },
+    image: "/assets/images/experts/expert-3.webp",
+    imagePosition: { x: "50%", y: "10%", offsetX: "0px", offsetY: "0px" },
+  },
+  {
+    name: "Imran Al-Mikhlafi",
+    role: "Certified business process management expert",
+    image: "/assets/images/experts/card-4.webp",
+    imagePosition: { x: "48%", y: "22%", offsetX: "0px", offsetY: "0px" },
   },
 ] as const;
 

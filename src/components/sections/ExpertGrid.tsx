@@ -72,7 +72,7 @@ export function ExpertGrid({ experts }: ExpertGridProps) {
 
         <div className="expert-grid__action">
           <Button variant="solid" href="/programs">
-            Load More Programs
+            Load More
           </Button>
         </div>
       </div>

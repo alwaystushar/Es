@@ -4,6 +4,7 @@ import { useEffect, useRef, useState, type CSSProperties } from "react";
 import type { Swiper as SwiperInstance } from "swiper";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { aboutExperts } from "@/data/about";
+import Link from "next/link";
 import { Button } from "@/components/ui/Button";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { RevealLines } from "@/components/animation/RevealLines";
@@ -65,12 +66,21 @@ function ExpertCard({
       <div className="about-expert__panel" aria-hidden={open === false}>
         <span className="about-expert__dots" aria-hidden="true" />
         <div className="about-expert__copy">
-          <h3>
-            <T>{expert.name}</T>
-          </h3>
-          <p>
-            <T>{expert.role}</T>
-          </p>
+          <div className="about-expert__identity">
+            <h3>
+              <T>{expert.name}</T>
+            </h3>
+            <p>
+              <T>{expert.role}</T>
+            </p>
+          </div>
+          <Link
+            href="/experts/imran-al-mikhlafi"
+            className="about-expert__profile"
+            onClick={(event) => event.stopPropagation()}
+          >
+            <T>View Profile</T>
+          </Link>
         </div>
       </div>
     </article>
@@ -102,13 +112,11 @@ export function AboutExperts() {
   return (
     <section className="about-experts" aria-labelledby="about-experts-title">
       <div className="section-container">
-        <div className="about-experts__intro">
-          <div>
-            <Eyebrow>Our Experts</Eyebrow>
-            <RevealLines id="about-experts-title" as="h2" className="about-experts__title">
-              Real world expertise that shapes learning
-            </RevealLines>
-          </div>
+        <div className="about-experts__intro section-intro">
+          <Eyebrow>Our Experts</Eyebrow>
+          <RevealLines id="about-experts-title" as="h2" className="about-experts__title">
+            Real world expertise that shapes learning
+          </RevealLines>
           <p className="about-experts__lede">
             <T>We work with subject-matter experts and practitioners who combine professional knowledge with hands-on experience.</T>
           </p>

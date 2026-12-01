@@ -480,6 +480,7 @@ export const dictionary: Record<string, string> = {
   "5 days": "٥ أيام",
   Fees: "الرسوم",
   "View Program": "عرض البرنامج",
+  "Load More": "تحميل المزيد",
   "Load More Programs": "تحميل المزيد من البرامج",
   "Looking for training for your team?": "تبحث عن تدريب لفريقك؟",
   "We can tailor learning objectives, content and activities to your organization's needs and target audience.":

@@ -109,7 +109,7 @@ export function ProgramAreas({
   return (
     <section className="areas" id="areas" aria-labelledby="areas-title" ref={section}>
       <div className="section-container">
-        <div className="areas__heading">
+        <div className="areas__heading section-intro">
           <Eyebrow>{eyebrow}</Eyebrow>
           <div className="areas__split">
             {titleLines ? (

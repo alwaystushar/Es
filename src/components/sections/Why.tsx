@@ -138,7 +138,7 @@ export function Why({
     <section className="why" aria-labelledby="why-title">
       <FieldWash />
       <div className="section-container">
-        <div className="why__intro">
+        <div className="why__intro section-intro">
           <Eyebrow>{eyebrow}</Eyebrow>
           <RevealLines id="why-title" as="h2" className="section-title">
             {title}

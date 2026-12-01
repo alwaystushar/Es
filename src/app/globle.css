@@ -6,7 +6,7 @@
   --font-size-2xs: 0.75rem;
   --font-size-xs: 0.875rem;
   --font-size-sm: 0.9375rem;
-  --font-size-base: 1vw;
+  --font-size-base: 1rem;
   --font-size-md: 1.125rem;
   --font-size-lg: 1.25rem;
   --font-size-xl: 1.5rem;
@@ -123,6 +123,21 @@ html {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
+}
+
+/*
+ * Phones/tablets: keep rem readable. Use a px breakpoint so this still applies
+ * even when root rem is 1vw (rem-based max-width MQs can miss on narrow screens).
+ * Value stays vw-tied on phones (~16px at 390px) and caps at 16px on tablets.
+ */
+@media (max-width: 1152px) {
+  html {
+    font-size: min(16px, 4.1025641026vw) !important;
+  }
+
+  body {
+    font-size: min(16px, 4.1025641026vw) !important;
+  }
 }
 
 html.lenis,

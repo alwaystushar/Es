@@ -44,7 +44,7 @@ export function HomePrograms() {
     <section className="home-programs" id="programs" aria-labelledby="home-programs-title">
       <FieldWash />
       <div className="section-container">
-        <div className="home-programs__intro">
+        <div className="home-programs__intro section-intro">
           <Eyebrow>Featured Programs</Eyebrow>
           <RevealLines id="home-programs-title" as="h2" className="home-programs__title">
             Find your next program
