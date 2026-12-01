@@ -4065,11 +4065,14 @@
 .site-footer__contact {
   display: flex;
   flex-direction: column;
+  align-items: flex-start;
   gap: 0.5rem; /* 8 between phone/email */
   min-width: 12rem;
 }
 
 .site-footer__contact > a {
+  width: max-content;
+  max-width: 100%;
   color: #1b2a22;
   opacity: 0.75;
   font-size: 1.25rem;

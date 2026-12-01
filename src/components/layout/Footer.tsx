@@ -58,7 +58,7 @@ export function Footer() {
             </nav>
 
             <div className="site-footer__contact">
-              <a href={siteConfig.phoneHref}>{siteConfig.phone.replace(/\s/g, "")}</a>
+              <a href={siteConfig.phoneHref}>{siteConfig.phone}</a>
               <a href={siteConfig.emailHref}>{siteConfig.email}</a>
               <div className="socials">
                 {socials.map((item) => (
