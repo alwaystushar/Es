@@ -224,8 +224,8 @@ function t(s){return LANG==='ar'&&AR[s]!==undefined?AR[s].replace(/ES Learning/g
 var DEF={p:{n:'',e:'example@email.com',m:'',em:'',j:''},notes:[{t:'Your program registration has been confirmed.',w:'2 hours ago',r:0},{t:'Attendance information or the meeting link will appear once confirmed.',w:'Yesterday',r:0}],tix:[]};
 try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
 if(!S||!S.p)S=JSON.parse(JSON.stringify(DEF));
-LANG=S.lang==='ar'?'ar':'en';
-function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+var q=(location.search.match(/[?&]lang=(ar|en)\b/)||[])[1];var site=null;try{site=localStorage.getItem('es-locale')}catch(e){}LANG=(q==='ar'||q==='en')?q:(site==='ar'||site==='en')?site:(S.lang==='ar'?'ar':'en');S.lang=LANG;
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}save();
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 var R={home:'Learner Dashboard',programs:'My Programs',schedule:'Schedule & Attendance',payments:'Payments & Invoices',exams:'Exams & Certificates',profile:'My Profile',help:'Help'};
 var sd=$('#side'),ts=$('#toast'),tm,last;
@@ -277,7 +277,7 @@ function cal(){$$('[data-cal]').forEach(function(a){a.href='https://calendar.goo
 function apply(){var ar=LANG==='ar',h=document.documentElement;h.lang=ar?'ar':'en';h.dir=ar?'rtl':'ltr';
  $('#lbt').textContent=ar?'English':'العربية';stat();closeM();$$('.err:not(#pferr)').forEach(function(e){e.remove()});$('#pferr').hidden=true;$$('.bad').forEach(function(e){e.classList.remove('bad')});
  prof();notes();tix();titles();cal()}
-$('#lang').onclick=function(){LANG=LANG==='ar'?'en':'ar';S.lang=LANG;save();apply();toast(LANG==='ar'?'تم التبديل إلى العربية':'Switched to English')};
+$('#lang').onclick=function(){LANG=LANG==='ar'?'en':'ar';S.lang=LANG;try{localStorage.setItem('es-locale',LANG)}catch(e){}save();apply();toast(LANG==='ar'?'تم التبديل إلى العربية':'Switched to English')};
 document.addEventListener('click',function(e){var x,tg=e.target;
  if(x=tg.closest('[data-m]')){e.preventDefault();M[x.dataset.m]()}
  else if(x=tg.closest('[data-do]')){var a=x.dataset.do;if(a==='close')closeM();else if(a==='out'){closeM();setTimeout(function(){$('#outs').hidden=false},RM?0:220)}else if(a==='in'){$('#outs').hidden=true;location.hash='#home';toast(t('Welcome back'))}}

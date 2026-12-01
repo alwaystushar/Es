@@ -21,8 +21,8 @@ export function SignInForm() {
     }
 
     setError("");
-    /* Demo auth — any credentials open the learner portal */
-    window.location.assign("/portal/index.html");
+    /* Demo auth — any credentials open the learner portal in the site locale */
+    window.location.assign(`/portal/index.html?lang=${locale === "ar" ? "ar" : "en"}`);
   };
 
   return (
