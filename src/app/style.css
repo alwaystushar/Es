@@ -7248,7 +7248,12 @@
   }
 
   .areas__title-line {
+    display: inline;
     white-space: normal;
+  }
+
+  .areas__title-line + .areas__title-line::before {
+    content: " ";
   }
 
   /* Figma 3129:72140 — cards, 12px gutters, tighter media/type */
