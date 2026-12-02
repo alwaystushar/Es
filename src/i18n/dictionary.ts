@@ -580,6 +580,8 @@ export const dictionary: Record<string, string> = {
   "Next seminar": "الندوة التالية",
   "Previous reason": "السبب السابق",
   "Next reason": "السبب التالي",
+  "Previous foundation": "الركيزة السابقة",
+  "Next foundation": "الركيزة التالية",
   "Frequently Asked Questions": "الأسئلة الشائعة",
   "Get in touch": "تواصل معنا",
   "Full name": "الاسم الكامل",
