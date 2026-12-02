@@ -35,8 +35,8 @@ export function ExpertsHero() {
             </p>
           </div>
           <div className="experts-hero__actions">
-            <Button variant="white" href="/programs">
-              Explore Programs
+            <Button variant="white" href="#trainers">
+              View Trainers
             </Button>
           </div>
         </div>

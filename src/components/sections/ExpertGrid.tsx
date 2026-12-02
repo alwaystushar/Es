@@ -10,7 +10,7 @@ type ExpertGridProps = {
 
 export function ExpertGrid({ experts }: ExpertGridProps) {
   return (
-    <section className="expert-grid" aria-labelledby="expert-grid-title">
+    <section id="trainers" className="expert-grid" aria-labelledby="expert-grid-title">
       <div className="expert-grid__wash" aria-hidden="true" />
       <div className="section-container">
         <div className="expert-grid__intro">
