@@ -12,7 +12,7 @@ export function AuthHeader() {
     <header className="auth-header">
       <div className="auth-header__bar">
         <Link href="/" className="auth-header__brand" aria-label={tr(locale, "ES Learning home")}>
-          <img src="/assets/images/auth/logo-dark.svg" alt="" width={60} height={60} />
+          <img src="/assets/logos/logo.svg" alt="" width={48} height={48} />
         </Link>
 
         <div className="auth-header__actions">
