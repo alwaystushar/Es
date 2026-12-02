@@ -7182,7 +7182,7 @@
     opacity: 0.1;
   }
 
-  /* Figma 3129:89373 — glass panel over photo */
+  /* Solid white overlay panel over photo on mobile */
   .about-experts__stack .about-expert__panel,
   .about-experts__stack .about-expert.is-open .about-expert__panel {
     position: absolute;
@@ -7195,9 +7195,9 @@
     min-height: 0;
     padding: 1.5rem 1rem 1.25rem; /* 24 / 16 / 20 */
     border-radius: 1rem;
-    background: rgba(255, 255, 255, 0.8);
-    backdrop-filter: blur(0.625rem);
-    -webkit-backdrop-filter: blur(0.625rem);
+    background: var(--color-white);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
     opacity: 1;
     pointer-events: auto;
   }
