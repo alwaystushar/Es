@@ -5772,7 +5772,8 @@
   }
 
   .section-copy {
-    font-size: 1.125rem;
+    font-size: 1rem;
+    line-height: 1.5;
   }
 
   /* Why — Figma 3129:72118 / 3129:72127 (glass cards, title-only rest, next-card peek) */
@@ -12375,7 +12376,6 @@ a.contact-detail__value:hover {
 
   .article-content__intro,
   .article-content__heading,
-  .article-content__text,
   .article-related__title {
     font-size: 1.125rem;
   }
@@ -13562,7 +13562,22 @@ a.contact-detail__value:hover {
   .seminars-hero__body,
   .article-hero__lead,
   .program-detail-hero__body,
-  .seminar-detail-hero__body {
+  .seminar-detail-hero__body,
+  .section-copy,
+  .partners .section-copy,
+  .programs .section-copy,
+  .programs__intro .section-copy,
+  .why__intro .section-copy,
+  .expert-grid__lede,
+  .experts-directory__lede,
+  .expert-detail__lede,
+  .org-process__copy p,
+  .program-tab-panel__body--lg,
+  .program-checklist__item,
+  .article-content__text,
+  .knowledge-article__body p,
+  .registration__lede,
+  .interior__lede {
     font-size: 1rem;
     line-height: 1.5;
   }
