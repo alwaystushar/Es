@@ -10874,6 +10874,10 @@ a.contact-detail__value:hover {
     gap: 1.5rem;
   }
 
+  .seminars-catalog {
+    padding-block: 2rem 3.5rem;
+  }
+
   .seminars-catalog__topbar {
     flex-direction: column;
     align-items: flex-start;
@@ -12482,6 +12486,10 @@ a.contact-detail__value:hover {
   .article-related__head {
     flex-direction: column;
     align-items: flex-start;
+  }
+
+  .seminars-catalog {
+    padding-block: 2rem 3.5rem;
   }
 
   .seminars-catalog__topbar {
