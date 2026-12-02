@@ -172,6 +172,7 @@ export const dictionary: Record<string, string> = {
   "A facilitator speaking with learners during a training session": "ميسّر يتحدث مع المتعلمين أثناء جلسة تدريبية",
   "Why ES Learning?": "لماذا إي إس ليرنينغ؟",
   "Learning you can put to work": "تعلّم يمكنك تطبيقه في العمل",
+  "Learning You Can Put to Work": "تعلّم يمكنك تطبيقه في العمل",
   "The value of a program lies not in how much information it covers, but in how it strengthens the way you think, work, and apply what you learn.":
     "قيمة البرنامج ليست في كمية المعلومات التي يغطيها، بل في كيف يقوّي طريقة تفكيرك وعملك وتطبيقك لما تتعلمه.",
   "Rooted in the Local Context": "متجذر في السياق المحلي",

@@ -35,6 +35,7 @@ type WhyItem = {
 type WhyProps = {
   eyebrow?: string;
   title?: string;
+  mobileTitle?: string;
   copy?: string | null;
   items?: readonly WhyItem[] | WhyItem[];
 };
@@ -120,12 +121,14 @@ function WhyCard({
 export function Why({
   eyebrow = "Why ES Learning?",
   title = "Learning you can put to work",
+  mobileTitle,
   copy = "The value of a program lies not in how much information it covers, but in how it strengthens the way you think, work, and apply what you learn.",
   items = whyItems,
 }: WhyProps) {
   const swiper = useRef<SwiperInstance | null>(null);
   const direction = useDocumentDirection();
   const isPhone = useMediaQuery(MQ_PHONE);
+  const activeTitle = isPhone && mobileTitle ? mobileTitle : title;
   const { locale } = useLocale();
   const [openTitle, setOpenTitle] = useState<string | null>(null);
 
@@ -140,8 +143,8 @@ export function Why({
       <div className="section-container">
         <div className="why__intro section-intro">
           <Eyebrow>{eyebrow}</Eyebrow>
-          <RevealLines id="why-title" as="h2" className="section-title">
-            {title}
+          <RevealLines key={activeTitle} id="why-title" as="h2" className="section-title">
+            {activeTitle}
           </RevealLines>
           {copy ? (
             <RevealLines as="p" className="section-copy" duration={0.7} stagger={0.08}>

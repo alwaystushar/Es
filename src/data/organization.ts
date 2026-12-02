@@ -104,6 +104,7 @@ export const orgWhyItems = [
 export const orgWhyIntro = {
   eyebrow: "Why ES Learning?",
   title: "Why choose ES Learning for your team?",
+  mobileTitle: "Learning You Can Put to Work",
 } as const;
 
 export const orgProcessSteps = [

@@ -42,7 +42,13 @@ export default function OrganizationPage() {
         copy={orgAreasIntro.copy}
         areas={orgProgramAreas}
       />
-      <Why eyebrow={orgWhyIntro.eyebrow} title={orgWhyIntro.title} copy={null} items={orgWhyItems} />
+      <Why
+        eyebrow={orgWhyIntro.eyebrow}
+        title={orgWhyIntro.title}
+        mobileTitle={orgWhyIntro.mobileTitle}
+        copy={null}
+        items={orgWhyItems}
+      />
       <OrgHowWeWork />
       <Partners />
       <OrgEnquiry />
