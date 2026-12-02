@@ -10819,12 +10819,25 @@ a.contact-detail__value:hover {
     max-width: 100%;
   }
 
-  .partners-page__hero-layout,
+  .partners-page__hero-layout {
+    width: min(100% - (var(--container-padding) * 2), var(--content-width));
+    max-width: 100%;
+    margin-inline: auto;
+    min-width: 0;
+  }
+
+  .partners-page__hero-copy,
+  .partners-page__hero-heading {
+    min-width: 0;
+  }
+
   .partners-page__title,
   .partners-page__body,
   .partners-page__bodies-title {
     width: 100%;
     max-width: 100%;
+    min-width: 0;
+    overflow-wrap: break-word;
   }
 
   .partners-page__hero {
