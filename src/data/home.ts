@@ -7,6 +7,17 @@ export const navigation = [
   { label: "Contact Us", href: "/contact" },
 ] as const;
 
+export const mobileNavigation = [
+  { label: "Home", href: "/" },
+  { label: "About Us", href: "/about" },
+  { label: "Programs", href: "/programs" },
+  { label: "Seminars", href: "/seminars" },
+  { label: "Trainee", href: "/experts" },
+  { label: "Knowledge Hub", href: "/knowledge" },
+  { label: "Partners", href: "/partners" },
+  { label: "Contact Us", href: "/contact" },
+] as const;
+
 export const stats = [
   { value: "10,000+", label: "Participants trained" },
   { value: "86+", label: "Public & private organizations" },
@@ -268,6 +279,7 @@ export const footerNavPrimary = [
 
 export const footerNavSecondary = [
   { label: "For Organization", href: "/organization" },
+  { label: "Trainee", href: "/experts" },
   { label: "Knowledge Hub", href: "/knowledge" },
   { label: "Partners", href: "/partners" },
   { label: "Contact Us", href: "/contact" },

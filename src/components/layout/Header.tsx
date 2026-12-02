@@ -4,7 +4,7 @@ import { memo, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { navigation } from "@/data/home";
+import { mobileNavigation, navigation } from "@/data/home";
 import { AuthHeader } from "@/components/layout/AuthHeader";
 import { Button } from "@/components/ui/Button";
 import { Icon } from "@/components/ui/Icon";
@@ -325,7 +325,7 @@ export function Header() {
               aria-hidden={!open}
             >
               <nav ref={navRef} id="mobile-navigation" className="mobile-nav" aria-label={tr(locale, "Mobile")}>
-                {navigation.map((item) => (
+                {mobileNavigation.map((item) => (
                   <Link
                     key={item.label}
                     href={item.href}

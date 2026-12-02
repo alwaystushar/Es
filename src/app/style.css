@@ -1702,8 +1702,8 @@
   gap: var(--space-2);
   padding: var(--space-1) var(--space-2);
   border-radius: var(--radius-sm);
-  background: rgba(0, 0, 0, 0.31);
-  backdrop-filter: blur(0.125rem);
+  background: rgba(0, 0, 0, 0.62);
+  backdrop-filter: blur(0.25rem);
   color: var(--color-white);
   font-size: var(--font-size-2xs);
   line-height: 1.2;
@@ -11599,8 +11599,8 @@ a.contact-detail__value:hover {
   padding: 0.25rem 0.5rem;
   border-radius: var(--radius-md);
   backdrop-filter: blur(6px);
-  background: rgba(205, 235, 152, 0.25);
-  color: #bce573;
+  background: rgba(0, 0, 0, 0.62);
+  color: var(--color-white);
   font-size: var(--font-size-xs);
   line-height: var(--line-height-snug);
   font-weight: var(--font-weight-regular);
@@ -11840,8 +11840,8 @@ a.contact-detail__value:hover {
   gap: var(--space-2);
   padding: var(--space-1) var(--space-2);
   border-radius: var(--radius-sm);
-  background: rgba(0, 0, 0, 0.31);
-  backdrop-filter: blur(0.125rem);
+  background: rgba(0, 0, 0, 0.62);
+  backdrop-filter: blur(0.25rem);
   color: var(--color-white);
   font-size: var(--font-size-2xs);
   line-height: 1.2;
@@ -12318,7 +12318,7 @@ a.contact-detail__value:hover {
 }
 
 .article-related .kh-badge {
-  background: rgba(255, 255, 255, 0.16);
+  background: rgba(0, 0, 0, 0.62);
   color: var(--color-white);
   backdrop-filter: blur(8px);
 }

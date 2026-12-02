@@ -449,6 +449,7 @@ export const dictionary: Record<string, string> = {
   "Certified business process management expert": "خبير معتمد في إدارة عمليات الأعمال",
   "Meet Our Experts": "تعرّف على خبرائنا",
   "View Trainers": "عرض المدربين",
+  Trainee: "المدربون",
   "Two Development Paths. One Goal: Stronger Performance.": "مساران للتطوير. هدف واحد: أداء أقوى.",
   "Choose the path that fits—whether you're developing your own skills or seeking training for your organization.":
     "اختر المسار المناسب—سواء كنت تطور مهاراتك أو تبحث عن تدريب لمؤسستك.",
