@@ -7298,6 +7298,15 @@
     border-radius: 0.75rem;
   }
 
+  .area-card__media .photo-frame,
+  .program-card__media .photo-frame {
+    inset: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
+    object-position: center 20% !important;
+  }
+
   .area-card h3 {
     font-size: 1.5rem; /* Figma 24 */
     line-height: 1.2;
