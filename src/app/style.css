@@ -10432,8 +10432,37 @@ a.contact-detail__value:hover {
     line-height: 1.5;
   }
 
+  .expert-grid__title {
+    font-size: 2.25rem;
+    line-height: 1.2;
+  }
+
   .expert-cards {
     grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .expert-card__photo--1 {
+    top: 0;
+    height: 120%;
+  }
+
+  .expert-card__body,
+  .expert-card:hover .expert-card__body,
+  .expert-card:focus-visible .expert-card__body {
+    top: auto;
+    bottom: 0;
+    height: auto;
+    background: var(--color-white);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+
+  .expert-card__stack,
+  .expert-card:hover .expert-card__stack,
+  .expert-card:focus-visible .expert-card__stack {
+    height: auto;
+    overflow: visible;
     gap: 1rem;
   }
 
@@ -10673,7 +10702,6 @@ a.contact-detail__value:hover {
 
   .faq-section__title,
   .partners-page__bodies-title,
-  .expert-grid__title,
   .program-tab-outcomes__title {
     font-size: 2.5rem;
   }
