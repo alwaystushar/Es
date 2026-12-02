@@ -5754,7 +5754,8 @@
     white-space: normal !important;
     max-width: 100%;
     overflow-wrap: break-word;
-    font-size: 2.5rem;
+    font-size: 2.25rem;
+    line-height: 1.2;
   }
 
   /* Match home hero title size (Figma mobile) */
@@ -7283,7 +7284,7 @@
   }
 
   .section-intro .areas__title {
-    font-size: clamp(1.5rem, 6.6vw, 1.75rem);
+    font-size: 2.25rem;
     line-height: 1.2;
   }
 
@@ -10726,7 +10727,8 @@ a.contact-detail__value:hover {
   .faq-section__title,
   .partners-page__bodies-title,
   .program-tab-outcomes__title {
-    font-size: 2.5rem;
+    font-size: 2.25rem;
+    line-height: 1.2;
   }
 
   /* Partners / program detail — constrain long titles & decorative fields */
