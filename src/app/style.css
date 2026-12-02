@@ -6095,8 +6095,14 @@
   }
 
   .site-footer__brand {
+    flex-direction: row;
+    align-items: center;
     max-width: 100%;
     gap: 1rem;
+  }
+
+  .site-footer__logo {
+    flex: none;
   }
 
   .site-footer__logo img {
@@ -6104,9 +6110,11 @@
   }
 
   .site-footer__tagline {
-    font-size: 1.25rem;
+    flex: 1 1 auto;
+    min-width: 0;
+    font-size: 1.125rem;
     line-height: 1.2;
-    max-width: 16rem;
+    max-width: none;
   }
 
   .site-footer__tagline-line {
