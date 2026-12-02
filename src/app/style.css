@@ -10613,6 +10613,17 @@ a.contact-detail__value:hover {
     justify-content: flex-start;
   }
 
+  .program-tabs-nav {
+    overflow-x: clip;
+  }
+
+  .program-tabs-bar {
+    margin-inline: calc(var(--container-padding) * -1);
+    padding: 0 var(--container-padding) 1.5rem;
+    gap: 1.5rem;
+    scroll-padding-inline: var(--container-padding);
+  }
+
   .program-tab-panel {
     min-height: 0;
     min-width: 0;
