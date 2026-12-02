@@ -6245,9 +6245,18 @@
     overflow-y: visible;
   }
 
-  .home-programs__intro {
+  .home-programs__intro,
+  .home-programs__intro.section-intro {
+    align-items: center;
     width: 100%;
     max-width: 100%;
+    text-align: center;
+  }
+
+  .home-programs__intro .eyebrow,
+  .home-programs__intro .home-programs__title,
+  .home-programs__intro .home-programs__copy {
+    text-align: center;
   }
 
   /* Match Why section copy — Figma 16px / #818f87 */
