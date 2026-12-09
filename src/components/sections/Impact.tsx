@@ -86,6 +86,7 @@ export function Impact() {
                 height: "100%",
                 maxWidth: "none",
                 objectFit: "cover",
+                objectPosition: "60% 50%",
               }}
             />
           </RevealImage>

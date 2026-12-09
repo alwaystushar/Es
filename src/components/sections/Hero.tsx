@@ -25,7 +25,7 @@ export function Hero({
   title = "From learning to impact you can see",
   titleLines,
   body = "Enhance your capabilities to embrace new opportunities, deepen your knowledge, & advance your professional journey.",
-  image = "/assets/images/hero-classroom.webp",
+  image = "/assets/images/hero-classroom-v2.webp",
   alt = "Learners and a facilitator working together in a classroom",
   primaryLabel = "Explore Programs",
   primaryHref,

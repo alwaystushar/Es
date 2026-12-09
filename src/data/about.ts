@@ -1,6 +1,6 @@
 export const aboutHero = {
   title: "Building capabilities for better performance",
-  body: "ES Learning is a Saudi company dedicated to capability development and stronger performance. Our practical programs draw on global methodologies",
+  body: "A Saudi training and capability-development company that builds and runs in-house capability systems.",
   image: "/assets/images/about/hero-classroom.png",
   imageAlt: "Learners in a classroom workshop",
   field: "/assets/images/about/hero-field.svg",
@@ -9,25 +9,26 @@ export const aboutHero = {
 
 export const aboutFoundations = [
   {
-    title: "Global Methodologies",
-    description: "Specialist methodologies underpin structured, practical learning experiences.",
+    title: "Built for Saudi Entities",
+    description:
+      "Serving government, semi-government, and private-sector entities across the Kingdom, with tailored programs aligned with client needs and TVTC, HRDF, and procurement requirements.",
     image: "/assets/images/about/foundations/global-methodologies.webp",
     alt: "Participants in traditional attire seated in a workshop amphitheatre",
   },
   {
-    title: "Practical Tools",
+    title: "Exclusive process excellence",
     description: "Knowledge translated into tools for everyday work.",
     image: "/assets/images/about/foundations/practical-tools.webp",
     alt: "Two professionals reviewing books together in a modern library",
   },
   {
-    title: "Practitioner-Led Expertise",
+    title: "Measured on the job",
     description: "Specialist knowledge grounded in real-world experience.",
     image: "/assets/images/about/foundations/practitioner-expertise.webp",
     alt: "Facilitator presenting at a whiteboard to colleagues around a table",
   },
   {
-    title: "Local Understanding",
+    title: "We build and run academies.",
     description: "Learning aligned with the needs of Saudi workplaces.",
     image: "/assets/images/about/foundations/local-understanding.webp",
     alt: "Kingdom Centre tower illuminated over Riyadh at night",
@@ -38,7 +39,7 @@ export const aboutMission = {
   globe: "/assets/images/about/mission-globe.svg",
   mission: {
     title: "Our Mission",
-    body: "To deliver programs that combine knowledge, application and experience building skills with lasting workplace value.",
+    body: "To help organizations and individuals raise their performance through practical programs built on strong scientific foundations and proven global methodologies.",
   },
   vision: {
     title: "Our Vision",
@@ -48,23 +49,23 @@ export const aboutMission = {
 
 export const aboutValues = [
   {
-    title: "Innovation",
-    description: "We adapt our programs to evolving workplace needs.",
+    title: "Practical application",
+    description: "We turn ideas into practical tools and exercises you can use directly in your role.",
     icon: "/assets/images/about/values/icon-innovation.svg",
   },
   {
-    title: "Integrity",
-    description: "We deliver learning with honesty, clarity, and accountability.",
+    title: "Sustainable development",
+    description: "We build lasting capabilities that support continuous growth.",
     icon: "/assets/images/about/values/icon-integrity.svg",
   },
   {
-    title: "Excellence",
+    title: "Quality",
     description: "We hold every experience to a high standard of quality.",
     icon: "/assets/images/about/values/icon-excellence.svg",
   },
   {
-    title: "Collaboration",
-    description: "We learn with our partners to create stronger outcomes.",
+    title: "Innovation",
+    description: "We adapt our programs to evolving workplace needs.",
     icon: "/assets/images/about/values/icon-collaboration.svg",
   },
 ] as const;

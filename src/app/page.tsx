@@ -14,7 +14,7 @@ export default function HomePage() {
       <HomePrograms />
       <Impact />
       <Why />
-      <ProgramAreas />
+      <ProgramAreas titleLines={["Build the skills to", "perform better"]} />
       <Partners />
       <KnowledgeHub />
       <Journey />

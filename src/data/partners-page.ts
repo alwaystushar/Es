@@ -8,17 +8,12 @@ export const partnersPageHero = {
 
 export const partnerBodies = [
   {
-    name: "BPTrends Associates",
+    name: "Government & Public Sectors  ·  50+",
     description:
-      "Business process management — selected program accreditation and BPT-PS certification pathway.",
+      "Building trusted partnerships with government and public-sector organisations to strengthen capabilities and drive lasting impact.",
   },
   {
-    name: "The Grove Consultants International",
-    description: "Visual strategic planning — Strategic Visioning methodology.",
-  },
-  {
-    name: "ISACA",
-    description:
-      "IT governance, information security and professional qualifications such as CISM, CISA and CRISC.",
+    name: "Private Sectors",
+    description: "Empowering businesses to improve performance and achieve sustainable growth.",
   },
 ] as const;

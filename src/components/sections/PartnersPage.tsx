@@ -98,7 +98,7 @@ export function PartnersSection() {
       <div className="partners-page__bodies" aria-labelledby="partners-accrediting-title">
         <div className="partners-page__inset">
           <RevealLines id="partners-accrediting-title" as="h2" className="partners-page__bodies-title" playOnMount>
-            Our partners & accrediting bodies
+            Trusted across Saudi Arabia’s institutional landscape
           </RevealLines>
         </div>
 

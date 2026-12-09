@@ -1,9 +1,9 @@
 export const navigation = [
   { label: "About Us", href: "/about" },
-  { label: "Programs", href: "/programs" },
-  { label: "Seminars", href: "/seminars" },
+  { label: "Training Programs", href: "/programs" },
+  { label: "Webinars", href: "/seminars" },
+  { label: "Services", href: "/#areas" },
   { label: "Knowledge Hub", href: "/knowledge" },
-  { label: "Partners", href: "/partners" },
   { label: "Contact Us", href: "/contact" },
 ] as const;
 
@@ -61,58 +61,58 @@ export const whyItems = [
 
 export const programAreas = [
   {
-    slug: "meeting-workshop-facilitation",
-    title: "Meeting & Workshop Facilitation",
+    slug: "training-consulting",
+    title: "Training Consulting",
     description:
       "Lead productive discussions, encourage participation, and turn meetings and workshops into meaningful outcomes.",
-    image: "/assets/images/area-facilitation.webp",
+    image: "/assets/images/area-facilitation-v2.webp",
     alt: "Professionals collaborating around a laptop during a workshop",
-    crop: { left: "-9.11%", top: "-6.88%", width: "113.9%", height: "124.37%" },
+    crop: { left: "-6.84%", top: "-5.37%", width: "113.69%", height: "110.72%" },
   },
   {
-    slug: "strategy-performance-measurement",
-    title: "Strategy & Performance Measurement",
+    slug: "executive-education-leadership",
+    title: "Executive Education & Leadership Development",
     description:
       "Set clear objectives and develop meaningful indicators to track performance and guide decisions.",
-    image: "/assets/images/area-strategy.webp",
+    image: "/assets/images/area-strategy-v2.webp",
     alt: "Professional working on a laptop in a bright office",
-    crop: { left: "-4.62%", top: "-18.22%", width: "129.45%", height: "143.71%" },
+    crop: { left: "-46.94%", top: "-13.61%", width: "161.11%", height: "156.90%" },
   },
   {
-    slug: "process-policy-management",
-    title: "Process & Policy Management",
+    slug: "coaching",
+    title: "Coaching",
     description:
       "Understand how work gets done, document and improve processes, and develop clearer, more effective policies.",
-    image: "/assets/images/area-process.webp",
+    image: "/assets/images/area-process-v2.webp",
     alt: "Two colleagues reviewing work together",
-    crop: { left: "-10.74%", top: "-5.93%", width: "110.74%", height: "111.86%" },
+    crop: { left: "-5.04%", top: "0%", width: "110.08%", height: "107.11%" },
   },
   {
-    slug: "technology-governance",
-    title: "Technology Governance",
+    slug: "professional-soft-skills",
+    title: "Professional & Soft Skills",
     description:
       "Develop expertise in governance, risk, information security, and specialized technology disciplines.",
     image: "/assets/images/area-technology.webp",
     alt: "Team reviewing technology governance materials",
-    crop: { left: "-9.11%", top: "-6.88%", width: "150.34%", height: "164.16%" },
+    crop: { left: "-7.74%", top: "-15.39%", width: "123.20%", height: "119.98%" },
   },
   {
-    slug: "innovation-entrepreneurship",
-    title: "Innovation & Entrepreneurship",
+    slug: "organizational-academies",
+    title: "Organizational Academies: Establishment & Operation",
     description:
       "Understand user needs, develop new ideas, and design better services and solutions.",
-    image: "/assets/images/area-innovation.webp",
+    image: "/assets/images/area-innovation-v2.webp",
     alt: "Two professionals reviewing a laptop outdoors at night",
-    crop: { left: "-21.62%", top: "-4.55%", width: "143.23%", height: "156.4%" },
+    crop: { left: "-28.80%", top: "-9.65%", width: "152.93%", height: "148.93%" },
   },
   {
-    slug: "excellence-quality",
-    title: "Excellence & Quality",
+    slug: "signature-offers-process-excellence",
+    title: "Signature offers: Process Excellence · Facilitation",
     description:
       "Improve performance and efficiency through practical quality and excellence tools.",
     image: "/assets/images/area-excellence.webp",
     alt: "Professional using a tablet with a coastal view behind him",
-    crop: { left: "-9.11%", top: "-6.88%", width: "109.11%", height: "119.14%" },
+    crop: { left: "-9.11%", top: "-6.14%", width: "109.11%", height: "106.26%" },
   },
 ] as const;
 
@@ -124,7 +124,7 @@ export const homeFeaturedPrograms = [
     title: "Business Process Management Professional",
     description:
       "From process management fundamentals to analysis, future-state design and actionable recommendations.",
-    image: "/assets/images/programs/home-card-bpm.webp",
+    image: "/assets/images/programs/home-card-bpm-v2.webp",
     alt: "Two professionals reviewing documents together",
     rating: "4.8",
     reviews: "(61)",
@@ -139,7 +139,7 @@ export const homeFeaturedPrograms = [
     title: "Advanced Business Process Management",
     description:
       "Advanced tools for process analysis, complex problem-solving and consulting project management.",
-    image: "/assets/images/programs/home-card-advanced-bpm.webp",
+    image: "/assets/images/programs/home-card-advanced-bpm-v2.webp",
     alt: "Professional presenting against a digital analytics backdrop",
     rating: "4.8",
     reviews: "(61)",
@@ -153,7 +153,7 @@ export const homeFeaturedPrograms = [
     category: "Innovation & Entrepreneurship",
     title: "Service Innovation & Design",
     description: "Understand market needs and develop stronger services through prototyping and testing.",
-    image: "/assets/images/programs/home-card-innovation.webp",
+    image: "/assets/images/programs/home-card-innovation-v2.webp",
     alt: "Professionals collaborating around a table in a bright office",
     rating: "4.8",
     reviews: "(61)",
@@ -168,7 +168,7 @@ export const homeFeaturedPrograms = [
     title: "Professional Process Documentation (PDxel)",
     description:
       "A practical approach to capturing, documenting and modeling processes using BPMN 2.0 and EPC.",
-    image: "/assets/images/programs/home-card-pdxel.webp",
+    image: "/assets/images/programs/home-card-pdxel-v2.webp",
     alt: "Three colleagues talking and laughing in an office",
     rating: "4.8",
     reviews: "(61)",
@@ -274,12 +274,12 @@ export const footerNavPrimary = [
   { label: "Home", href: "/" },
   { label: "About Us", href: "/about" },
   { label: "Programs", href: "/programs" },
-  { label: "Seminars", href: "/seminars" },
+  { label: "Webinars", href: "/seminars" },
+  { label: "Services", href: "/#areas" },
 ] as const;
 
 export const footerNavSecondary = [
   { label: "For Organization", href: "/organization" },
-  { label: "Trainee", href: "/experts" },
   { label: "Knowledge Hub", href: "/knowledge" },
   { label: "Partners", href: "/partners" },
   { label: "Contact Us", href: "/contact" },

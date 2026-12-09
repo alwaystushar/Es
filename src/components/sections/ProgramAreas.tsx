@@ -38,7 +38,7 @@ type ProgramAreasProps = {
 };
 
 export function ProgramAreas({
-  eyebrow = "Program areas",
+  eyebrow = "Our Services",
   title = "Build the skills to perform better",
   titleLines,
   copy = "Explore specialized learning areas designed to build skills and knowledge directly relevant to your work.",

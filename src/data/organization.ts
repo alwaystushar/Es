@@ -17,7 +17,7 @@ export const orgProgramAreas = [
     description: "Programs that develop essential skills and create clearer pathways for professional growth.",
     image: "/assets/images/organization/area-talent.webp",
     alt: "Professionals collaborating during a capability workshop",
-    crop: { left: "-10%", top: "0%", width: "130%", height: "142%" },
+    crop: { left: "-9.89%", top: "0%", width: "120.48%", height: "120.22%" },
   },
   {
     slug: "customized-learning-journeys",
@@ -25,7 +25,7 @@ export const orgProgramAreas = [
     description: "We create integrated learning journeys tailored to your audience and organizational objectives.",
     image: "/assets/images/organization/area-journeys.webp",
     alt: "Team reviewing a customized learning plan together",
-    crop: { left: "-10%", top: "-5%", width: "147%", height: "174%" },
+    crop: { left: "-9.97%", top: "-7.53%", width: "147.34%", height: "147.02%" },
   },
   {
     slug: "training-needs-analysis",
@@ -33,7 +33,7 @@ export const orgProgramAreas = [
     description: "We identify training needs and prioritize capability gaps before developing the plan.",
     image: "/assets/images/organization/area-needs.webp",
     alt: "Facilitator presenting during a needs analysis session",
-    crop: { left: "0%", top: "0%", width: "104%", height: "114%" },
+    crop: { left: "0%", top: "0%", width: "100%", height: "100%" },
   },
   {
     slug: "training-impact-measurement",
@@ -41,7 +41,7 @@ export const orgProgramAreas = [
     description: "We evaluate what has been achieved and how learning translates into workplace performance.",
     image: "/assets/images/organization/area-impact.webp",
     alt: "Professionals reviewing training outcomes on a laptop",
-    crop: { left: "-15%", top: "-3%", width: "133%", height: "156%" },
+    crop: { left: "-20.01%", top: "-3.85%", width: "132.62%", height: "132.34%" },
   },
   {
     slug: "coaching-mentoring",
@@ -49,7 +49,7 @@ export const orgProgramAreas = [
     description: "One-to-one coaching helps leaders and professionals develop and navigate workplace challenges.",
     image: "/assets/images/organization/area-coaching.webp",
     alt: "Coach and professional in a mentoring conversation",
-    crop: { left: "-5%", top: "-2%", width: "114%", height: "124%" },
+    crop: { left: "-4.96%", top: "-2.36%", width: "105.45%", height: "105.23%" },
   },
   {
     slug: "leadership-development",
@@ -57,7 +57,7 @@ export const orgProgramAreas = [
     description: "We help leaders strengthen the skills needed to guide teams and make effective decisions.",
     image: "/assets/images/organization/area-leadership.webp",
     alt: "Leaders collaborating in a development workshop",
-    crop: { left: "-8%", top: "-5%", width: "116%", height: "127%" },
+    crop: { left: "-8.44%", top: "-5.82%", width: "107.60%", height: "107.37%" },
   },
 ] as const;
 

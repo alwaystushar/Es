@@ -66,13 +66,13 @@ const courseOutline = [
   },
   {
     step: "03",
-    title: "Process Analysis",
-    description: "Use data and structured techniques to find root causes and opportunities for improvement.",
+    title: "Problem and Root Cause Analysis",
+    description: "Model processes and analyze issues with data to uncover root causes.",
   },
   {
     step: "04",
-    title: "Process Redesign",
-    description: "Design future-state processes and develop a roadmap for implementation.",
+    title: "Designing the Future-State Process",
+    description: "Redesign the process and create a clearer, more efficient, implementable To-Be model.",
   },
   {
     step: "05",

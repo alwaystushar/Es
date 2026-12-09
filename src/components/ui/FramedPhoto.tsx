@@ -21,7 +21,7 @@ export function FramedPhoto({ crop, alt, ...props }: FramedPhotoProps) {
       style={{
         position: "absolute",
         maxWidth: "none",
-        objectFit: "fill",
+        objectFit: "cover",
         left: crop.left,
         top: crop.top,
         width: crop.width,
