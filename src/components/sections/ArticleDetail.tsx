@@ -1,7 +1,7 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
-import { Eyebrow } from "@/components/ui/Eyebrow";
 import { Button } from "@/components/ui/Button";
 import { RevealLines } from "@/components/animation/RevealLines";
 import { RevealImage } from "@/components/animation/RevealImage";
@@ -27,38 +27,40 @@ export function ArticleDetail({ article, related }: ArticleDetailProps) {
 
   return (
     <>
-      <section className="article-hero" data-header-tone="default" aria-labelledby="article-title">
-        <div className="article-hero__wash" aria-hidden="true">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img className="article-hero__glow article-hero__glow--a" src="/assets/images/knowledge/detail/glow-a.svg" alt="" width={756} height={755} />
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img className="article-hero__glow article-hero__glow--b" src="/assets/images/knowledge/detail/glow-b.svg" alt="" width={1015} height={897} />
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img className="article-hero__glow article-hero__glow--c" src="/assets/images/knowledge/detail/glow-c.svg" alt="" width={1307} height={668} />
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img className="article-hero__glow article-hero__glow--d" src="/assets/images/knowledge/detail/glow-d.svg" alt="" width={756} height={707} />
-        </div>
-
-        <div className="article-hero__stage" aria-hidden="true">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img className="article-hero__ring" src="/assets/images/knowledge/detail/hero-ring.svg" alt="" width={1081} height={1081} />
-          <div className="article-hero__photo">
-            <LocalizedImage
-              src={heroImage}
-              alt={article.alt}
-              fill
-              priority
-              quality={90}
-              sizes="(max-width: 48rem) 90vw, 60vw"
-              className="article-hero__photo-img"
-            />
-            <span className="article-hero__photo-shade" />
-          </div>
+      <section className="article-hero" data-header-tone="light" aria-labelledby="article-title">
+        <div className="article-hero__bg" aria-hidden="true">
+          <LocalizedImage
+            src={heroImage}
+            alt={article.alt}
+            fill
+            priority
+            quality={90}
+            sizes="100vw"
+            className="article-hero__photo-img"
+          />
+          <span className="article-hero__photo-shade" />
+          <div className="article-hero__scrim article-hero__scrim--vertical" />
+          <div className="article-hero__scrim article-hero__scrim--horizontal" />
         </div>
 
         <div className="section-container article-hero__layout">
+          <nav className="article-hero__breadcrumb" aria-label={tr(locale, "Breadcrumb")}>
+            <Link href="/knowledge" className="article-hero__breadcrumb-link">
+              <T>Knowledge hub</T>
+            </Link>
+            <Image
+              src="/assets/icons/knowledge/breadcrumb-chevron.svg"
+              alt=""
+              width={16}
+              height={16}
+              className="article-hero__breadcrumb-icon"
+            />
+            <span className="article-hero__breadcrumb-current">
+              <T>{article.title}</T>
+            </span>
+          </nav>
+
           <div className="article-hero__copy">
-            <Eyebrow>{article.categoryLabel}</Eyebrow>
             <RevealLines id="article-title" as="h1" className="article-hero__title" playOnMount>
               {article.title}
             </RevealLines>

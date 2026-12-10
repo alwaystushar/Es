@@ -72,7 +72,7 @@ export const knowledgeArticles: KnowledgeArticle[] = [
       alt: "Learners practising together at a laptop",
     },
     takeaway: "The best training leaves behind tools people use, not just notes they keep.",
-    heroImage: "/assets/images/knowledge/detail/hero.webp",
+    heroImage: "/assets/images/knowledge/detail/hero-bg.png",
     body: "Approved content opens with a clear introduction. Here, the idea is simple: the value of training is judged by how knowledge is applied at work, not by how many sessions were attended.\n\nEmployers are asking sharper questions about learning. Instead of counting hours completed, they want to see better meetings, clearer policies and decisions made with stronger evidence. Programs that pair teaching with real practice are the ones people remember and use.\n\nTeams benefit most when a program starts from a real work challenge, gives people tools they can use the next day, and checks progress after the course ends.",
     image: "/assets/images/knowledge/detail/related.webp",
     alt: "Professionals collaborating in a training room",
