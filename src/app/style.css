@@ -6140,7 +6140,7 @@
     display: flex;
     flex-direction: column;
     align-items: stretch;
-    gap: 2rem;
+    gap: 3rem;
   }
 
   .site-footer__brand {
@@ -6216,8 +6216,8 @@
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    gap: 1.5rem;
-    margin-block-start: 2.5rem;
+    gap: 2.5rem;
+    margin-block-start: 3.5rem;
   }
 
   .site-footer__partners {
