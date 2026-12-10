@@ -87,7 +87,7 @@ export default async function ProgramPage({ params }: PageProps) {
         badge={program.badge}
         title={program.title}
         description={program.description}
-        image={program.image}
+        image="/assets/images/programs/detail-hero-v2.webp"
         alt={program.alt}
         rating={program.rating}
         reviews={program.reviews}
