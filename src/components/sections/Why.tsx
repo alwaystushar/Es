@@ -205,7 +205,13 @@ export function Why({
         ) : (
           <div className="why-grid">
             {items.map((item) => (
-              <WhyCard key={item.title} item={item} />
+              <WhyCard
+                key={item.title}
+                item={item}
+                expandable
+                open={openTitle === item.title}
+                onToggle={() => toggleCard(item.title)}
+              />
             ))}
           </div>
         )}

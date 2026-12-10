@@ -1174,12 +1174,6 @@
   display: flex;
   align-items: stretch;
   gap: var(--space-4);
-  transition: margin-inline-start 0.55s var(--ease-standard);
-}
-
-.why-grid:has(.why-card:last-child:hover),
-.why-grid:has(.why-card:last-child:focus-visible) {
-  margin-inline-start: calc(var(--why-rest) - var(--why-open));
 }
 
 .why-card {
@@ -1197,26 +1191,28 @@
   align-items: center;
   justify-content: center;
   gap: 1.75rem;
+  cursor: pointer;
   outline: none;
   box-shadow: 0 0 0 rgba(0, 0, 0, 0);
   transition:
     flex-basis 0.55s var(--ease-standard),
     width 0.55s var(--ease-standard),
-    background-color 0.55s var(--ease-standard),
-    border-color 0.55s var(--ease-standard),
-    box-shadow 0.55s var(--ease-standard);
+    background-color 0.35s var(--ease-standard),
+    border-color 0.35s var(--ease-standard),
+    box-shadow 0.35s var(--ease-standard);
 }
 
 .why-card:hover,
 .why-card:focus-visible {
-  flex-basis: var(--why-open);
-  width: var(--why-open);
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 0;
-  background: var(--color-white);
+  box-shadow: 0 0.65rem 2rem rgba(27, 42, 34, 0.06);
+}
+
+.why-card.is-open,
+.why-card.is-open:hover,
+.why-card.is-open:focus-visible {
+  background: var(--color-primary);
   border-color: transparent;
-  box-shadow: 0 0.65rem 2rem rgba(27, 42, 34, 0.035);
+  box-shadow: 0 0.65rem 2rem rgba(27, 42, 34, 0.12);
 }
 
 .why-card__icon {
@@ -1230,34 +1226,27 @@
   transition: background-color 0.55s var(--ease-standard);
 }
 
-.why-card:hover .why-card__icon,
-.why-card:focus-visible .why-card__icon {
-  background: var(--color-primary);
+.why-card.is-open .why-card__icon,
+.why-card.is-open:hover .why-card__icon,
+.why-card.is-open:focus-visible .why-card__icon {
+  background: var(--color-white);
 }
 
 .why-card__glyph {
   display: block;
   flex: none;
   max-width: none;
-  transition: filter 0.55s var(--ease-standard);
-}
-
-.why-card:hover .why-card__glyph,
-.why-card:focus-visible .why-card__glyph {
-  filter: brightness(0) invert(1);
+  transition: filter 0.35s var(--ease-standard);
 }
 
 .why-card__copy {
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
+  gap: 0.75rem;
   width: 100%;
-}
-
-.why-card:hover .why-card__copy,
-.why-card:focus-visible .why-card__copy {
-  align-items: flex-end;
-  justify-content: flex-start;
+  text-align: center;
 }
 
 .why-card h3 {
@@ -1271,52 +1260,41 @@
   font-synthesis: none;
   line-height: var(--line-height-title);
   text-align: center;
-}
-
-.why-card:hover h3,
-.why-card:focus-visible h3 {
-  text-align: start;
+  transition: color 0.35s var(--ease-standard);
 }
 
 .why-card h3 .loc-en {
   white-space: nowrap;
 }
 
-.why-card:hover h3,
-.why-card:focus-visible h3 {
-  flex-basis: auto;
-  width: max-content;
-  max-width: none;
+.why-card.is-open h3,
+.why-card.is-open:hover h3,
+.why-card.is-open:focus-visible h3 {
+  color: var(--color-white);
 }
 
 .why-card__copy p {
-  flex: 0 0 auto;
-  width: 0;
+  display: none;
+  width: 100%;
   min-width: 0;
   margin: 0;
-  overflow: hidden;
-  opacity: 0;
-  color: var(--color-text-muted);
-  font-size: 1rem;
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 0.9375rem;
   font-weight: var(--font-weight-regular);
-  line-height: 1.4;
-  transition:
-    width 0.55s var(--ease-standard),
-    margin-inline-start 0.55s var(--ease-standard),
-    opacity 0.35s var(--ease-standard);
+  line-height: 1.45;
+  text-align: center;
 }
 
 .why-card__detail {
   display: block;
-  width: 21.5rem;
+  width: 100%;
   font-weight: var(--font-weight-regular);
 }
 
-.why-card:hover .why-card__copy p,
-.why-card:focus-visible .why-card__copy p {
-  width: 21.5rem;
-  margin-inline-start: 4.25rem;
-  opacity: 1;
+.why-card.is-open .why-card__copy p,
+.why-card.is-open:hover .why-card__copy p,
+.why-card.is-open:focus-visible .why-card__copy p {
+  display: block;
 }
 
 .areas {
@@ -6039,25 +6017,25 @@
     display: none;
   }
 
-  /* Tap-open — same visual language as desktop hover (white plate, green icon, detail) */
+  /* Tap-open — green plate, white icon container, white centered text */
   .why-swiper .why-card.is-open,
   .why-swiper .why-card.is-open:hover,
   .why-swiper .why-card.is-open:focus-visible {
-    background: var(--color-white);
+    background: var(--color-primary);
     border-color: transparent;
-    box-shadow: 0 0.65rem 2rem rgba(27, 42, 34, 0.035);
+    box-shadow: 0 0.65rem 2rem rgba(27, 42, 34, 0.12);
   }
 
   .why-swiper .why-card.is-open .why-card__icon,
   .why-swiper .why-card.is-open:hover .why-card__icon,
   .why-swiper .why-card.is-open:focus-visible .why-card__icon {
-    background: var(--color-primary);
+    background: var(--color-white);
   }
 
   .why-swiper .why-card.is-open .why-card__glyph,
   .why-swiper .why-card.is-open:hover .why-card__glyph,
   .why-swiper .why-card.is-open:focus-visible .why-card__glyph {
-    filter: brightness(0) invert(1);
+    filter: none;
   }
 
   .why-swiper .why-card.is-open .why-card__copy,
@@ -6070,6 +6048,12 @@
     overflow: visible;
   }
 
+  .why-swiper .why-card.is-open h3,
+  .why-swiper .why-card.is-open:hover h3,
+  .why-swiper .why-card.is-open:focus-visible h3 {
+    color: var(--color-white);
+  }
+
   .why-swiper .why-card.is-open .why-card__copy p,
   .why-swiper .why-card.is-open:hover .why-card__copy p,
   .why-swiper .why-card.is-open:focus-visible .why-card__copy p {
@@ -6079,7 +6063,7 @@
     margin: 0;
     opacity: 1;
     overflow: visible;
-    color: #818f87;
+    color: rgba(255, 255, 255, 0.85);
     font-size: 0.875rem;
     font-weight: 400;
     line-height: 1.4;
