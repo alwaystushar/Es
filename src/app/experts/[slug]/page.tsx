@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { expertCatalog } from "@/data/experts";
 import { ExpertProfileHero } from "@/components/sections/ExpertProfileHero";
 import { ExpertProfileDetail } from "@/components/sections/ExpertProfileDetail";
-import { Journey } from "@/components/sections/Journey";
+// import { Journey } from "@/components/sections/Journey";
 
 type PageProps = { params: Promise<{ slug: string }> };
 
@@ -29,7 +29,7 @@ export default async function ExpertPage({ params }: PageProps) {
     <main id="main">
       <ExpertProfileHero expert={expert} />
       <ExpertProfileDetail expert={expert} />
-      <Journey variant="programs" primaryHref="/contact" />
+      {/* <Journey variant="programs" primaryHref="/contact" /> */}
     </main>
   );
 }
