@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Hero } from "@/components/sections/Hero";
-import { OrgEnquiry } from "@/components/sections/OrgEnquiry";
+import { Journey } from "@/components/sections/Journey";
 import { OrgHowWeWork } from "@/components/sections/OrgHowWeWork";
 import { Partners } from "@/components/sections/Partners";
 import { ProgramAreas } from "@/components/sections/ProgramAreas";
@@ -51,7 +51,13 @@ export default function OrganizationPage() {
       />
       <OrgHowWeWork />
       <Partners />
-      <OrgEnquiry />
+      <Journey
+        title="What does your organization need to develop?"
+        body="Tell us about your need or challenge and our team will discuss the right next step."
+        primaryLabel="Contact us"
+        primaryHref="/contact"
+        secondaryLabel=""
+      />
     </main>
   );
 }
