@@ -13,7 +13,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const { slug } = await params;
   const seminar = seminarCatalog.find((s) => s.slug === slug);
   return {
-    title: seminar ? `${seminar.title} — Seminars` : "Seminar",
+    title: seminar ? `${seminar.title} — Webinars` : "Webinar",
     description: seminar?.description,
   };
 }

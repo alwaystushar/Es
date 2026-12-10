@@ -52,10 +52,10 @@ export const seminarCatalog = [
     time: "4 Pm",
     location: "Online",
     image: "/assets/images/seminars/cards/strategy-performance.webp",
-    alt: "Presenter speaking into a microphone at a seminar",
+    alt: "Presenter speaking into a microphone at a webinar",
     filter: "Upcoming" as SeminarFilter,
     about:
-      "This seminar explores how organisations can align strategy with execution, building clear pathways from high-level objectives to actionable operational plans. Participants will gain frameworks to translate vision into measurable outcomes.",
+      "This webinar explores how organisations can align strategy with execution, building clear pathways from high-level objectives to actionable operational plans. Participants will gain frameworks to translate vision into measurable outcomes.",
     afterSeminar:
       "A summary, approved photos or a recording may be added when available. Registered attendees will be notified by email.",
   },
@@ -69,10 +69,10 @@ export const seminarCatalog = [
     time: "2 Pm",
     location: "Online",
     image: "/assets/images/seminars/cards/leadership-teams.webp",
-    alt: "Professional working on a laptop during a seminar session",
+    alt: "Professional working on a laptop during a webinar session",
     filter: "Upcoming" as SeminarFilter,
     about:
-      "Effective leadership goes beyond authority. This seminar focuses on the behaviours, communication styles and decision-making approaches that distinguish high-impact leaders from managers.",
+      "Effective leadership goes beyond authority. This webinar focuses on the behaviours, communication styles and decision-making approaches that distinguish high-impact leaders from managers.",
     afterSeminar:
       "A summary and selected slides will be shared with registered attendees after the session.",
   },
@@ -89,7 +89,7 @@ export const seminarCatalog = [
     alt: "Facilitator presenting at a whiteboard to a colleague",
     filter: "Upcoming" as SeminarFilter,
     about:
-      "Policies are the backbone of organisational governance. This seminar introduces a structured approach to drafting, reviewing and communicating policies that employees understand and follow.",
+      "Policies are the backbone of organisational governance. This webinar introduces a structured approach to drafting, reviewing and communicating policies that employees understand and follow.",
     afterSeminar:
       "A recording and resource pack will be made available to all registered attendees within five business days.",
   },
@@ -103,12 +103,12 @@ export const seminarCatalog = [
     time: "10 Am",
     location: "Online",
     image: "/assets/images/seminars/cards/bpm-decision-makers.webp",
-    alt: "Speaker presenting on stage to a seminar audience",
+    alt: "Speaker presenting on stage to a webinar audience",
     filter: "Upcoming" as SeminarFilter,
     about:
-      "Business Process Management gives organisations a systematic way to improve how work gets done. This seminar is designed for decision-makers who want to champion BPM without getting lost in technical detail.",
+      "Business Process Management gives organisations a systematic way to improve how work gets done. This webinar is designed for decision-makers who want to champion BPM without getting lost in technical detail.",
     afterSeminar:
-      "Session notes and a curated reading list will be shared after the seminar.",
+      "Session notes and a curated reading list will be shared after the webinar.",
   },
   {
     slug: "data-driven-performance",
@@ -120,12 +120,12 @@ export const seminarCatalog = [
     time: "11 Am",
     location: "Online",
     image: "/assets/images/seminars/cards/strategy-performance.webp",
-    alt: "Presenter speaking into a microphone at a seminar",
+    alt: "Presenter speaking into a microphone at a webinar",
     filter: "Past webinars" as SeminarFilter,
     about:
-      "Performance data is only valuable when it drives decisions. This seminar covers how to design meaningful KPIs, build dashboards that inform rather than overwhelm, and use data to have better performance conversations.",
+      "Performance data is only valuable when it drives decisions. This webinar covers how to design meaningful KPIs, build dashboards that inform rather than overwhelm, and use data to have better performance conversations.",
     afterSeminar:
-      "A recording of this past seminar is available to registered attendees on request.",
+      "A recording of this past webinar is available to registered attendees on request.",
   },
   {
     slug: "communication-for-impact",
@@ -137,12 +137,12 @@ export const seminarCatalog = [
     time: "2 Pm",
     location: "Online",
     image: "/assets/images/seminars/cards/leadership-teams.webp",
-    alt: "Professional working on a laptop during a seminar session",
+    alt: "Professional working on a laptop during a webinar session",
     filter: "Past webinars" as SeminarFilter,
     about:
-      "Influence is a skill that can be developed. This seminar equips professionals with practical communication tools: structuring a compelling message, adapting your style to your audience, and driving action without direct authority.",
+      "Influence is a skill that can be developed. This webinar equips professionals with practical communication tools: structuring a compelling message, adapting your style to your audience, and driving action without direct authority.",
     afterSeminar:
-      "Session summary and participant resources were distributed by email after this seminar.",
+      "Session summary and participant resources were distributed by email after this webinar.",
   },
 ] as const;
 

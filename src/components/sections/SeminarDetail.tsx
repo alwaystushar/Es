@@ -127,7 +127,7 @@ export function SeminarDetail({ seminar }: SeminarDetailProps) {
         <div className="section-container seminar-detail-hero__inner">
           <div className="seminar-detail-hero__content">
             <div className="seminar-detail-hero__text">
-              <Eyebrow light>Seminars</Eyebrow>
+              <Eyebrow light>Webinars</Eyebrow>
               <RevealLines id="seminar-detail-title" as="h1" className="seminar-detail-hero__title" playOnMount>
                 {seminar.title}
               </RevealLines>
@@ -172,7 +172,7 @@ export function SeminarDetail({ seminar }: SeminarDetailProps) {
           <div className="seminar-detail-body__left">
             <div className="seminar-detail-body__about">
               <RevealLines id="seminar-about-title" as="h2" className="seminar-detail-body__about-title">
-                About the Seminar
+                About the webinar
               </RevealLines>
               <p className="seminar-detail-body__about-text">
                 <T>{seminar.about}</T>
@@ -183,7 +183,7 @@ export function SeminarDetail({ seminar }: SeminarDetailProps) {
               <div className="seminar-detail-after__head">
                 <Icon src="/assets/icons/seminars/after-seminar.svg" width={24} height={24} />
                 <h3 className="seminar-detail-after__title">
-                  <T>After the Seminar</T>
+                  <T>After the webinar</T>
                 </h3>
               </div>
               <p className="seminar-detail-after__text">
@@ -240,21 +240,12 @@ export function SeminarDetail({ seminar }: SeminarDetailProps) {
         </div>
       </section>
 
-      <Journey
-        title="Keep building your knowledge"
-        body="Explore our training programs or stay informed about upcoming seminars and professional events."
-        primaryLabel="Explore Programs"
-        primaryHref="/programs"
-        secondaryLabel="View Upcoming Seminars"
-        secondaryHref="/seminars"
-      />
-
       {related.length > 0 ? (
         <section className="seminar-related" aria-labelledby="seminar-related-title">
           <div className="section-container">
             <div className="seminar-related__header">
               <RevealLines id="seminar-related-title" as="h2" className="seminar-related__title">
-                Upcoming Seminars
+                Explore Upcoming Webinars
               </RevealLines>
               {isPhone === false ? (
                 <Button href="/seminars" variant="outline" dot="none">
@@ -293,7 +284,7 @@ export function SeminarDetail({ seminar }: SeminarDetailProps) {
                       plain
                       dot="none"
                       className="icon-button"
-                      aria-label={tr(locale, "Previous seminar")}
+                      aria-label={tr(locale, "Previous webinar")}
                       onClick={() => relatedSwiper.current?.slidePrev()}
                     >
                       <Icon src="/assets/icons/arrow-a.svg" width={20} height={20} />
@@ -302,7 +293,7 @@ export function SeminarDetail({ seminar }: SeminarDetailProps) {
                       plain
                       dot="none"
                       className="icon-button icon-button--next"
-                      aria-label={tr(locale, "Next seminar")}
+                      aria-label={tr(locale, "Next webinar")}
                       onClick={() => relatedSwiper.current?.slideNext()}
                     >
                       <Icon src="/assets/icons/arrow-a.svg" width={20} height={20} />
@@ -320,6 +311,15 @@ export function SeminarDetail({ seminar }: SeminarDetailProps) {
           </div>
         </section>
       ) : null}
+
+      <Journey
+        title="Keep building your knowledge"
+        body="Explore our training programs or stay informed about upcoming webinars and professional events."
+        primaryLabel="Explore Programs"
+        primaryHref="/programs"
+        secondaryLabel="View Upcoming Webinars"
+        secondaryHref="/seminars"
+      />
     </>
   );
 }
