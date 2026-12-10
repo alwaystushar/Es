@@ -10764,7 +10764,7 @@ a.contact-detail__value:hover {
   }
 
   .program-detail-hero__layout {
-    flex: 1;
+    flex: 0 0 auto;
     height: auto;
     min-height: 100svh;
     padding-block: calc(var(--header-height) + var(--header-offset) + 2rem) 3rem;
