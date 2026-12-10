@@ -1,4 +1,4 @@
-export const seminarFilters = ["Upcoming", "Past Seminars"] as const;
+export const seminarFilters = ["Upcoming", "Past webinars"] as const;
 
 export type SeminarFilter = (typeof seminarFilters)[number];
 
@@ -14,12 +14,32 @@ export const seminarSubjectAreas = [
 
 export const seminarHero = {
   title: "Expert conversations that broaden your perspective",
-  body: "Join specialist-led seminars exploring important workplace topics and sharing ideas that strengthen professional knowledge and performance.",
+  body: "Join specialist-led webinars exploring important workplace topics and sharing ideas that strengthen professional knowledge and performance.",
   cta: "Explore Programs",
   ctaHref: "/programs",
-  image: "/assets/images/seminars/hero-photo.webp",
-  imageAlt: "Professionals seated in a seminar amphitheatre",
+  image: "/assets/images/seminars/hero-bg.png",
+  imageAlt: "Professionals seated in a webinar amphitheatre",
 } as const;
+
+export const seminarHeroSlides = [
+  seminarHero,
+  {
+    title: "From strategy to measurable performance",
+    body: "Discover how specialist-led webinars help teams turn strategic objectives into actionable plans and measurable business results.",
+    cta: "Explore Programs",
+    ctaHref: "/programs",
+    image: "/assets/images/seminars/cards/strategy-performance.webp",
+    imageAlt: "Presenter speaking into a microphone at a webinar",
+  },
+  {
+    title: "Leadership in practice: building high-performance teams",
+    body: "Practical frameworks for developing leadership presence, communicating vision, and driving results across your organization.",
+    cta: "Explore Programs",
+    ctaHref: "/programs",
+    image: "/assets/images/seminars/cards/bpm-decision-makers.webp",
+    imageAlt: "Speaker presenting on stage to a webinar audience",
+  },
+] as const;
 
 export const seminarCatalog = [
   {
@@ -101,7 +121,7 @@ export const seminarCatalog = [
     location: "Online",
     image: "/assets/images/seminars/cards/strategy-performance.webp",
     alt: "Presenter speaking into a microphone at a seminar",
-    filter: "Past Seminars" as SeminarFilter,
+    filter: "Past webinars" as SeminarFilter,
     about:
       "Performance data is only valuable when it drives decisions. This seminar covers how to design meaningful KPIs, build dashboards that inform rather than overwhelm, and use data to have better performance conversations.",
     afterSeminar:
@@ -118,7 +138,7 @@ export const seminarCatalog = [
     location: "Online",
     image: "/assets/images/seminars/cards/leadership-teams.webp",
     alt: "Professional working on a laptop during a seminar session",
-    filter: "Past Seminars" as SeminarFilter,
+    filter: "Past webinars" as SeminarFilter,
     about:
       "Influence is a skill that can be developed. This seminar equips professionals with practical communication tools: structuring a compelling message, adapting your style to your audience, and driving action without direct authority.",
     afterSeminar:

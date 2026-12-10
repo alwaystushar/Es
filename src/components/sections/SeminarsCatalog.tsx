@@ -52,9 +52,20 @@ export function SeminarsCatalog() {
     });
   }, [filter, query, subject]);
 
-  useEffect(() => {
+  const handleFilterChange = (nextFilter: SeminarFilter) => {
+    setFilter(nextFilter);
     setVisibleCount(PAGE_SIZE);
-  }, [filter, query, subject]);
+  };
+
+  const handleSubjectChange = (nextSubject: (typeof seminarSubjectAreas)[number]) => {
+    setSubject(nextSubject);
+    setVisibleCount(PAGE_SIZE);
+  };
+
+  const handleQueryChange = (nextQuery: string) => {
+    setQuery(nextQuery);
+    setVisibleCount(PAGE_SIZE);
+  };
 
   const visible = filtered.slice(0, visibleCount);
   const hasMore = visibleCount < filtered.length;
@@ -81,20 +92,20 @@ export function SeminarsCatalog() {
       <div className="section-container">
         <div className="seminars-catalog__topbar">
           <RevealLines id="seminars-catalog-title" as="h2" className="seminars-catalog__title" playOnMount>
-            Seminars
+            Webinars
           </RevealLines>
 
           <div className="seminars-catalog__search">
             <label className="seminars-catalog__field">
               <Icon src="/assets/icons/search.svg" width={24} height={24} className="catalog-search-icon" />
               <span className="sr-only">
-                <T>Find your perfect course.</T>
+                <T>Find your webinars</T>
               </span>
               <input
                 type="search"
                 value={query}
-                onChange={(e) => setQuery(e.target.value)}
-                placeholder={tr(locale, "Find your perfect course.")}
+                onChange={(e) => handleQueryChange(e.target.value)}
+                placeholder={tr(locale, "Find your webinars")}
               />
             </label>
             <CustomSelect
@@ -103,12 +114,12 @@ export function SeminarsCatalog() {
               placeholder="All Subject Areas"
               ariaLabel="All Subject Areas"
               className="seminars-catalog__subject-select"
-              onChange={(value) => setSubject(value as (typeof seminarSubjectAreas)[number])}
+              onChange={(value) => handleSubjectChange(value as (typeof seminarSubjectAreas)[number])}
             />
           </div>
         </div>
 
-        <div className="seminars-catalog__filters" role="tablist" aria-label={tr(locale, "Seminar filters")}>
+        <div className="seminars-catalog__filters" role="tablist" aria-label={tr(locale, "Webinar filters")}>
           {seminarFilters.map((item) => (
             <button
               key={item}
@@ -116,7 +127,7 @@ export function SeminarsCatalog() {
               role="tab"
               aria-selected={filter === item}
               className={["seminars-catalog__chip", filter === item ? "is-active" : ""].filter(Boolean).join(" ")}
-              onClick={() => setFilter(item)}
+              onClick={() => handleFilterChange(item)}
             >
               <T>{item}</T>
             </button>
@@ -188,7 +199,7 @@ export function SeminarsCatalog() {
 
         {visible.length === 0 && (
           <p className="seminars-catalog__empty">
-            <T>No seminars match your search. Try adjusting the filters.</T>
+            <T>No webinars match your search. Try adjusting the filters.</T>
           </p>
         )}
 

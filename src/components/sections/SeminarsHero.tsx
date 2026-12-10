@@ -1,42 +1,111 @@
+"use client";
+
+import { useState } from "react";
 import Image from "next/image";
 import { Button } from "@/components/ui/Button";
-import { RevealLines } from "@/components/animation/RevealLines";
-import { T } from "@/i18n/locale";
-import { seminarHero } from "@/data/seminars";
+import { T, tr, useLocale } from "@/i18n/locale";
+import { seminarHeroSlides } from "@/data/seminars";
 
 export function SeminarsHero() {
+  const { locale } = useLocale();
+  const [activeIndex, setActiveIndex] = useState(0);
+  const totalSlides = seminarHeroSlides.length;
+  const activeSlide = seminarHeroSlides[activeIndex];
+  const isFirst = activeIndex === 0;
+  const isLast = activeIndex === totalSlides - 1;
+
+  const handlePrev = () => {
+    setActiveIndex((prev) => Math.max(0, prev - 1));
+  };
+
+  const handleNext = () => {
+    setActiveIndex((prev) => Math.min(totalSlides - 1, prev + 1));
+  };
+
   return (
-    <section className="seminars-hero" data-header-tone="light" aria-labelledby="seminars-hero-title">
-      <div className="seminars-hero__stage" aria-hidden="true">
-        <div className="seminars-hero__ring" />
-        <div className="seminars-hero__photo">
-          <Image
-            src={seminarHero.image}
-            alt=""
-            fill
-            priority
-            quality={90}
-            sizes="70vw"
-            className="seminars-hero__photo-img"
-          />
-          <div className="seminars-hero__photo-shade" />
-        </div>
+    <section
+      className="seminars-hero"
+      data-header-tone="light"
+      aria-labelledby="seminars-hero-title"
+      aria-roledescription="carousel"
+    >
+      <div className="seminars-hero__slides" aria-hidden="true">
+        {seminarHeroSlides.map((slide, index) => (
+          <div
+            key={slide.title}
+            className={["seminars-hero__slide-bg", index === activeIndex ? "is-active" : ""]
+              .filter(Boolean)
+              .join(" ")}
+          >
+            <Image
+              src={slide.image}
+              alt=""
+              fill
+              priority={index === 0}
+              quality={90}
+              sizes="100vw"
+              className="seminars-hero__photo-img"
+            />
+            <div className="seminars-hero__photo-shade" />
+          </div>
+        ))}
+        <div className="seminars-hero__scrim seminars-hero__scrim--horizontal" />
+        <div className="seminars-hero__scrim seminars-hero__scrim--vertical" />
       </div>
 
       <div className="seminars-hero__layout section-container">
         <div className="seminars-hero__copy">
           <div className="seminars-hero__text">
-            <RevealLines id="seminars-hero-title" as="h1" className="seminars-hero__title" playOnMount>
-              {seminarHero.title}
-            </RevealLines>
+            <h1 id="seminars-hero-title" className="seminars-hero__title">
+              <T>{activeSlide.title}</T>
+            </h1>
             <p className="seminars-hero__body">
-              <T>{seminarHero.body}</T>
+              <T>{activeSlide.body}</T>
             </p>
           </div>
           <div className="seminars-hero__actions">
-            <Button variant="white" href={seminarHero.ctaHref}>
-              {seminarHero.cta}
+            <Button href={activeSlide.ctaHref}>
+              {activeSlide.cta}
             </Button>
+          </div>
+        </div>
+
+        <div className="seminars-hero__controls">
+          <div className="seminars-hero__pagination" role="tablist" aria-label={tr(locale, "Hero slides")}>
+            {seminarHeroSlides.map((slide, index) => (
+              <button
+                key={slide.title}
+                type="button"
+                role="tab"
+                aria-selected={index === activeIndex}
+                aria-label={`${tr(locale, "Slide")} ${index + 1}`}
+                className={["seminars-hero__dot", index === activeIndex ? "is-active" : ""]
+                  .filter(Boolean)
+                  .join(" ")}
+                onClick={() => setActiveIndex(index)}
+              />
+            ))}
+          </div>
+
+          <div className="seminars-hero__arrows">
+            <button
+              type="button"
+              className="seminars-hero__arrow seminars-hero__arrow--prev"
+              onClick={handlePrev}
+              disabled={isFirst}
+              aria-label={tr(locale, "Previous slide")}
+            >
+              <Image src="/assets/icons/seminars/arrow-left.svg" alt="" width={20} height={20} />
+            </button>
+            <button
+              type="button"
+              className="seminars-hero__arrow seminars-hero__arrow--next"
+              onClick={handleNext}
+              disabled={isLast}
+              aria-label={tr(locale, "Next slide")}
+            >
+              <Image src="/assets/icons/seminars/arrow-right.svg" alt="" width={20} height={20} />
+            </button>
           </div>
         </div>
       </div>
