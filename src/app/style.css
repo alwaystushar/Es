@@ -2232,7 +2232,7 @@
 
 @media (max-height: 820px) {
   .about-hero__pin {
-    padding-top: calc(100vw * 72 / 1440);
+    padding-top: max(calc(var(--header-height) + var(--header-offset) + 3.5rem), 15vh);
   }
 
   .about-hero__title {
