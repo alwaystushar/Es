@@ -2413,12 +2413,12 @@
 
 .about-mission__globe {
   position: absolute;
-  top: 50%;
-  left: 50%;
+  top: 54%;
+  left: 47.22%;
   z-index: 0;
-  width: 48.89%;
-  aspect-ratio: 704 / 725;
-  opacity: 0.3;
+  width: 40.77%;
+  aspect-ratio: 587 / 669;
+  opacity: 1;
   transform: translate(-50%, -50%);
   pointer-events: none;
 }
@@ -2433,8 +2433,8 @@
 
 .about-mission__title {
   position: absolute;
-  top: 25.86%;
-  inset-inline-start: 28.23%;
+  top: 50%;
+  inset-inline-start: 4.47%;
   z-index: 1;
   margin: 0;
   color: var(--color-white);
@@ -2442,22 +2442,24 @@
   font-weight: 400;
   line-height: 1.15;
   white-space: nowrap;
+  transform: translateY(-50%);
   will-change: inset-inline-start;
 }
 
 .about-mission__body {
   position: absolute;
-  top: 57.52%;
-  inset-inline-start: 42.71%;
+  top: 50%;
+  inset-inline-start: 65.85%;
   z-index: 1;
   margin: 0;
   box-sizing: border-box;
-  width: 30.9%;
-  max-width: 27.8125rem;
-  color: var(--color-text-soft);
+  width: 29.68%;
+  max-width: 26.75rem;
+  color: #bfccc6;
   font-size: 1.25rem;
   font-weight: 400;
   line-height: 1.5;
+  transform: translateY(-50%);
   will-change: inset-inline-start;
 }
 
@@ -6071,6 +6073,7 @@
     font-weight: 400;
     line-height: 1.5;
     text-align: start;
+    transform: none;
   }
 
   .impact__stats-stage {
@@ -6817,6 +6820,7 @@
     line-height: 1.2;
     white-space: normal;
     text-align: start;
+    transform: none;
   }
 
   .about-mission__body,
@@ -6834,6 +6838,7 @@
     font-weight: 300;
     line-height: 1.5;
     text-align: start;
+    transform: none;
   }
 
   .about-mission__swap {

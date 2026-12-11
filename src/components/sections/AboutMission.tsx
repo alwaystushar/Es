@@ -86,10 +86,10 @@ export function AboutMission() {
           .to({}, { duration: 0.22 });
       } else {
         const rtl = document.documentElement.getAttribute("dir") === "rtl";
-        const titleFrom = rtl ? "52.12%" : "28.23%";
-        const titleTo = rtl ? "28.23%" : "52.12%";
-        const bodyFrom = rtl ? "24.79%" : "42.71%";
-        const bodyTo = rtl ? "42.71%" : "24.79%";
+        const titleFrom = rtl ? "65.85%" : "4.47%";
+        const titleTo = rtl ? "4.47%" : "65.85%";
+        const bodyFrom = rtl ? "4.47%" : "65.85%";
+        const bodyTo = rtl ? "65.85%" : "4.47%";
 
         gsap.set(titleSlotEl, { insetInlineStart: titleFrom });
         gsap.set(bodySlotEl, { insetInlineStart: bodyFrom });

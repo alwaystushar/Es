@@ -36,10 +36,10 @@ export const aboutFoundations = [
 ] as const;
 
 export const aboutMission = {
-  globe: "/assets/images/about/mission-globe.svg",
+  globe: "/assets/images/about/mission-globe-v2.svg",
   mission: {
     title: "Our Mission",
-    body: "To help organizations and individuals raise their performance through practical programs built on strong scientific foundations and proven global methodologies.",
+    body: "To deliver programs that combine knowledge, application and experience building skills with lasting workplace value.",
   },
   vision: {
     title: "Our Vision",
