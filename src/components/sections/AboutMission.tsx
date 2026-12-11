@@ -85,14 +85,8 @@ export function AboutMission() {
           .to([titleB, bodyB], { yPercent: 0, ease: "none", duration: 0.56 }, 0.22)
           .to({}, { duration: 0.22 });
       } else {
-        const rtl = document.documentElement.getAttribute("dir") === "rtl";
-        const titleFrom = rtl ? "65.85%" : "4.47%";
-        const titleTo = rtl ? "4.47%" : "65.85%";
-        const bodyFrom = rtl ? "4.47%" : "65.85%";
-        const bodyTo = rtl ? "65.85%" : "4.47%";
-
-        gsap.set(titleSlotEl, { insetInlineStart: titleFrom });
-        gsap.set(bodySlotEl, { insetInlineStart: bodyFrom });
+        gsap.set(titleSlotEl, { clearProps: "insetInlineStart" });
+        gsap.set(bodySlotEl, { clearProps: "insetInlineStart" });
 
         const tl = gsap.timeline({
           scrollTrigger: {
@@ -105,10 +99,8 @@ export function AboutMission() {
           },
         });
 
-        // Scroll down: Mission ↑ out, Vision ↑ in. Scroll up reverses.
+        // Scroll down: Mission ↑ out, Vision ↑ in. Scroll up reverses (keep positions fixed).
         tl.to({}, { duration: 0.18 })
-          .to(titleSlotEl, { insetInlineStart: titleTo, ease: "none", duration: 0.82 }, 0.18)
-          .to(bodySlotEl, { insetInlineStart: bodyTo, ease: "none", duration: 0.82 }, 0.18)
           .to(titleA, { yPercent: -100, ease: "none", duration: 0.7 }, 0.25)
           .to(titleB, { yPercent: 0, ease: "none", duration: 0.7 }, 0.25)
           .to(bodyA, { yPercent: -100, ease: "none", duration: 0.7 }, 0.28)
