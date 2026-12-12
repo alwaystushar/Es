@@ -1,6 +1,6 @@
 export const aboutHero = {
   title: "Building capabilities for better performance",
-  body: "A Saudi training and capability-development company that builds and runs in-house capability systems.",
+  body: "A Saudi training and capability\u2011development company that builds and runs in\u2011house capability systems.",
   image: "/assets/images/about/hero-classroom.png",
   imageAlt: "Learners in a classroom workshop",
   field: "/assets/images/about/hero-field.svg",

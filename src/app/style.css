@@ -2131,6 +2131,7 @@
   font-size: calc(100vw * 20 / 1440);
   font-weight: var(--font-weight-regular);
   line-height: 1.5;
+  text-wrap: balance;
   opacity: 0.7;
 }
 
