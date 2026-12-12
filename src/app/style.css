@@ -2124,6 +2124,10 @@
   line-height: 1.15;
 }
 
+.about-hero__title-line {
+  display: block;
+}
+
 .about-hero__body {
   margin: 0;
   width: 100%;
@@ -6467,6 +6471,10 @@
 
   .about-hero__copy {
     gap: 1.5rem;
+  }
+
+  .about-hero__title-line {
+    display: inline;
   }
 
   .about-hero__title,

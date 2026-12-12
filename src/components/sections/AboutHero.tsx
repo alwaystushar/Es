@@ -3,7 +3,7 @@
 import { useRef } from "react";
 import { aboutHero } from "@/data/about";
 import { Button } from "@/components/ui/Button";
-import { LocalizedImage } from "@/i18n/locale";
+import { LocalizedImage, T } from "@/i18n/locale";
 import { RevealLines } from "@/components/animation/RevealLines";
 import { useIsomorphicLayoutEffect } from "@/hooks/useIsomorphicLayoutEffect";
 import { useMediaQuery } from "@/hooks/useMediaQuery";
@@ -166,9 +166,15 @@ export function AboutHero() {
 
         <div ref={content} className="about-hero__content">
           <div className="about-hero__copy">
-            <RevealLines id="about-hero-title" as="h1" className="about-hero__title" playOnMount>
-              {aboutHero.title}
-            </RevealLines>
+            <h1 id="about-hero-title" className="about-hero__title">
+              <span className="loc-en">
+                <span className="about-hero__title-line">Building capabilities for </span>
+                <span className="about-hero__title-line">better performance</span>
+              </span>
+              <span className="loc-ar">
+                <T>{aboutHero.title}</T>
+              </span>
+            </h1>
             <RevealLines as="p" className="about-hero__body" playOnMount duration={0.7} stagger={0.08}>
               {aboutHero.body}
             </RevealLines>
