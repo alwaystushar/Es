@@ -9,6 +9,7 @@ const nextConfig: NextConfig = {
   cacheComponents: false,
   partialPrefetching: false,
   images: {
+    unoptimized: true,
     qualities: [75, 90],
   },
   async rewrites() {
