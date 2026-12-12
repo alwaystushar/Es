@@ -12,26 +12,29 @@ export const aboutFoundations = [
     title: "Built for Saudi Entities",
     description:
       "Serving government, semi-government, and private-sector entities across the Kingdom, with tailored programs aligned with client needs and TVTC, HRDF, and procurement requirements.",
-    image: "/assets/images/about/foundations/global-methodologies.webp",
-    alt: "Participants in traditional attire seated in a workshop amphitheatre",
+    image: "/assets/images/about/foundations/foundation-1.png",
+    alt: "Kingdom Centre tower illuminated over Riyadh at night",
   },
   {
     title: "Exclusive process excellence",
-    description: "Knowledge translated into tools for everyday work.",
-    image: "/assets/images/about/foundations/practical-tools.webp",
-    alt: "Two professionals reviewing books together in a modern library",
+    description:
+      "ES Learning exclusively delivers BPTrends, PDXel, and SprintPiP programs across the GCC, adapting internationally recognized methodologies to each client’s processes and language through five exclusive partnerships.",
+    image: "/assets/images/about/foundations/foundation-2.png",
+    alt: "Two professionals reviewing training materials in an amphitheatre",
   },
   {
     title: "Measured on the job",
-    description: "Specialist knowledge grounded in real-world experience.",
-    image: "/assets/images/about/foundations/practitioner-expertise.webp",
-    alt: "Facilitator presenting at a whiteboard to colleagues around a table",
+    description:
+      "We track all four Kirkpatrick levels, verify workplace application at 30, 60, and 90 days, and report outcomes through a unified impact dashboard.",
+    image: "/assets/images/about/foundations/foundation-3.png",
+    alt: "Two professionals reviewing a document together",
   },
   {
     title: "We build and run academies.",
-    description: "Learning aligned with the needs of Saudi workplaces.",
-    image: "/assets/images/about/foundations/local-understanding.webp",
-    alt: "Kingdom Centre tower illuminated over Riyadh at night",
+    description:
+      "We don’t stop at the design. We establish corporate academies, run their programs, faculty and platforms day to day, and hand them over to a ready in-house team when the client wants.",
+    image: "/assets/images/about/foundations/foundation-4.png",
+    alt: "Facilitator presenting to participants seated in an amphitheatre",
   },
 ] as const;
 
