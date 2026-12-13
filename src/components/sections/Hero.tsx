@@ -82,10 +82,12 @@ export function Hero({
         </div>
         {showReviews ? (
           <div className="hero__reviews">
-            <strong className="hero__score">
-              <Odometer value="4.8" playOnMount />
-            </strong>
-            <Stars />
+            <span className="hero__score-group">
+              <span className="hero__score">
+                <Odometer value="4.8" playOnMount />
+              </span>
+              <Stars />
+            </span>
             <span className="review-dot" aria-hidden="true" />
             <span>
               <T>320 Total Reviews</T>

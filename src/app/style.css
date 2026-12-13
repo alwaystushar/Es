@@ -818,13 +818,20 @@
 .hero__reviews {
   display: flex;
   align-items: center;
-  gap: var(--space-4);
+  gap: 0.75rem;
   color: var(--color-white);
   font-size: var(--font-size-sm);
 }
 
+.hero__score-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
 .hero__score {
   font-size: var(--font-size-md);
+  font-weight: var(--font-weight-regular);
   line-height: var(--line-height-tight);
 }
 
