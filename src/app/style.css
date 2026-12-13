@@ -8397,9 +8397,7 @@
   flex-direction: column;
   padding: 1.5rem 1rem 1.25rem; /* 24 / 16 / 20 */
   border-radius: 1rem;
-  background: rgba(255, 255, 255, 0.8);
-  backdrop-filter: blur(0.625rem);
-  -webkit-backdrop-filter: blur(0.625rem);
+  background: var(--color-white);
   overflow: hidden;
   transition: top 0.35s var(--ease-standard);
 }
