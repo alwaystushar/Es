@@ -1181,6 +1181,8 @@
   display: flex;
   align-items: stretch;
   gap: var(--space-4);
+  transition: transform 0.55s var(--ease-standard);
+  will-change: transform;
 }
 
 .why-card {
@@ -1217,6 +1219,8 @@
 .why-card.is-open,
 .why-card.is-open:hover,
 .why-card.is-open:focus-visible {
+  flex: 0 0 var(--why-open);
+  width: var(--why-open);
   background: var(--color-primary);
   border-color: transparent;
   box-shadow: 0 0.65rem 2rem rgba(27, 42, 34, 0.12);
@@ -4517,11 +4521,15 @@
 
   .why-grid {
     flex-wrap: wrap;
+    transform: none !important;
   }
 
   .why-card,
   .why-card:hover,
-  .why-card:focus-visible {
+  .why-card:focus-visible,
+  .why-card.is-open,
+  .why-card.is-open:hover,
+  .why-card.is-open:focus-visible {
     flex: 1 1 calc(50% - 0.5rem);
     width: auto;
     flex-basis: calc(50% - 0.5rem);

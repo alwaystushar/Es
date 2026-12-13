@@ -43,13 +43,19 @@ type WhyProps = {
 function WhyCard({
   item,
   expandable = false,
+  hoverable = false,
   open = false,
   onToggle,
+  onHoverStart,
+  onHoverEnd,
 }: {
   item: WhyItem;
   expandable?: boolean;
+  hoverable?: boolean;
   open?: boolean;
   onToggle?: () => void;
+  onHoverStart?: () => void;
+  onHoverEnd?: () => void;
 }) {
   const lines = whyTitleLines[item.title] ?? [item.title, ""];
   const pointer = useRef<{ x: number; y: number } | null>(null);
@@ -58,7 +64,11 @@ function WhyCard({
     <article
       className={["why-card", open ? "is-open" : ""].filter(Boolean).join(" ")}
       tabIndex={0}
-      aria-expanded={expandable ? open : undefined}
+      aria-expanded={expandable || hoverable ? open : undefined}
+      onMouseEnter={hoverable ? onHoverStart : undefined}
+      onMouseLeave={hoverable ? onHoverEnd : undefined}
+      onFocus={hoverable ? onHoverStart : undefined}
+      onBlur={hoverable ? onHoverEnd : undefined}
       onPointerDown={
         expandable
           ? (event) => {
@@ -131,11 +141,18 @@ export function Why({
   const activeTitle = isPhone && mobileTitle ? mobileTitle : title;
   const { locale } = useLocale();
   const [openTitle, setOpenTitle] = useState<string | null>(null);
+  const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
 
   const toggleCard = (titleKey: string) => {
     setOpenTitle((current) => (current === titleKey ? null : titleKey));
     requestAnimationFrame(() => swiper.current?.update());
   };
+
+  const shiftFactor =
+    hoveredIndex === null || items.length <= 1
+      ? 0
+      : hoveredIndex / (items.length - 1);
+  const shiftSign = direction === "rtl" ? 1 : -1;
 
   return (
     <section className="why" aria-labelledby="why-title">
@@ -203,14 +220,25 @@ export function Why({
             </div>
           </>
         ) : (
-          <div className="why-grid">
-            {items.map((item) => (
+          <div
+            className="why-grid"
+            style={
+              hoveredIndex !== null
+                ? {
+                    transform: `translateX(calc(${shiftSign * shiftFactor} * (var(--why-open) - var(--why-rest))))`,
+                  }
+                : undefined
+            }
+            onMouseLeave={() => setHoveredIndex(null)}
+          >
+            {items.map((item, index) => (
               <WhyCard
                 key={item.title}
                 item={item}
-                expandable
-                open={openTitle === item.title}
-                onToggle={() => toggleCard(item.title)}
+                hoverable
+                open={hoveredIndex === index}
+                onHoverStart={() => setHoveredIndex(index)}
+                onHoverEnd={() => setHoveredIndex((current) => (current === index ? null : current))}
               />
             ))}
           </div>
