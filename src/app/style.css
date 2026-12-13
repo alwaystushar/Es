@@ -8164,8 +8164,8 @@
 
 .experts-hero__dots {
   position: absolute;
-  left: calc(50% + calc(100vw * 460 / 1440));
-  top: calc(50% + calc(100vw * 810 / 1440));
+  left: calc(50% + calc(100vw * 400 / 1440));
+  top: calc(50% + calc(100vw * 460 / 1440));
   width: calc(100vw * 1785 / 1440);
   height: calc(100vw * 1755 / 1440);
   transform: translate(-50%, -50%) rotate(110.32deg);
@@ -8186,7 +8186,7 @@
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  padding-block: clamp(10rem, 20.5vw, 18.5rem) clamp(4rem, 6.2vw, 5.5rem);
+  padding-block: clamp(7.5rem, 11.5vw, 10.5rem) clamp(4rem, 7vw, 6.5rem);
 }
 
 .experts-hero__title {
