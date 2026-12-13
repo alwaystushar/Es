@@ -61,6 +61,10 @@ export function KnowledgeContent() {
       <Journey
         title="Turn insight into your next step"
         body="Explore training programs or discover our organizational learning solutions."
+        primaryLabel="For Organizations"
+        primaryHref="/organization"
+        secondaryLabel="Explore Programs"
+        secondaryHref="/programs"
       />
     </main>
   );

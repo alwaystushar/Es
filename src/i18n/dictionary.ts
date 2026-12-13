@@ -169,6 +169,7 @@ export const dictionary: Record<string, string> = {
   "At ES Learning, we believe the true value of training is reflected in how knowledge is applied. Our programs bring learning and practice together, equipping professionals and teams with the skills and tools to work more effectively, make better decisions, and create lasting impact.":
     "في إي إس ليرنينغ، نؤمن أن القيمة الحقيقية للتدريب تظهر في تطبيق المعرفة. تجمع برامجنا بين التعلّم والممارسة، وتزوّد المهنيين والفرق بالمهارات والأدوات ليعملوا بفاعلية أكبر، ويتخذوا قرارات أفضل، ويصنعوا أثرًا دائمًا.",
   "Learn More": "اعرف المزيد",
+  "View Partners": "عرض الشركاء",
   "A facilitator speaking with learners during a training session": "ميسّر يتحدث مع المتعلمين أثناء جلسة تدريبية",
   "Why ES Learning?": "لماذا إي إس ليرنينغ؟",
   "Learning you can put to work": "تعلّم يمكنك تطبيقه في العمل",

@@ -16,7 +16,7 @@ function ContactIcon({ src }: { src: string }) {
 export function ContactSection() {
   const { locale } = useLocale();
   return (
-    <section className="contact-section" aria-label={tr(locale, "Contact information and form")}>
+    <section id="contact-form" className="contact-section" aria-label={tr(locale, "Contact information and form")}>
       <div className="section-container">
         <div className="contact-section__layout">
           <div className="contact-section__info">

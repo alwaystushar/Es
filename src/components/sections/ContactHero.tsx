@@ -22,8 +22,8 @@ export function ContactHero() {
           Let's start learning something together
         </RevealLines>
         <div className="contact-hero__action">
-          <Button variant="solid" href="/signin">
-            Sign In
+          <Button variant="solid" href="#contact-form">
+            Contact Us
           </Button>
         </div>
       </div>
