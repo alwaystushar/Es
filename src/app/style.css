@@ -4811,18 +4811,18 @@
   z-index: 2;
   display: flex;
   flex-direction: column;
-  justify-content: center;
+  justify-content: space-between;
   height: 100%;
-  padding-block: 5rem;
+  padding-block: calc(var(--header-height) + var(--header-offset) + 3rem) clamp(2.5rem, 6vh, 4.5rem);
 }
 
 .seminars-hero__copy {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 2.5rem; /* 40 */
-  width: min(100%, calc(100vw * 616 / 1440)); /* Figma content w=616 */
-  margin-top: 1.5rem;
+  gap: 2.25rem;
+  width: min(100%, 38.5rem);
+  margin-block: auto;
 }
 
 .seminars-hero__text {
@@ -4834,7 +4834,7 @@
 
 .seminars-hero__title {
   margin: 0;
-  font-size: calc(100vw * 60 / 1440); /* Figma 60 */
+  font-size: 3.75rem; /* match homepage .hero__title */
   font-weight: var(--font-weight-regular);
   line-height: 1.15;
   color: var(--color-white);
@@ -4842,10 +4842,10 @@
 
 .seminars-hero__body {
   margin: 0;
-  color: var(--color-white);
-  font-size: calc(100vw * 20 / 1440);
-  line-height: 1.5;
-  opacity: 0.7;
+  max-width: 37.4375rem;
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 1.25rem; /* match homepage .hero__body */
+  line-height: 1.6;
 }
 
 .seminars-hero__actions {
@@ -4855,14 +4855,13 @@
 }
 
 .seminars-hero__controls {
-  position: absolute;
-  inset-inline-start: var(--gutter);
-  bottom: calc(100vh * 93 / 900);
+  position: relative;
   z-index: 3;
   display: flex;
-  align-items: flex-end;
+  align-items: center;
   justify-content: space-between;
-  width: min(calc(100% - 2 * var(--gutter)), calc(100vw * 607 / 1440));
+  width: min(100%, 38.5rem);
+  margin-top: 1.5rem;
 }
 
 .seminars-hero__pagination {
