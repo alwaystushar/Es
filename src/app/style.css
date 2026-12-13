@@ -379,8 +379,6 @@
   z-index: calc(var(--z-sticky) + 3);
 }
 
-/* Light sections — solid bar so logo + Menu stay readable over cards/copy */
-.site-header:not(.is-on-dark),
 .site-header.is-menu-open {
   background: #f9fcfb;
 }
@@ -7372,6 +7370,11 @@
   .site-header {
     width: 100%;
     max-width: 100%;
+  }
+
+  /* Light sections on mobile — solid bar so logo + Menu stay readable over cards/copy */
+  .site-header:not(.is-on-dark) {
+    background: #f9fcfb;
   }
 
   .detail-grid {
