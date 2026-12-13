@@ -2481,14 +2481,14 @@
 
 .about-mission__swap {
   display: grid;
-  overflow: hidden;
+  overflow: visible;
 }
 
 .about-mission__swap-item {
   grid-area: 1 / 1;
   display: block;
   width: 100%;
-  will-change: transform;
+  will-change: transform, opacity, filter;
 }
 
 .about-mission__static {

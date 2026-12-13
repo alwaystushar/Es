@@ -63,8 +63,13 @@ export function AboutMission() {
     registerGsap();
     const context = gsap.context(() => {
       // Mission visible; Vision waits below (comes up on scroll down)
-      gsap.set([titleA, bodyA], { yPercent: 0 });
-      gsap.set([titleB, bodyB], { yPercent: 100 });
+      if (isPhone) {
+        gsap.set([titleA, bodyA], { yPercent: 0 });
+        gsap.set([titleB, bodyB], { yPercent: 100 });
+      } else {
+        gsap.set([titleA, bodyA], { yPercent: 0, opacity: 1, filter: "blur(0px)" });
+        gsap.set([titleB, bodyB], { yPercent: 55, opacity: 0, filter: "blur(12px)" });
+      }
 
       if (isPhone) {
         /* Mobile keeps Figma positions fixed — only the copy swaps */
@@ -99,13 +104,13 @@ export function AboutMission() {
           },
         });
 
-        // Scroll down: Mission ↑ out, Vision ↑ in. Scroll up reverses (keep positions fixed).
+        // Scroll down: Mission fades out with blur upward; Vision fades in from blur to crisp at center.
         tl.to({}, { duration: 0.18 })
-          .to(titleA, { yPercent: -100, ease: "none", duration: 0.7 }, 0.25)
-          .to(titleB, { yPercent: 0, ease: "none", duration: 0.7 }, 0.25)
-          .to(bodyA, { yPercent: -100, ease: "none", duration: 0.7 }, 0.28)
-          .to(bodyB, { yPercent: 0, ease: "none", duration: 0.7 }, 0.28)
-          .to({}, { duration: 0.18 });
+          .to(titleA, { yPercent: -55, opacity: 0, filter: "blur(12px)", ease: "power1.inOut", duration: 0.5 }, 0.2)
+          .to(bodyA, { yPercent: -55, opacity: 0, filter: "blur(12px)", ease: "power1.inOut", duration: 0.5 }, 0.24)
+          .to(titleB, { yPercent: 0, opacity: 1, filter: "blur(0px)", ease: "power1.inOut", duration: 0.55 }, 0.38)
+          .to(bodyB, { yPercent: 0, opacity: 1, filter: "blur(0px)", ease: "power1.inOut", duration: 0.55 }, 0.42)
+          .to({}, { duration: 0.2 });
       }
     }, root);
 
