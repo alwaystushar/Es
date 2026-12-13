@@ -4131,6 +4131,8 @@
   display: flex;
   align-items: flex-end;
   gap: 2rem;
+  min-width: 0;
+  flex-shrink: 1;
 }
 
 .site-footer__bptrends {
@@ -4144,24 +4146,26 @@
   display: flex;
   justify-content: space-between;
   align-items: flex-start;
-  gap: clamp(1.5rem, 3vw, 3rem);
+  gap: clamp(1.25rem, 2.5vw, 2.5rem);
   width: min(40.1875rem, 100%); /* 643 */
   flex: 1 1 auto;
   max-width: 40.1875rem;
+  min-width: 0;
 }
 
 .site-footer__nav {
   display: flex;
   flex-direction: column;
   gap: 0.75rem; /* 12 */
-  min-width: 9.5rem;
+  min-width: 0;
 }
 
 .site-footer__nav > a {
   color: #1b2a22;
-  font-size: 1.25rem; /* 20 */
+  font-size: clamp(1.0625rem, 1.35vw, 1.25rem); /* ~20 */
   font-weight: 400;
   line-height: 1.5;
+  white-space: nowrap;
 }
 
 .site-footer__contact {
@@ -4169,7 +4173,8 @@
   flex-direction: column;
   align-items: flex-start;
   gap: 0.5rem; /* 8 between phone/email */
-  min-width: 12rem;
+  min-width: 0;
+  max-width: 100%;
 }
 
 .site-footer__contact > a {
@@ -4177,7 +4182,7 @@
   max-width: 100%;
   color: #1b2a22;
   opacity: 0.75;
-  font-size: 1.25rem;
+  font-size: clamp(1.0625rem, 1.35vw, 1.25rem);
   font-weight: 400;
   line-height: 1.5;
 }
@@ -4188,14 +4193,16 @@
 
 .socials {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 0.9375rem; /* 15 */
+  gap: 0.5rem;
+  max-width: 100%;
 }
 
 .socials a {
-  width: 2.8125rem; /* ~45 with padding */
-  height: 2.8125rem;
-  padding: 0.75rem; /* 12 */
+  width: 2.5rem;
+  height: 2.5rem;
+  padding: 0.625rem;
   box-sizing: border-box;
   border-radius: var(--radius-pill);
   border: 0.0625rem solid rgba(15, 36, 22, 0.4);
@@ -4204,8 +4211,8 @@
 }
 
 .socials img {
-  width: 1.25rem;
-  height: 1.25rem;
+  width: 1.125rem;
+  height: 1.125rem;
 }
 
 .site-footer__badges {
@@ -4214,35 +4221,39 @@
   align-items: flex-end;
   gap: var(--space-8);
   margin-block-start: 7.5rem; /* aligns ~TVTC / badge row in Figma */
+  width: 100%;
+  min-width: 0;
 }
 
 .license {
-  width: min(15.525rem, 100%); /* ~248 */
+  width: min(14.5rem, 100%);
   height: auto;
 }
 
 .payment-badges {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  justify-content: space-between;
-  gap: var(--space-6);
-  width: min(40.375rem, 100%); /* ~646 */
+  justify-content: flex-end;
+  gap: clamp(1rem, 2vw, 1.75rem);
+  flex: 0 1 auto;
+  max-width: 100%;
   opacity: 0.6;
 }
 
 .payment-badges img {
-  height: 3.5625rem; /* ISO ~57 */
+  height: 2.75rem;
   width: auto;
   object-fit: contain;
 }
 
 .payment-badges img:nth-child(2) {
-  height: 3.0625rem; /* 49 */
+  height: 2.375rem;
 }
 
 .payment-badges img:nth-child(3),
 .payment-badges img:nth-child(4) {
-  height: 1.5625rem; /* ~25 / 23 */
+  height: 1.375rem;
 }
 
 .site-footer__legal {
