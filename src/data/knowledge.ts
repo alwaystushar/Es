@@ -111,17 +111,6 @@ export const knowledgeArticles: KnowledgeArticle[] = [
     alt: "Two professionals shaking hands in an office",
   },
   {
-    slug: "boosting-productivity-with-ai",
-    category: "es-learning-news",
-    categoryLabel: "ES Learning News",
-    title: "Boosting productivity with artificial intelligence: Why do some people work 8 hours and accomplish more than you?",
-    date: "05/08/2026",
-    excerpt: "Explore how AI tools can reshape productivity in the modern workplace.",
-    body: "The rise of AI-assisted workflows has changed how professionals organize their time and manage their output. High performers aren't necessarily working harder — they are working with better systems, and AI is becoming a central part of those systems.\n\nFrom automating repetitive tasks to surfacing insights faster, AI tools allow individuals and teams to focus their attention where it truly matters. Understanding how to integrate these tools into your daily workflow is now a core professional skill.",
-    image: "/assets/images/knowledge/detail/related.webp",
-    alt: "Professional working with AI tools in a modern office",
-  },
-  {
     slug: "workshop-facilitation-essentials",
     category: "resources",
     categoryLabel: "Resources",
