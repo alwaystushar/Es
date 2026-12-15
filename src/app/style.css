@@ -7208,18 +7208,18 @@
     width: 100%;
   }
 
-  /* Journey CTA — taller mobile + globe below CTAs (same framing on all variants) */
+  /* Journey CTA — Figma 3129:75057 (centered cluster, globe under CTAs) */
   .journey {
-    height: 52rem;
-    align-items: flex-start;
-    justify-content: flex-start;
-    padding-top: 4.5rem;
+    height: 30rem;
+    align-items: center;
+    justify-content: center;
+    padding-top: 0;
     background: #1f6f4e;
     overflow: hidden;
   }
 
   .journey__field {
-    top: 22rem; /* below buttons with a clear gap */
+    top: 4.63625rem;
     left: calc(50% - 0.3125rem);
     width: 103.125rem;
     height: 103.182rem;
@@ -7247,7 +7247,7 @@
     top: 0;
     left: 0;
     width: 100%;
-    height: 32rem;
+    height: 30rem;
     background: linear-gradient(180deg, #1f6f4e 40.753%, rgba(31, 111, 78, 0) 97.089%);
   }
 
@@ -7255,18 +7255,30 @@
     display: none;
   }
 
-  .journey__content {
+  .journey__content,
+  .journey__content--wide,
+  .journey__content--programs,
+  .journey--about .journey__content,
+  .journey--about .journey__content--wide,
+  .journey--programs .journey__content,
+  .journey--programs .journey__content--programs {
     width: min(100% - 2rem, 22.375rem);
-    gap: 2rem;
+    max-width: 22.375rem;
+    margin-inline: auto;
+    align-items: center;
+    text-align: center;
+    gap: 1.5rem;
   }
 
   .journey__content:has(.journey__body) {
     gap: 1rem;
   }
 
-  .journey__content:has(.journey__body) .journey__actions {
-    margin-top: 1rem;
-    margin-bottom: 2.5rem;
+  .journey__content:has(.journey__body) .journey__actions,
+  .journey--about .journey__content--wide .journey__actions,
+  .journey--programs .journey__content--programs .journey__actions {
+    margin-top: 0.5rem;
+    margin-bottom: 0;
   }
 
   .journey__content h2,
@@ -7289,25 +7301,10 @@
     white-space: normal;
   }
 
-  /* About / programs content — shared mobile cluster */
-  .journey--about .journey__content,
-  .journey--about .journey__content--wide,
-  .journey--programs .journey__content,
-  .journey--programs .journey__content--programs {
-    width: min(100% - 2rem, 22.375rem);
-    max-width: 22.375rem;
-    gap: 1rem;
-  }
-
-  .journey--about .journey__content--wide .journey__actions,
-  .journey--programs .journey__content--programs .journey__actions {
-    margin-top: 1rem;
-    margin-bottom: 2.5rem;
-  }
-
   .journey__body {
     font-size: 1rem;
     line-height: 1.5;
+    text-align: center;
   }
 
   .journey--about .journey__body,
@@ -7335,6 +7332,7 @@
     width: 100%;
     max-width: 100%;
     min-width: 0;
+    margin: 0;
   }
 
   .journey__actions .btn,
