@@ -6310,21 +6310,21 @@
 
   /* Footer mobile — Figma 3186:49767 */
   .site-footer {
-    padding-block: 2.5rem; /* 40 */
+    padding-block: 3.5rem 2.5rem; /* more top breathing room */
   }
 
   .site-footer > .section-container {
     display: flex;
     flex-direction: column;
     min-height: 0;
-    gap: 3rem; /* 48 */
+    gap: 3.5rem;
   }
 
   .site-footer__main {
     display: flex;
     flex-direction: column;
     align-items: stretch;
-    gap: 3rem; /* 48 between brand and menus */
+    gap: 4rem; /* brand → menus */
   }
 
   .site-footer__brand {
@@ -7221,14 +7221,21 @@
     text-align: center;
   }
 
-  /* Journey CTA — Figma 3129:75057 (centered cluster, globe under CTAs) */
+  /* Journey CTA — fixed mobile height (larger than 30rem, no svh/dvh) */
   .journey {
-    height: 30rem;
+    height: 38rem;
+    min-height: 0;
     align-items: center;
     justify-content: center;
     padding-top: 0;
     background: #1f6f4e;
     overflow: hidden;
+  }
+
+  .journey--about,
+  .journey--programs {
+    height: 42rem;
+    min-height: 0;
   }
 
   .journey__field {
@@ -7260,7 +7267,7 @@
     top: 0;
     left: 0;
     width: 100%;
-    height: 30rem;
+    height: 100%;
     background: linear-gradient(180deg, #1f6f4e 40.753%, rgba(31, 111, 78, 0) 97.089%);
   }
 
