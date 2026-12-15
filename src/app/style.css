@@ -2651,12 +2651,26 @@
   height: 3.5rem;
   border-radius: 0.5rem;
   background: var(--color-white);
+  transition: background-color 0.45s var(--ease-standard);
+}
+
+.about-values__card:hover .about-values__icon,
+.about-values__card.is-active .about-values__icon,
+.about-values__card:focus-visible .about-values__icon {
+  background: var(--color-primary);
 }
 
 .about-values__glyph {
   display: block;
   flex: none;
   max-width: none;
+  transition: filter 0.45s var(--ease-standard);
+}
+
+.about-values__card:hover .about-values__glyph,
+.about-values__card.is-active .about-values__glyph,
+.about-values__card:focus-visible .about-values__glyph {
+  filter: brightness(0) invert(1);
 }
 
 .about-values__copy {
