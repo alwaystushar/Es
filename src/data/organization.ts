@@ -1,6 +1,7 @@
 export const orgHero = {
   title: "Learning designed to strengthen capabilities and performance",
   titleLines: ["Learning designed to", "strengthen capabilities", "and performance"] as const,
+  titleLinesMobile: ["Learning designed", "to strengthen", "capabilities and", "performance"] as const,
   body: "We design learning around your organization's needs, building the skills required to improve performance and achieve its goals.",
   image: "/assets/images/organization/hero.webp",
   alt: "Professionals studying together on amphitheater seating",

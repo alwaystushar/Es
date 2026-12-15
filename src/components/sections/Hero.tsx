@@ -15,6 +15,7 @@ type HeroProps = {
   variant?: "individual" | "organization";
   title?: string;
   titleLines?: readonly string[];
+  titleLinesMobile?: readonly string[];
   body?: string;
   image?: string;
   alt?: string;
@@ -29,6 +30,7 @@ export function Hero({
   variant = "individual",
   title = "From learning to impact you can see",
   titleLines,
+  titleLinesMobile,
   body = "Enhance your capabilities to embrace new opportunities, deepen your knowledge, & advance your professional journey.",
   image = "/assets/images/hero-classroom-v2.webp",
   alt = "Learners and a facilitator working together in a classroom",
@@ -40,8 +42,9 @@ export function Hero({
 }: HeroProps) {
   const organization = variant === "organization";
   const isPhone = useMediaQuery(MQ_PHONE);
+  const activeTitleLines = isPhone && titleLinesMobile ? titleLinesMobile : titleLines;
   /* Org keeps forced lines on all breakpoints; individual only on phone (Figma mobile breaks). */
-  const useForcedLines = Boolean(titleLines) && (organization || isPhone);
+  const useForcedLines = Boolean(activeTitleLines) && (organization || isPhone);
 
   return (
     <section
@@ -57,13 +60,13 @@ export function Hero({
         <div className="hero__copy">
           <HeroAudience />
           <div className="hero__stack">
-            {useForcedLines && titleLines ? (
+            {useForcedLines && activeTitleLines ? (
               <DisplayTitleLines
                 as="h1"
                 id="hero-title"
                 className="hero__title hero__title--lines"
                 title={title}
-                lines={titleLines}
+                lines={activeTitleLines}
               />
             ) : (
               <RevealLines id="hero-title" as="h1" className="hero__title" playOnMount>

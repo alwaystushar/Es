@@ -26,6 +26,7 @@ export default function OrganizationPage() {
         variant="organization"
         title={orgHero.title}
         titleLines={orgHero.titleLines}
+        titleLinesMobile={orgHero.titleLinesMobile}
         body={orgHero.body}
         image={orgHero.image}
         alt={orgHero.alt}
