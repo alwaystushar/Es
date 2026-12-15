@@ -98,6 +98,12 @@ export function ArticleDetail({ article, related }: ArticleDetailProps) {
 
       <section id="article" className="article-body" aria-label={tr(locale, "Article")}>
         <div className="section-container article-body__grid">
+          {article.intro ? (
+            <p className="article-content__intro">
+              <T>{article.intro}</T>
+            </p>
+          ) : null}
+
           <aside className="article-sidebar">
             {article.contentType ? (
               <div className="article-sidebar__block">
@@ -136,12 +142,6 @@ export function ArticleDetail({ article, related }: ArticleDetailProps) {
           </aside>
 
           <article className="article-content">
-            {article.intro ? (
-              <p className="article-content__intro">
-                <T>{article.intro}</T>
-              </p>
-            ) : null}
-
             {sections.length > 0 ? (
               sections.map((section, index) => (
                 <div key={section.heading} className="article-content__section">

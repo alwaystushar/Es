@@ -87,7 +87,7 @@ export function AboutMission() {
         },
       });
 
-      tl.to(globeEl, { scale: isPhone ? 1.28 : 1.22, ease: "none", duration: 1 }, 0)
+      tl.to(globeEl, { scale: isPhone ? 1.12 : 1.22, ease: "none", duration: 1 }, 0)
         .to({}, { duration: 0.18 }, 0)
         .to(titleA, { yPercent: -55, opacity: 0, filter: "blur(12px)", ease: "power1.inOut", duration: 0.5 }, 0.2)
         .to(bodyA, { yPercent: -55, opacity: 0, filter: "blur(12px)", ease: "power1.inOut", duration: 0.5 }, 0.24)
@@ -123,7 +123,7 @@ export function AboutMission() {
 
         <div className="about-mission__globe" aria-hidden="true">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img ref={globe} src={aboutMission.globe} alt="" width={704} height={725} />
+          <img ref={globe} src={aboutMission.globe} alt="" width={290} height={298} />
         </div>
 
         <p ref={bodySlot} className="about-mission__body">

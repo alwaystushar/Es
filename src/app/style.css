@@ -2492,7 +2492,7 @@
   left: 47.22%;
   z-index: 0;
   width: 40.77%;
-  aspect-ratio: 587 / 669;
+  aspect-ratio: 290 / 298; /* Figma glove 2 */
   opacity: 1;
   transform: translate(-50%, -50%);
   pointer-events: none;
@@ -5959,7 +5959,8 @@
   .reveal-lines.section-title,
   .programs__intro .section-title,
   .knowledge .section-title,
-  .partners__title {
+  .partners__title,
+  .article-related__title {
     white-space: normal !important;
     max-width: 100%;
     overflow-wrap: break-word;
@@ -7149,7 +7150,7 @@
     line-height: 1.5;
   }
 
-  /* Mission — Figma mobile: title · globe 242×249 · body; desktop-style blur swap */
+  /* Mission — Figma 3221:95086 / panel 3221:95087 (390×560): title · globe 290×298 · body */
   .about-mission {
     min-height: 0;
     padding-block: 0;
@@ -7159,12 +7160,15 @@
     display: flex;
     flex-direction: column;
     align-items: center;
-    justify-content: space-between;
-    gap: 1.5rem;
+    justify-content: center; /* stack centered in the viewport while pinned */
+    gap: 0;
     position: relative;
-    height: 43.25rem; /* ~692 at 16px — fixed, no svh */
-    min-height: 0;
-    padding: 7.5rem 1.5rem 2.75rem; /* title further down */
+    box-sizing: border-box;
+    width: 100%;
+    height: 100vh;
+    min-height: 35rem; /* Figma panel 560 — never shorter */
+    /* sides center the 290 globe; block padding keeps edges clear */
+    padding: 2rem max(1.25rem, calc((100% - 18.125rem) / 2));
     overflow: hidden;
     text-align: center;
   }
@@ -7175,20 +7179,22 @@
     left: auto;
     z-index: 0;
     flex: none;
-    width: 15.125rem; /* 242 */
-    height: 15.5625rem; /* 249 */
-    max-width: 100%;
-    margin: 0;
-    opacity: 0.55;
+    width: 18.125rem; /* 290 — glove 2 */
+    height: 18.625rem; /* 298 */
+    max-width: none;
+    margin: 3.8875rem 0 2.59375rem; /* title→globe ≈62, globe→body ≈41.5 */
+    opacity: 1;
     transform: none;
     aspect-ratio: auto;
     pointer-events: none;
   }
 
   .about-mission__globe img {
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
+    display: block;
+    width: 18.125rem; /* Figma SVG root 290 — do not stretch to 100% */
+    height: 18.625rem; /* 298 */
+    max-width: none;
+    object-fit: fill; /* matches Figma 290×298 viewBox */
   }
 
   .about-mission__static {
@@ -7202,14 +7208,14 @@
     inset-inline: auto;
     z-index: 1;
     flex: none;
-    width: 100%;
-    max-width: 22.375rem;
+    width: auto;
+    max-width: none;
     margin: 0;
     color: var(--color-white);
-    font-size: 2.25rem;
+    font-size: 2.25rem; /* 36 — Figma title 193×43 */
     font-weight: 400;
-    line-height: 1.2;
-    white-space: normal;
+    line-height: 1.194; /* ≈43/36 */
+    white-space: nowrap;
     text-align: center;
     transform: none;
   }
@@ -7221,7 +7227,7 @@
     inset-inline: auto;
     z-index: 1;
     flex: none;
-    width: min(100%, 19.375rem);
+    width: min(19.375rem, 100%); /* 310 */
     max-width: 19.375rem;
     margin: 0;
     color: var(--color-white);
@@ -7761,8 +7767,7 @@
   }
 
   .article-body__grid,
-  .article-related__grid,
-  .article-sidebar {
+  .article-related__grid {
     grid-template-columns: 1fr;
   }
 
@@ -12567,9 +12572,26 @@ a.contact-detail__value:hover {
 .article-body__grid {
   display: grid;
   grid-template-columns: calc(100vw * 280 / 1440) minmax(0, calc(100vw * 740 / 1440));
-  gap: calc(100vw * 52 / 1440);
+  grid-template-areas:
+    "sidebar intro"
+    "sidebar body";
+  column-gap: calc(100vw * 52 / 1440);
+  row-gap: 0;
   align-items: start;
   justify-content: start;
+}
+
+.article-body__grid > .article-content__intro {
+  grid-area: intro;
+  max-width: calc(100vw * 740 / 1440);
+}
+
+.article-body__grid > .article-sidebar {
+  grid-area: sidebar;
+}
+
+.article-body__grid > .article-content {
+  grid-area: body;
 }
 
 @media (max-width: 48rem) {
@@ -12579,7 +12601,15 @@ a.contact-detail__value:hover {
 
   .article-body__grid {
     grid-template-columns: 1fr;
-    gap: 3.5rem;
+    grid-template-areas:
+      "intro"
+      "sidebar"
+      "body";
+    gap: 2rem;
+  }
+
+  .article-content > .article-content__section:first-child .article-content__heading {
+    margin-top: 0.5rem;
   }
 }
 
@@ -12819,7 +12849,7 @@ a.contact-detail__value:hover {
 .article-related__title {
   margin: 0;
   color: #18372e;
-  font-size: calc(100vw * 32 / 1440);
+  font-size: 2.5rem; /* same section heading scale as elsewhere */
   font-weight: 400;
   line-height: 1.2;
 }
@@ -12840,6 +12870,19 @@ a.contact-detail__value:hover {
 @media (max-width: 64rem) {
   .article-body__grid {
     grid-template-columns: 1fr;
+    grid-template-areas:
+      "intro"
+      "sidebar"
+      "body";
+    gap: 2rem;
+  }
+
+  .article-body__grid > .article-content__intro {
+    max-width: none;
+  }
+
+  .article-content > .article-content__section:first-child .article-content__heading {
+    margin-top: 0.5rem;
   }
 
   .article-sidebar {
@@ -12905,13 +12948,17 @@ a.contact-detail__value:hover {
   }
 
   .article-content__intro,
-  .article-content__heading,
-  .article-related__title {
+  .article-content__heading {
     font-size: 1.125rem;
   }
 
   .article-content__heading {
     font-size: 1.5rem;
+  }
+
+  .article-related__title {
+    font-size: 2.25rem; /* mobile section heading */
+    line-height: 1.2;
   }
 
   .article-content__intro {
