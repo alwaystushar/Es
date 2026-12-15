@@ -9178,8 +9178,8 @@
 */
 .partners-page {
   position: relative;
-  /* Natural content height; floor from Figma frame so field has room */
-  min-height: calc(100vw * 2257 / 1440);
+  /* Height from content — do not lock to Figma frame (was leaving a huge bottom gap) */
+  min-height: 0;
   padding-block: 0 5rem;
   background: #f9fcfb;
   overflow: hidden;
