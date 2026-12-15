@@ -5893,6 +5893,10 @@
     max-width: 22.375rem;
   }
 
+  .hero--organization .hero__stack {
+    margin-bottom: 1.75rem; /* nudge copy stack up from bottom */
+  }
+
   .hero__title,
   .hero--organization .hero__title {
     width: auto;
