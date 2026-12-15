@@ -65,61 +65,35 @@ export function AboutMission() {
 
     registerGsap();
     const context = gsap.context(() => {
-      // Mission visible; Vision waits below (comes up on scroll down)
-      if (isPhone) {
-        gsap.set([titleA, bodyA], { yPercent: 0 });
-        gsap.set([titleB, bodyB], { yPercent: 100 });
-      } else {
-        gsap.set([titleA, bodyA], { yPercent: 0, opacity: 1, filter: "blur(0px)" });
-        gsap.set([titleB, bodyB], { yPercent: 55, opacity: 0, filter: "blur(12px)" });
-      }
-
+      /* Same Mission→Vision swap on phone and desktop: blur out / blur in */
+      gsap.set([titleA, bodyA], { yPercent: 0, opacity: 1, filter: "blur(0px)" });
+      gsap.set([titleB, bodyB], { yPercent: 55, opacity: 0, filter: "blur(12px)" });
       gsap.set(globeEl, { scale: 1, transformOrigin: "50% 50%" });
 
-      if (isPhone) {
-        /* Mobile: copy slides (no fade); globe scales through the pin */
-        const tl = gsap.timeline({
-          scrollTrigger: {
-            trigger: root,
-            start: "top top",
-            end: "+=140%",
-            pin: pinEl,
-            scrub: 0.65,
-            invalidateOnRefresh: true,
-            anticipatePin: 1,
-          },
-        });
-
-        tl.to(globeEl, { scale: 1.35, ease: "none", duration: 1 }, 0)
-          .to({}, { duration: 0.22 }, 0)
-          .to([titleA, bodyA], { yPercent: -100, ease: "none", duration: 0.56 }, 0.22)
-          .to([titleB, bodyB], { yPercent: 0, ease: "none", duration: 0.56 }, 0.22)
-          .to({}, { duration: 0.22 });
-      } else {
+      if (!isPhone) {
         gsap.set(titleSlotEl, { clearProps: "insetInlineStart" });
         gsap.set(bodySlotEl, { clearProps: "insetInlineStart" });
-
-        const tl = gsap.timeline({
-          scrollTrigger: {
-            trigger: root,
-            start: "top top",
-            end: "+=160%",
-            pin: pinEl,
-            scrub: 0.65,
-            invalidateOnRefresh: true,
-          },
-        });
-
-        // Scroll down: Mission fades out with blur upward; Vision fades in from blur to crisp at center.
-        // Globe scales with the pin (same idea as the About hero field).
-        tl.to(globeEl, { scale: 1.22, ease: "none", duration: 1 }, 0)
-          .to({}, { duration: 0.18 }, 0)
-          .to(titleA, { yPercent: -55, opacity: 0, filter: "blur(12px)", ease: "power1.inOut", duration: 0.5 }, 0.2)
-          .to(bodyA, { yPercent: -55, opacity: 0, filter: "blur(12px)", ease: "power1.inOut", duration: 0.5 }, 0.24)
-          .to(titleB, { yPercent: 0, opacity: 1, filter: "blur(0px)", ease: "power1.inOut", duration: 0.55 }, 0.38)
-          .to(bodyB, { yPercent: 0, opacity: 1, filter: "blur(0px)", ease: "power1.inOut", duration: 0.55 }, 0.42)
-          .to({}, { duration: 0.2 });
       }
+
+      const tl = gsap.timeline({
+        scrollTrigger: {
+          trigger: root,
+          start: "top top",
+          end: isPhone ? "+=140%" : "+=160%",
+          pin: pinEl,
+          scrub: 0.65,
+          invalidateOnRefresh: true,
+          anticipatePin: isPhone ? 1 : undefined,
+        },
+      });
+
+      tl.to(globeEl, { scale: isPhone ? 1.28 : 1.22, ease: "none", duration: 1 }, 0)
+        .to({}, { duration: 0.18 }, 0)
+        .to(titleA, { yPercent: -55, opacity: 0, filter: "blur(12px)", ease: "power1.inOut", duration: 0.5 }, 0.2)
+        .to(bodyA, { yPercent: -55, opacity: 0, filter: "blur(12px)", ease: "power1.inOut", duration: 0.5 }, 0.24)
+        .to(titleB, { yPercent: 0, opacity: 1, filter: "blur(0px)", ease: "power1.inOut", duration: 0.55 }, 0.38)
+        .to(bodyB, { yPercent: 0, opacity: 1, filter: "blur(0px)", ease: "power1.inOut", duration: 0.55 }, 0.42)
+        .to({}, { duration: 0.2 });
     }, root);
 
     const refresh = () => ScrollTrigger.refresh();
@@ -136,11 +110,6 @@ export function AboutMission() {
   return (
     <section ref={section} className="about-mission" data-header-tone="light" aria-labelledby="about-mission-title">
       <div ref={pin} className="about-mission__pin">
-        <div className="about-mission__globe" aria-hidden="true">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img ref={globe} src={aboutMission.globe} alt="" width={704} height={725} />
-        </div>
-
         <h2 id="about-mission-title" ref={titleSlot} className="about-mission__title">
           <span className="about-mission__swap">
             <span ref={titleMission} className="about-mission__swap-item">
@@ -151,6 +120,11 @@ export function AboutMission() {
             </span>
           </span>
         </h2>
+
+        <div className="about-mission__globe" aria-hidden="true">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img ref={globe} src={aboutMission.globe} alt="" width={704} height={725} />
+        </div>
 
         <p ref={bodySlot} className="about-mission__body">
           <span className="about-mission__swap">

@@ -7126,7 +7126,7 @@
     line-height: 1.5;
   }
 
-  /* Mission — centered cluster (title + copy + globe) on phone */
+  /* Mission — Figma mobile: title · globe 242×249 · body; desktop-style blur swap */
   .about-mission {
     min-height: 0;
     padding-block: 0;
@@ -7136,28 +7136,29 @@
     display: flex;
     flex-direction: column;
     align-items: center;
-    justify-content: center;
+    justify-content: space-between;
     gap: 1.5rem;
     position: relative;
-    height: 100svh;
-    min-height: 35rem;
-    padding: 2rem 1.5rem;
+    height: 43.25rem; /* ~692 at 16px — fixed, no svh */
+    min-height: 0;
+    padding: 3.5rem 1.5rem 2.75rem; /* title a bit lower, body a bit higher */
     overflow: hidden;
     text-align: center;
   }
 
   .about-mission__globe {
-    position: absolute;
-    top: 50%;
-    left: 50%;
+    position: relative;
+    top: auto;
+    left: auto;
     z-index: 0;
-    width: min(99.28%, 24rem);
-    max-width: none;
-    height: auto;
-    aspect-ratio: 587 / 669;
+    flex: none;
+    width: 15.125rem; /* 242 */
+    height: 15.5625rem; /* 249 */
+    max-width: 100%;
     margin: 0;
-    opacity: 0.3;
-    transform: translate(-50%, -50%);
+    opacity: 0.55;
+    transform: none;
+    aspect-ratio: auto;
     pointer-events: none;
   }
 
@@ -7177,6 +7178,7 @@
     top: auto;
     inset-inline: auto;
     z-index: 1;
+    flex: none;
     width: 100%;
     max-width: 22.375rem;
     margin: 0;
@@ -7195,6 +7197,7 @@
     top: auto;
     inset-inline: auto;
     z-index: 1;
+    flex: none;
     width: min(100%, 19.375rem);
     max-width: 19.375rem;
     margin: 0;
@@ -7208,7 +7211,7 @@
 
   .about-mission__swap {
     display: grid;
-    overflow: hidden;
+    overflow: visible;
     width: 100%;
   }
 
@@ -7217,6 +7220,7 @@
     display: block;
     width: 100%;
     text-align: center;
+    will-change: transform, opacity, filter;
   }
 
   /* Journey CTA — home back to pre-svh 30rem; about/programs stay taller */
