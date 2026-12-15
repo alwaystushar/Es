@@ -43,8 +43,8 @@ export function Footer() {
               </p>
             </div>
             <div className="site-footer__certifications">
-              <Icon src="/assets/images/footer/badge-iso.svg" alt="ISO 9001" width={55} height={68} />
-              <Icon src="/assets/images/footer/badge-iqnet.svg" alt="IQNET" width={58} height={58} />
+              <Icon src="/assets/images/footer/badge-iso.svg" alt="ISO 9001" width={72} height={72} />
+              <Icon src="/assets/images/footer/badge-iqnet.svg" alt="IQNET" width={72} height={72} />
             </div>
           </div>
 

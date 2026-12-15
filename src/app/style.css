@@ -4182,8 +4182,9 @@
 
 .site-footer__logo img {
   width: 4.5rem; /* 72 */
-  height: auto;
+  height: 4.5rem;
   display: block;
+  object-fit: contain;
 }
 
 .site-footer__tagline {
@@ -4204,13 +4205,14 @@
   display: flex;
   align-items: center;
   gap: 1.5rem;
-  margin-top: 0.5rem;
+  margin-top: 0;
 }
 
 .site-footer__certifications img {
   display: block;
-  width: auto;
-  height: auto;
+  width: 4.5rem; /* match logo */
+  height: 4.5rem;
+  object-fit: contain;
 }
 
 .site-footer__partners {
@@ -6332,7 +6334,7 @@
   .site-footer__brand {
     display: flex;
     flex-direction: row;
-    align-items: flex-start;
+    align-items: flex-start; /* logo + badges share one top row */
     justify-content: space-between;
     max-width: 100%;
     gap: 2rem; /* 32 */
@@ -6348,26 +6350,20 @@
     flex: none;
   }
 
-  .site-footer__logo img {
-    width: 3.4125rem !important; /* 42 + 30% */
-    height: 3.4125rem !important;
+  .site-footer__logo img,
+  .site-footer__certifications img,
+  .site-footer__certifications img:first-child,
+  .site-footer__certifications img:last-child {
+    width: 3.5rem !important;
+    height: 3.5rem !important;
+    object-fit: contain;
   }
 
   .site-footer__certifications {
     flex: none;
     margin-top: 0;
-    gap: 2rem; /* 32 */
+    gap: 1.25rem;
     align-items: center;
-  }
-
-  .site-footer__certifications img:first-child {
-    width: 3.441rem; /* 55 */
-    height: 4.264rem; /* 68 */
-  }
-
-  .site-footer__certifications img:last-child {
-    width: 3.625rem; /* 58 */
-    height: 3.625rem;
   }
 
   .site-footer__tagline {
