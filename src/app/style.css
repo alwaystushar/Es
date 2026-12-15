@@ -7141,7 +7141,7 @@
     position: relative;
     height: 43.25rem; /* ~692 at 16px — fixed, no svh */
     min-height: 0;
-    padding: 3.5rem 1.5rem 2.75rem; /* title a bit lower, body a bit higher */
+    padding: 7.5rem 1.5rem 2.75rem; /* title further down */
     overflow: hidden;
     text-align: center;
   }
@@ -7467,62 +7467,16 @@
     border-radius: inherit;
   }
 
-  /*
-   * Figma 3129:89349 / 89371 / 89388 / 89405 — per-card image boxes.
-   * Tops nudged down from Figma where the design clipped hair/agal.
-   */
+  /* New portraits already framed — fill the card edge to edge */
   .about-experts__stack .about-expert__photo img,
   .about-experts__stack .about-expert.is-open .about-expert__photo img {
-    inset: auto !important;
-    right: auto !important;
-    bottom: auto !important;
+    inset: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
     max-width: none;
     object-fit: cover;
-    object-position: 50% 0%;
+    object-position: center center;
     transform: none !important;
-  }
-
-  /* image 140 — 404.9×485.8 at (-33.3, 24.9) on 358×420 */
-  .about-experts__stack .about-expert__photo--1 img,
-  .about-experts__stack .about-expert.is-open .about-expert__photo--1 img {
-    top: 5.9% !important;
-    left: -9.3% !important;
-    width: 113.1% !important;
-    height: 115.7% !important;
-    object-position: 50% 0%;
-  }
-
-  /* image 59 — 313.7×380.3 centered; keep hair inside the clip */
-  .about-experts__stack .about-expert__photo--2 img,
-  .about-experts__stack .about-expert.is-open .about-expert__photo--2 img {
-    top: 0 !important;
-    left: 50% !important;
-    width: 87.6% !important;
-    height: 90.5% !important;
-    object-position: 50% 8%;
-    transform: translateX(-50%) !important;
-  }
-
-  /* image 83 — 364.9 square; keep agal inside the clip */
-  .about-experts__stack .about-expert__photo--3 img,
-  .about-experts__stack .about-expert.is-open .about-expert__photo--3 img {
-    top: 0 !important;
-    left: 50% !important;
-    width: 102% !important;
-    height: 102% !important;
-    object-position: 50% 0%;
-    transform: translateX(-50%) !important;
-  }
-
-  /* green-bg portrait — milder than Figma’s 245% zoom so agal stays in frame */
-  .about-experts__stack .about-expert__photo--4 img,
-  .about-experts__stack .about-expert.is-open .about-expert__photo--4 img {
-    top: 0 !important;
-    left: 50% !important;
-    width: 145% !important;
-    height: 145% !important;
-    object-position: 48% 18%;
-    transform: translateX(-50%) !important;
   }
 
   .about-experts__stack .about-expert__shade {
@@ -8702,52 +8656,16 @@
 .expert-card__photo {
   position: absolute;
   z-index: 2;
-  inset-inline-start: -6.88%; /* -21.48/312 */
-  top: 3.79%; /* 15.9/420 */
-  width: 107.57%; /* 335.613/312 */
-  height: 95.89%; /* 402.735/420 */
-}
-
-/* Figma team-card photo frames — 3129:55334–55369 */
-.expert-card__photo--1 {
-  inset-inline-start: -17.98%; /* -56.11/312 */
-  top: -2.5%; /* pull up to cover mint backdrop */
-  width: 129.77%; /* 404.873/312 */
-  height: 122%; /* keep coverage after lift */
-}
-
-.expert-card__photo--2 {
-  inset-inline-start: -0.22%;
-  top: -6.85%; /* -28.75/420 */
-  width: 100.54%; /* 313.672/312 */
-  height: 90.54%; /* 380.251/420 */
-}
-
-.expert-card__photo--3 {
-  inset-inline-start: -8.48%;
-  top: -5.45%; /* -22.91/420 */
-  width: 116.95%; /* 364.895/312 */
-  height: 86.88%; /* 364.895/420 */
-}
-
-.expert-card__photo--4 {
-  inset-inline-start: -95.6%; /* -298.26/312 */
-  top: -8.64%; /* -36.28/420 */
-  width: 280.8%; /* 876.09/312 */
-  height: 208.59%; /* 876.09/420 */
+  inset: 0;
+  width: 100%;
+  height: 100%;
 }
 
 .expert-card__img {
+  width: 100%;
+  height: 100%;
   object-fit: cover;
-  object-position: center 18%;
-}
-
-.expert-card__photo--1 .expert-card__img {
-  object-position: center 12%;
-}
-
-.expert-card__photo--4 .expert-card__img {
-  object-position: 62% 18%;
+  object-position: center center;
 }
 
 .expert-card__shade {
@@ -10939,11 +10857,6 @@ a.contact-detail__value:hover {
   .expert-cards {
     grid-template-columns: 1fr;
     gap: 1rem;
-  }
-
-  .expert-card__photo--1 {
-    top: -2.5%;
-    height: 122%;
   }
 
   .expert-card__body,
