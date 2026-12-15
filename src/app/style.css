@@ -7221,9 +7221,9 @@
     text-align: center;
   }
 
-  /* Journey CTA — fixed mobile height (larger than 30rem, no svh/dvh) */
+  /* Journey CTA — home back to pre-svh 30rem; about/programs stay taller */
   .journey {
-    height: 38rem;
+    height: 30rem;
     min-height: 0;
     align-items: center;
     justify-content: center;
