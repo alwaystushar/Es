@@ -6347,8 +6347,8 @@
   }
 
   .site-footer__logo img {
-    width: 2.625rem !important; /* 42 — match header; beat Icon inline size */
-    height: 2.625rem !important;
+    width: 3.4125rem !important; /* 42 + 30% */
+    height: 3.4125rem !important;
   }
 
   .site-footer__certifications {
@@ -6468,14 +6468,14 @@
   .payment-badges {
     display: grid;
     grid-template-columns: repeat(4, max-content);
-    justify-content: space-between;
+    justify-content: start;
     align-items: center;
     width: 100%;
     max-width: none;
     margin-inline-start: 0;
     padding-block: 0.75rem;
     row-gap: 1.5rem; /* 24 */
-    column-gap: 0;
+    column-gap: 1.25rem; /* space between Apple Pay / mada / tabby */
   }
 
   .payment-badges__item--tabby {
@@ -12634,7 +12634,7 @@ a.contact-detail__value:hover {
 
 @media (max-width: 48rem) {
   .article-body {
-    padding-block: 0.5rem 2.5rem;
+    padding-block: 2rem 2.5rem; /* 32px top under hero */
   }
 
   .article-body__grid {
