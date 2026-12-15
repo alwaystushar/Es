@@ -24,6 +24,9 @@ export function ArticleDetail({ article, related }: ArticleDetailProps) {
   const heroImage = article.heroImage ?? article.image;
   const sections = article.sections ?? [];
   const bodyFallback = article.body.split("\n\n").filter(Boolean);
+  /* Lead sits above the meta card; fall back to the first body paragraph when intro is missing */
+  const leadText = article.intro ?? (sections.length === 0 ? bodyFallback[0] : undefined);
+  const bodyParas = article.intro || sections.length > 0 ? bodyFallback : bodyFallback.slice(1);
 
   return (
     <>
@@ -98,9 +101,9 @@ export function ArticleDetail({ article, related }: ArticleDetailProps) {
 
       <section id="article" className="article-body" aria-label={tr(locale, "Article")}>
         <div className="section-container article-body__grid">
-          {article.intro ? (
+          {leadText ? (
             <p className="article-content__intro">
-              <T>{article.intro}</T>
+              <T>{leadText}</T>
             </p>
           ) : null}
 
@@ -171,7 +174,7 @@ export function ArticleDetail({ article, related }: ArticleDetailProps) {
               ))
             ) : (
               <div className="article-content__section">
-                {bodyFallback.map((para) => (
+                {bodyParas.map((para) => (
                   <p key={para.slice(0, 24)} className="article-content__text">
                     <T>{para}</T>
                   </p>
