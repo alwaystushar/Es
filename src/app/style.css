@@ -6776,15 +6776,10 @@
 
   .partners-page__title--lines,
   .partners-page__bodies-title--lines {
-    width: 100%;
-    max-width: 22.375rem;
-    margin-inline: auto;
-    text-align: center;
-  }
-
-  .partners-page__bodies-title--lines {
-    text-align: start;
+    width: max-content;
+    max-width: 100%;
     margin-inline: 0;
+    text-align: start;
   }
 
   .why__title--lines {
@@ -9401,11 +9396,15 @@
 
 .partners-page__bodies-title {
   margin: 0 0 calc(100vw * (1206.027 - 987.855 - 116) / 1440);
-  max-width: calc(100vw * 460 / 1440);
+  max-width: calc(100vw * 640 / 1440);
   font-size: calc(100vw * 48 / 1440);
   font-weight: var(--font-weight-regular);
   line-height: 1.2;
   color: #1b2a22;
+}
+
+.partners-page__bodies-title--lines .display-title-line {
+  white-space: nowrap;
 }
 
 .partners-page__list {
@@ -11327,12 +11326,21 @@ a.contact-detail__value:hover {
   }
 
   .partners-page__title,
-  .partners-page__body,
-  .partners-page__bodies-title {
+  .partners-page__body {
     width: 100%;
     max-width: 100%;
     min-width: 0;
     overflow-wrap: break-word;
+  }
+
+  .partners-page__bodies-title {
+    width: max-content;
+    max-width: 100%;
+    min-width: 0;
+  }
+
+  .partners-page__bodies-title--lines {
+    font-size: clamp(1.625rem, 7.2vw, 2.25rem);
   }
 
   .partners-page__hero {

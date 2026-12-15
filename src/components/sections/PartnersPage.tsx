@@ -11,7 +11,7 @@ import { MQ_PHONE } from "@/lib/breakpoints";
 
 const PARTNERS_HERO_MOBILE_LINES = ["When expertise", "comes together,", "learning goes further"] as const;
 const PARTNERS_BODIES_TITLE = "Trusted across Saudi Arabia’s institutional landscape";
-const PARTNERS_BODIES_MOBILE_LINES = ["Trusted across Saudi", "Arabia’s institutional", "landscape"] as const;
+const PARTNERS_BODIES_LINES = ["Trusted across Saudi Arabia’s", "institutional landscape"] as const;
 
 const ASSET_BASE = "/assets/logos/partners-page";
 
@@ -375,19 +375,13 @@ export function PartnersSection() {
       {/* Bodies */}
       <div className="partners-page__bodies" aria-labelledby="partners-accrediting-title">
         <div className="partners-page__inset">
-          {isPhone ? (
-            <DisplayTitleLines
-              as="h2"
-              id="partners-accrediting-title"
-              className="partners-page__bodies-title partners-page__bodies-title--lines"
-              title={PARTNERS_BODIES_TITLE}
-              lines={PARTNERS_BODIES_MOBILE_LINES}
-            />
-          ) : (
-            <RevealLines id="partners-accrediting-title" as="h2" className="partners-page__bodies-title" playOnMount>
-              {PARTNERS_BODIES_TITLE}
-            </RevealLines>
-          )}
+          <DisplayTitleLines
+            as="h2"
+            id="partners-accrediting-title"
+            className="partners-page__bodies-title partners-page__bodies-title--lines"
+            title={PARTNERS_BODIES_TITLE}
+            lines={PARTNERS_BODIES_LINES}
+          />
         </div>
 
         <div className="partners-page__list">
