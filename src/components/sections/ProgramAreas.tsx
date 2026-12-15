@@ -14,7 +14,8 @@ import { useDocumentDirection } from "@/hooks/useDocumentDirection";
 import { useIsomorphicLayoutEffect } from "@/hooks/useIsomorphicLayoutEffect";
 import { useMediaQuery } from "@/hooks/useMediaQuery";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
-import { MQ_TABLET } from "@/lib/breakpoints";
+import { MQ_PHONE, MQ_TABLET } from "@/lib/breakpoints";
+import { DisplayTitleLines } from "@/components/ui/DisplayTitleLines";
 import { T, tr, useLocale } from "@/i18n/locale";
 import { gsap, registerGsap, ScrollTrigger } from "@/lib/gsap";
 import "swiper/css";
@@ -51,6 +52,7 @@ export function ProgramAreas({
   const direction = useDocumentDirection();
   const reduced = useReducedMotion();
   const isTabletDown = useMediaQuery(MQ_TABLET);
+  const isPhone = useMediaQuery(MQ_PHONE);
   const { locale } = useLocale();
   const forced = !reduced && isTabletDown === false;
   const [generation, setGeneration] = useState(0);
@@ -112,21 +114,16 @@ export function ProgramAreas({
         <div className="areas__heading section-intro">
           <Eyebrow>{eyebrow}</Eyebrow>
           <div className="areas__split">
-            {titleLines ? (
-              <h2 id="areas-title" className="section-title section-title--display areas__title">
-                <span className="loc-en">
-                  {titleLines.map((line) => (
-                    <span key={line} className="areas__title-line">
-                      {line}
-                    </span>
-                  ))}
-                </span>
-                <span className="loc-ar">
-                  <T>{title}</T>
-                </span>
-              </h2>
+            {titleLines && isPhone ? (
+              <DisplayTitleLines
+                as="h2"
+                id="areas-title"
+                className="section-title section-title--display areas__title areas__title--lines"
+                title={title}
+                lines={titleLines}
+              />
             ) : (
-              <RevealLines id="areas-title" as="h2" className="section-title section-title--display">
+              <RevealLines id="areas-title" as="h2" className="section-title section-title--display areas__title">
                 {title}
               </RevealLines>
             )}

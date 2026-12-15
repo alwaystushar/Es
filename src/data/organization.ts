@@ -105,6 +105,12 @@ export const orgWhyIntro = {
   eyebrow: "Why ES Learning?",
   title: "Why choose ES Learning for your team?",
   mobileTitle: "Learning You Can Put to Work",
+  mobileTitleLines: ["Learning you can", "put to work"] as const,
+} as const;
+
+export const orgProcessIntro = {
+  title: "From needs analysis to impact measurement",
+  titleLines: ["From needs analysis", "to impact measurement"] as const,
 } as const;
 
 export const orgProcessSteps = [

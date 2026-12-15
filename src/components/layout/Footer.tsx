@@ -9,7 +9,7 @@ import { LocalizedImage, T, tr, useLocale } from "@/i18n/locale";
 
 const socials = [
   { label: "ES Learning on X", href: "https://x.com", icon: "/assets/icons/social-x.svg" },
-  { label: "ES Learning on Instagram", href: "https://www.instagram.com", icon: "/assets/icons/social-instagram.svg" },
+  { label: "ES Learning on LinkedIn", href: "https://www.linkedin.com", icon: "/assets/icons/social-linkedin.svg" },
   { label: "ES Learning on YouTube", href: "https://www.youtube.com", icon: "/assets/icons/social-youtube.svg" },
   { label: "ES Learning on TikTok", href: "https://www.tiktok.com", icon: "/assets/icons/social-tiktok.svg" },
   { label: "ES Learning on Snapchat", href: "https://www.snapchat.com", icon: "/assets/icons/social-snapchat.svg" },
@@ -28,18 +28,20 @@ export function Footer() {
       <div className="section-container">
         <div className="site-footer__main">
           <div className="site-footer__brand">
-            <Link href="/" aria-label={tr(locale, "ES Learning home")} className="site-footer__logo">
-              <Icon src="/assets/logos/logo.svg" width={72} height={72} />
-            </Link>
-            <p className="site-footer__tagline">
-              <span className="loc-en">
-                <span className="site-footer__tagline-line">From learning to impact</span>
-                <span className="site-footer__tagline-line">you can see</span>
-              </span>
-              <span className="loc-ar">
-                <T>From learning to impact you can see</T>
-              </span>
-            </p>
+            <div className="site-footer__brand-lead">
+              <Link href="/" aria-label={tr(locale, "ES Learning home")} className="site-footer__logo">
+                <Icon src="/assets/logos/logo.svg" width={84} height={84} />
+              </Link>
+              <p className="site-footer__tagline" aria-label={tr(locale, "From learning to impact you can see")}>
+                <span className="loc-en">
+                  <span className="site-footer__tagline-line">From learning to</span>
+                  <span className="site-footer__tagline-line">impact you can see</span>
+                </span>
+                <span className="loc-ar">
+                  <T>From learning to impact you can see</T>
+                </span>
+              </p>
+            </div>
             <div className="site-footer__certifications">
               <Icon src="/assets/images/footer/badge-iso.svg" alt="ISO 9001" width={55} height={68} />
               <Icon src="/assets/images/footer/badge-iqnet.svg" alt="IQNET" width={58} height={58} />
@@ -89,25 +91,30 @@ export function Footer() {
               className="license"
               src="/assets/images/footer/tvtc.png"
               alt="Technical and Vocational Training Corporation"
-              width={220}
-              height={124}
+              width={162}
+              height={91}
             />
             <LocalizedImage
               className="site-footer__bptrends"
               src="/assets/images/footer/bptrends.png"
               alt="BPTrends"
-              width={150}
-              height={60}
+              width={131}
+              height={52}
             />
           </div>
           <div className="payment-badges">
-            <Icon src="/assets/images/footer/badge-visa.svg" alt="Visa" width={64} height={23} />
-            <Icon src="/assets/images/footer/badge-apple-pay.svg" alt="Apple Pay" width={67} height={28} />
-            <Icon src="/assets/images/footer/badge-mada.svg" alt="mada" width={77} height={25} />
-            <Icon src="/assets/images/footer/badge-tamara.svg" alt="tamara" width={97} height={19} />
-            <Icon src="/assets/images/footer/badge-tabby.svg" alt="tabby" width={80} height={22} />
+            <div className="payment-badges__row">
+              <Icon src="/assets/images/footer/badge-visa.svg" alt="Visa" width={53} height={19} />
+              <Icon src="/assets/images/footer/badge-apple-pay.svg" alt="Apple Pay" width={54} height={22} />
+              <Icon src="/assets/images/footer/badge-mada.svg" alt="mada" width={61} height={20} />
+              <Icon src="/assets/images/footer/badge-tabby.svg" alt="tabby" width={65} height={17} />
+            </div>
+            <div className="payment-badges__row payment-badges__row--secondary">
+              <Icon src="/assets/images/footer/badge-tamara.svg" alt="tamara" width={78} height={15} />
+            </div>
           </div>
         </div>
+
       </div>
 
       <div className="site-footer__legal">

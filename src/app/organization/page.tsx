@@ -46,6 +46,7 @@ export default function OrganizationPage() {
         eyebrow={orgWhyIntro.eyebrow}
         title={orgWhyIntro.title}
         mobileTitle={orgWhyIntro.mobileTitle}
+        mobileTitleLines={orgWhyIntro.mobileTitleLines}
         copy={null}
         items={orgWhyItems}
       />
@@ -53,6 +54,7 @@ export default function OrganizationPage() {
       <Partners />
       <Journey
         title="What does your organization need to develop?"
+        titleLines={["What does your organization", "need to develop?"]}
         body="Tell us about your need or challenge and our team will discuss the right next step."
         primaryLabel="Contact us"
         primaryHref="/contact"

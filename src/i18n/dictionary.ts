@@ -152,6 +152,10 @@ export const dictionary: Record<string, string> = {
   "Enhance your capabilities to embrace new opportunities, deepen your knowledge, & advance your professional journey.":
     "طوّر قدراتك لاغتنام فرص جديدة، وتعميق معرفتك، والمضي قدمًا في مسيرتك المهنية.",
   "Explore Programs": "استكشف البرامج",
+  "Explore Webinars": "استكشف الندوات",
+  "View Details": "عرض التفاصيل",
+  "View Trainee": "عرض المتدربين",
+  "Read the Article": "اقرأ المقال",
   "320 Total Reviews": "٣٢٠ تقييمًا",
   "Learners and a facilitator working together in a classroom": "متعلمون وميسّر يعملون معًا في قاعة تدريب",
   "A Growing Record of Impact": "سجل متنامٍ من الأثر",

@@ -3,11 +3,29 @@
 import { useState } from "react";
 import Image from "next/image";
 import { Button } from "@/components/ui/Button";
+import { DisplayTitleLines } from "@/components/ui/DisplayTitleLines";
 import { T, tr, useLocale } from "@/i18n/locale";
 import { seminarHeroSlides } from "@/data/seminars";
+import { useMediaQuery } from "@/hooks/useMediaQuery";
+import { MQ_PHONE } from "@/lib/breakpoints";
+
+const SEMINAR_HERO_MOBILE_LINES: Record<string, readonly string[]> = {
+  "Expert conversations that broaden your perspective": [
+    "Expert conversations",
+    "that broaden your",
+    "perspective",
+  ],
+  "From strategy to measurable performance": ["From strategy to", "measurable performance"],
+  "Leadership in practice: building high-performance teams": [
+    "Leadership in practice:",
+    "building high-performance",
+    "teams",
+  ],
+};
 
 export function SeminarsHero() {
   const { locale } = useLocale();
+  const isPhone = useMediaQuery(MQ_PHONE);
   const [activeIndex, setActiveIndex] = useState(0);
   const totalSlides = seminarHeroSlides.length;
   const activeSlide = seminarHeroSlides[activeIndex];
@@ -56,9 +74,19 @@ export function SeminarsHero() {
       <div className="seminars-hero__layout section-container">
         <div className="seminars-hero__copy">
           <div className="seminars-hero__text">
-            <h1 id="seminars-hero-title" className="seminars-hero__title">
-              <T>{activeSlide.title}</T>
-            </h1>
+            {isPhone && SEMINAR_HERO_MOBILE_LINES[activeSlide.title] ? (
+              <DisplayTitleLines
+                as="h1"
+                id="seminars-hero-title"
+                className="seminars-hero__title seminars-hero__title--lines"
+                title={activeSlide.title}
+                lines={SEMINAR_HERO_MOBILE_LINES[activeSlide.title]}
+              />
+            ) : (
+              <h1 id="seminars-hero-title" className="seminars-hero__title">
+                <T>{activeSlide.title}</T>
+              </h1>
+            )}
             <p className="seminars-hero__body">
               <T>{activeSlide.body}</T>
             </p>

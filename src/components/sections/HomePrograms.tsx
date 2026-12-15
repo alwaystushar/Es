@@ -10,6 +10,7 @@ import { FieldWash } from "@/components/ui/FieldWash";
 import { Icon } from "@/components/ui/Icon";
 import { ProgramListCard } from "@/components/ui/ProgramListCard";
 import { RevealLines } from "@/components/animation/RevealLines";
+import { DisplayTitleLines } from "@/components/ui/DisplayTitleLines";
 import { useDocumentDirection } from "@/hooks/useDocumentDirection";
 import { useMediaQuery } from "@/hooks/useMediaQuery";
 import { MQ_PHONE } from "@/lib/breakpoints";
@@ -46,9 +47,19 @@ export function HomePrograms() {
       <div className="section-container">
         <div className="home-programs__intro section-intro">
           <Eyebrow>Featured Programs</Eyebrow>
-          <RevealLines id="home-programs-title" as="h2" className="home-programs__title">
-            Find your next program
-          </RevealLines>
+          {isPhone ? (
+            <DisplayTitleLines
+              as="h2"
+              id="home-programs-title"
+              className="home-programs__title"
+              title="Find your next program"
+              lines={["Find your next", "program"]}
+            />
+          ) : (
+            <RevealLines id="home-programs-title" as="h2" className="home-programs__title">
+              Find your next program
+            </RevealLines>
+          )}
           <RevealLines as="p" className="home-programs__copy" duration={0.7} stagger={0.08}>
             Browse upcoming programs to find the right fit for your development goals.
           </RevealLines>

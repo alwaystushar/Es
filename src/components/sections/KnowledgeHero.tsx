@@ -2,6 +2,7 @@
 
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Eyebrow } from "@/components/ui/Eyebrow";
+import { DisplayTitleLines } from "@/components/ui/DisplayTitleLines";
 import { RevealLines } from "@/components/animation/RevealLines";
 import { T, tr, useLocale } from "@/i18n/locale";
 import type { KnowledgeCategorySlug } from "@/data/knowledge";
@@ -10,6 +11,9 @@ import { useDocumentDirection } from "@/hooks/useDocumentDirection";
 import { useMediaQuery } from "@/hooks/useMediaQuery";
 import { MQ_PHONE } from "@/lib/breakpoints";
 import "swiper/css";
+
+const KNOWLEDGE_TITLE = "Insights that bring workplace challenges into focus";
+const KNOWLEDGE_MOBILE_LINES = ["Insights that bring", "workplace", "challenges into focus"] as const;
 
 type KnowledgeHeroProps = {
   activeFilter: KnowledgeCategorySlug;
@@ -41,9 +45,19 @@ export function KnowledgeHero({ activeFilter, searchQuery, onFilterChange, onSea
       <div className="section-container knowledge-page-hero__inner">
         <div className="knowledge-page-hero__heading">
           <Eyebrow>Knowledge Hub</Eyebrow>
-          <RevealLines id="knowledge-page-title" as="h1" className="knowledge-page-hero__title" playOnMount>
-            Insights that bring workplace challenges into focus
-          </RevealLines>
+          {isPhone ? (
+            <DisplayTitleLines
+              as="h1"
+              id="knowledge-page-title"
+              className="knowledge-page-hero__title knowledge-page-hero__title--lines"
+              title={KNOWLEDGE_TITLE}
+              lines={KNOWLEDGE_MOBILE_LINES}
+            />
+          ) : (
+            <RevealLines id="knowledge-page-title" as="h1" className="knowledge-page-hero__title" playOnMount>
+              {KNOWLEDGE_TITLE}
+            </RevealLines>
+          )}
           <p className="knowledge-page-hero__body">
             <T>Explore ES Learning articles, updates and resources that help build capabilities and strengthen performance.</T>
           </p>

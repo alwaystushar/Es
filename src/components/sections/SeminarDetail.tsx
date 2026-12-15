@@ -135,8 +135,8 @@ export function SeminarDetail({ seminar }: SeminarDetailProps) {
                 <T>{seminar.description}</T>
               </p>
             </div>
-            <Button href="/programs" variant="white" className="seminar-detail-hero__cta">
-              Explore Programs
+            <Button href="#about" variant="white" className="seminar-detail-hero__cta">
+              View Details
             </Button>
           </div>
 
@@ -167,7 +167,7 @@ export function SeminarDetail({ seminar }: SeminarDetailProps) {
         </div>
       </section>
 
-      <section className="seminar-detail-body" aria-labelledby="seminar-about-title">
+      <section id="about" className="seminar-detail-body" aria-labelledby="seminar-about-title">
         <div className="section-container seminar-detail-body__grid">
           <div className="seminar-detail-body__left">
             <div className="seminar-detail-body__about">

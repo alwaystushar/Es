@@ -18,6 +18,7 @@ function localize(text: string, locale: string) {
 export function AboutMission() {
   const section = useRef<HTMLElement>(null);
   const pin = useRef<HTMLDivElement>(null);
+  const globe = useRef<HTMLImageElement>(null);
   const titleSlot = useRef<HTMLHeadingElement>(null);
   const bodySlot = useRef<HTMLParagraphElement>(null);
   const titleMission = useRef<HTMLSpanElement>(null);
@@ -40,6 +41,7 @@ export function AboutMission() {
   useIsomorphicLayoutEffect(() => {
     const root = section.current;
     const pinEl = pin.current;
+    const globeEl = globe.current;
     const titleSlotEl = titleSlot.current;
     const bodySlotEl = bodySlot.current;
     const titleA = titleMission.current;
@@ -49,6 +51,7 @@ export function AboutMission() {
     if (
       !root ||
       !pinEl ||
+      !globeEl ||
       !titleSlotEl ||
       !bodySlotEl ||
       !titleA ||
@@ -71,8 +74,10 @@ export function AboutMission() {
         gsap.set([titleB, bodyB], { yPercent: 55, opacity: 0, filter: "blur(12px)" });
       }
 
+      gsap.set(globeEl, { scale: 1, transformOrigin: "50% 50%" });
+
       if (isPhone) {
-        /* Mobile keeps Figma positions fixed — only the copy swaps */
+        /* Mobile: copy slides (no fade); globe scales through the pin */
         const tl = gsap.timeline({
           scrollTrigger: {
             trigger: root,
@@ -85,7 +90,8 @@ export function AboutMission() {
           },
         });
 
-        tl.to({}, { duration: 0.22 })
+        tl.to(globeEl, { scale: 1.35, ease: "none", duration: 1 }, 0)
+          .to({}, { duration: 0.22 }, 0)
           .to([titleA, bodyA], { yPercent: -100, ease: "none", duration: 0.56 }, 0.22)
           .to([titleB, bodyB], { yPercent: 0, ease: "none", duration: 0.56 }, 0.22)
           .to({}, { duration: 0.22 });
@@ -105,7 +111,9 @@ export function AboutMission() {
         });
 
         // Scroll down: Mission fades out with blur upward; Vision fades in from blur to crisp at center.
-        tl.to({}, { duration: 0.18 })
+        // Globe scales with the pin (same idea as the About hero field).
+        tl.to(globeEl, { scale: 1.22, ease: "none", duration: 1 }, 0)
+          .to({}, { duration: 0.18 }, 0)
           .to(titleA, { yPercent: -55, opacity: 0, filter: "blur(12px)", ease: "power1.inOut", duration: 0.5 }, 0.2)
           .to(bodyA, { yPercent: -55, opacity: 0, filter: "blur(12px)", ease: "power1.inOut", duration: 0.5 }, 0.24)
           .to(titleB, { yPercent: 0, opacity: 1, filter: "blur(0px)", ease: "power1.inOut", duration: 0.55 }, 0.38)
@@ -130,7 +138,7 @@ export function AboutMission() {
       <div ref={pin} className="about-mission__pin">
         <div className="about-mission__globe" aria-hidden="true">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={aboutMission.globe} alt="" width={704} height={725} />
+          <img ref={globe} src={aboutMission.globe} alt="" width={704} height={725} />
         </div>
 
         <h2 id="about-mission-title" ref={titleSlot} className="about-mission__title">

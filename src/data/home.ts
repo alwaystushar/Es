@@ -296,6 +296,6 @@ export const companyLinks = [
 
 export const legalLinks = [
   { label: "Terms & Condition", href: "/terms" },
-  { label: "Privacy Policy", href: "/privacy" },
   { label: "Quality Policy", href: "/quality" },
+  { label: "Privacy Policy", href: "/privacy" },
 ] as const;

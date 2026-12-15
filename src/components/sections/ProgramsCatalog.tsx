@@ -9,11 +9,15 @@ import { Eyebrow } from "@/components/ui/Eyebrow";
 import { Icon } from "@/components/ui/Icon";
 import { ProgramListCard } from "@/components/ui/ProgramListCard";
 import { RevealLines } from "@/components/animation/RevealLines";
+import { DisplayTitleLines } from "@/components/ui/DisplayTitleLines";
 import { T, tr, useLocale } from "@/i18n/locale";
 import { useDocumentDirection } from "@/hooks/useDocumentDirection";
 import { useMediaQuery } from "@/hooks/useMediaQuery";
 import { MQ_PHONE } from "@/lib/breakpoints";
 import "swiper/css";
+
+const PROGRAMS_TITLE = "Find Your Next Program";
+const PROGRAMS_MOBILE_LINES = ["Find Your Next", "Program"] as const;
 
 const subjectOptions = programSubjectAreas.map((label) => ({
   value: label,
@@ -67,9 +71,19 @@ export function ProgramsCatalog() {
       <div className="section-container">
         <div className="programs-catalog__intro">
           <Eyebrow>Training Programs</Eyebrow>
-          <RevealLines id="programs-catalog-title" as="h1" className="programs-catalog__title" playOnMount>
-            Find Your Next Program
-          </RevealLines>
+          {isPhone ? (
+            <DisplayTitleLines
+              as="h1"
+              id="programs-catalog-title"
+              className="programs-catalog__title programs-catalog__title--lines"
+              title={PROGRAMS_TITLE}
+              lines={PROGRAMS_MOBILE_LINES}
+            />
+          ) : (
+            <RevealLines id="programs-catalog-title" as="h1" className="programs-catalog__title" playOnMount>
+              {PROGRAMS_TITLE}
+            </RevealLines>
+          )}
         </div>
 
         <div className="programs-catalog__search">

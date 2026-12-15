@@ -15,8 +15,8 @@ export const seminarSubjectAreas = [
 export const seminarHero = {
   title: "Expert conversations that broaden your perspective",
   body: "Join specialist-led webinars exploring important workplace topics and sharing ideas that strengthen professional knowledge and performance.",
-  cta: "Explore Programs",
-  ctaHref: "/programs",
+  cta: "Explore Webinars",
+  ctaHref: "#catalog",
   image: "/assets/images/seminars/hero-bg.png",
   imageAlt: "Professionals seated in a webinar amphitheatre",
 } as const;
@@ -26,16 +26,16 @@ export const seminarHeroSlides = [
   {
     title: "From strategy to measurable performance",
     body: "Discover how specialist-led webinars help teams turn strategic objectives into actionable plans and measurable business results.",
-    cta: "Explore Programs",
-    ctaHref: "/programs",
+    cta: "Explore Webinars",
+    ctaHref: "#catalog",
     image: "/assets/images/seminars/cards/strategy-performance.webp",
     imageAlt: "Presenter speaking into a microphone at a webinar",
   },
   {
     title: "Leadership in practice: building high-performance teams",
     body: "Practical frameworks for developing leadership presence, communicating vision, and driving results across your organization.",
-    cta: "Explore Programs",
-    ctaHref: "/programs",
+    cta: "Explore Webinars",
+    ctaHref: "#catalog",
     image: "/assets/images/seminars/cards/bpm-decision-makers.webp",
     imageAlt: "Speaker presenting on stage to a webinar audience",
   },

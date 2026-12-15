@@ -1,8 +1,17 @@
+"use client";
+
 import { Button } from "@/components/ui/Button";
+import { DisplayTitleLines } from "@/components/ui/DisplayTitleLines";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { RevealLines } from "@/components/animation/RevealLines";
 import { T } from "@/i18n/locale";
 import { partnerBodies, partnersPageHero } from "@/data/partners-page";
+import { useMediaQuery } from "@/hooks/useMediaQuery";
+import { MQ_PHONE } from "@/lib/breakpoints";
+
+const PARTNERS_HERO_MOBILE_LINES = ["When expertise", "comes together,", "learning goes further"] as const;
+const PARTNERS_BODIES_TITLE = "Trusted across Saudi Arabia’s institutional landscape";
+const PARTNERS_BODIES_MOBILE_LINES = ["Trusted across Saudi", "Arabia’s institutional", "landscape"] as const;
 
 const ASSET_BASE = "/assets/logos/partners-page";
 
@@ -301,6 +310,8 @@ function PrivateSectorLogos() {
  * Shared wash + field + white overlay sit behind hero copy and partner rows.
  */
 export function PartnersSection() {
+  const isPhone = useMediaQuery(MQ_PHONE);
+
   return (
     <section className="partners-page" data-header-tone="default" aria-labelledby="partners-hero-title">
       {/* Soft lime/green blobs — Figma 3186:28903 */}
@@ -335,9 +346,19 @@ export function PartnersSection() {
           <div className="partners-page__hero-copy">
             <div className="partners-page__hero-heading">
               <Eyebrow>{partnersPageHero.eyebrow}</Eyebrow>
-              <RevealLines id="partners-hero-title" as="h1" className="partners-page__title" playOnMount>
-                {partnersPageHero.title}
-              </RevealLines>
+              {isPhone ? (
+                <DisplayTitleLines
+                  as="h1"
+                  id="partners-hero-title"
+                  className="partners-page__title partners-page__title--lines"
+                  title={partnersPageHero.title}
+                  lines={PARTNERS_HERO_MOBILE_LINES}
+                />
+              ) : (
+                <RevealLines id="partners-hero-title" as="h1" className="partners-page__title" playOnMount>
+                  {partnersPageHero.title}
+                </RevealLines>
+              )}
             </div>
             <p className="partners-page__body">
               <T>{partnersPageHero.body}</T>
@@ -354,9 +375,19 @@ export function PartnersSection() {
       {/* Bodies */}
       <div className="partners-page__bodies" aria-labelledby="partners-accrediting-title">
         <div className="partners-page__inset">
-          <RevealLines id="partners-accrediting-title" as="h2" className="partners-page__bodies-title" playOnMount>
-            Trusted across Saudi Arabia’s institutional landscape
-          </RevealLines>
+          {isPhone ? (
+            <DisplayTitleLines
+              as="h2"
+              id="partners-accrediting-title"
+              className="partners-page__bodies-title partners-page__bodies-title--lines"
+              title={PARTNERS_BODIES_TITLE}
+              lines={PARTNERS_BODIES_MOBILE_LINES}
+            />
+          ) : (
+            <RevealLines id="partners-accrediting-title" as="h2" className="partners-page__bodies-title" playOnMount>
+              {PARTNERS_BODIES_TITLE}
+            </RevealLines>
+          )}
         </div>
 
         <div className="partners-page__list">

@@ -1,3 +1,5 @@
+"use client";
+
 import { HeroAudience } from "@/components/sections/HeroAudience";
 import { Button } from "@/components/ui/Button";
 import { LocalizedImage, T } from "@/i18n/locale";
@@ -5,6 +7,9 @@ import { Stars } from "@/components/ui/Stars";
 import { RevealImage } from "@/components/animation/RevealImage";
 import { Odometer } from "@/components/animation/Odometer";
 import { RevealLines } from "@/components/animation/RevealLines";
+import { DisplayTitleLines } from "@/components/ui/DisplayTitleLines";
+import { useMediaQuery } from "@/hooks/useMediaQuery";
+import { MQ_PHONE } from "@/lib/breakpoints";
 
 type HeroProps = {
   variant?: "individual" | "organization";
@@ -34,6 +39,9 @@ export function Hero({
   showReviews = variant === "individual",
 }: HeroProps) {
   const organization = variant === "organization";
+  const isPhone = useMediaQuery(MQ_PHONE);
+  /* Org keeps forced lines on all breakpoints; individual only on phone (Figma mobile breaks). */
+  const useForcedLines = Boolean(titleLines) && (organization || isPhone);
 
   return (
     <section
@@ -49,19 +57,14 @@ export function Hero({
         <div className="hero__copy">
           <HeroAudience />
           <div className="hero__stack">
-            {titleLines ? (
-              <h1 id="hero-title" className="hero__title">
-                <span className="loc-en">
-                  {titleLines.map((line) => (
-                    <span key={line} className="hero__title-line">
-                      {line}
-                    </span>
-                  ))}
-                </span>
-                <span className="loc-ar">
-                  <T>{title}</T>
-                </span>
-              </h1>
+            {useForcedLines && titleLines ? (
+              <DisplayTitleLines
+                as="h1"
+                id="hero-title"
+                className="hero__title hero__title--lines"
+                title={title}
+                lines={titleLines}
+              />
             ) : (
               <RevealLines id="hero-title" as="h1" className="hero__title" playOnMount>
                 {title}

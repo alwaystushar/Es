@@ -10,6 +10,7 @@ import { Eyebrow } from "@/components/ui/Eyebrow";
 import { FieldWash } from "@/components/ui/FieldWash";
 import { Icon } from "@/components/ui/Icon";
 import { RevealLines } from "@/components/animation/RevealLines";
+import { DisplayTitleLines } from "@/components/ui/DisplayTitleLines";
 import { useDocumentDirection } from "@/hooks/useDocumentDirection";
 import { useMediaQuery } from "@/hooks/useMediaQuery";
 import { MQ_PHONE } from "@/lib/breakpoints";
@@ -36,6 +37,7 @@ type WhyProps = {
   eyebrow?: string;
   title?: string;
   mobileTitle?: string;
+  mobileTitleLines?: readonly string[];
   copy?: string | null;
   items?: readonly WhyItem[] | WhyItem[];
 };
@@ -132,6 +134,7 @@ export function Why({
   eyebrow = "Why ES Learning?",
   title = "Learning you can put to work",
   mobileTitle,
+  mobileTitleLines,
   copy = "The value of a program lies not in how much information it covers, but in how it strengthens the way you think, work, and apply what you learn.",
   items = whyItems,
 }: WhyProps) {
@@ -139,6 +142,11 @@ export function Why({
   const direction = useDocumentDirection();
   const isPhone = useMediaQuery(MQ_PHONE);
   const activeTitle = isPhone && mobileTitle ? mobileTitle : title;
+  const defaultHomeTitleLines = ["Learning you can", "put to work"] as const;
+  const phoneTitleLines = isPhone
+    ? mobileTitleLines ?? (mobileTitle ? null : defaultHomeTitleLines)
+    : null;
+  const lineBreakTitle = mobileTitleLines && isPhone && mobileTitle ? mobileTitle : title;
   const { locale } = useLocale();
   const [openTitle, setOpenTitle] = useState<string | null>(null);
   const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
@@ -160,9 +168,19 @@ export function Why({
       <div className="section-container">
         <div className="why__intro section-intro">
           <Eyebrow>{eyebrow}</Eyebrow>
-          <RevealLines key={activeTitle} id="why-title" as="h2" className="section-title">
-            {activeTitle}
-          </RevealLines>
+          {phoneTitleLines ? (
+            <DisplayTitleLines
+              as="h2"
+              id="why-title"
+              className="section-title why__title why__title--lines"
+              title={lineBreakTitle}
+              lines={phoneTitleLines}
+            />
+          ) : (
+            <RevealLines key={activeTitle} id="why-title" as="h2" className="section-title">
+              {activeTitle}
+            </RevealLines>
+          )}
           {copy ? (
             <RevealLines as="p" className="section-copy" duration={0.7} stagger={0.08}>
               {copy}

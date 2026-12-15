@@ -58,8 +58,8 @@ export function ProgramDetailHero({
               </p>
             </div>
             <div className="program-detail-hero__actions">
-              <Button variant="solid" href="/programs" dot="start">
-                Explore Programs
+              <Button variant="solid" href="#program-detail-panel-title" dot="start">
+                View Details
               </Button>
             </div>
           </div>
@@ -80,30 +80,34 @@ export function ProgramDetailHero({
 
         <div className="program-detail-hero__info">
           {trainerName ? (
-            <div className="program-detail-meta-item">
-              <Icon src="/assets/icons/program-detail/meta-person.svg" width={16} height={16} />
-              <span>
-                <T>{trainerName}</T>
-              </span>
+            <div className="program-detail-hero__info-row">
+              <div className="program-detail-meta-item">
+                <Icon src="/assets/icons/program-detail/meta-person.svg" width={16} height={16} />
+                <span>
+                  <T>{trainerName}</T>
+                </span>
+              </div>
             </div>
           ) : null}
-          <div className="program-detail-meta-item">
-            <Icon src="/assets/icons/program-detail/meta-calendar.svg" width={16} height={16} />
-            <span>
-              <T>Dec 2nd, 2026</T>
-            </span>
-          </div>
-          <div className="program-detail-meta-item">
-            <Icon src="/assets/icons/program-detail/meta-clock.svg" width={16} height={16} />
-            <span>
-              <T>4 Pm</T>
-            </span>
-          </div>
-          <div className="program-detail-meta-item">
-            <Icon src="/assets/icons/program-detail/meta-globe.svg" width={16} height={16} />
-            <span>
-              <T>Online</T>
-            </span>
+          <div className="program-detail-hero__info-row">
+            <div className="program-detail-meta-item">
+              <Icon src="/assets/icons/program-detail/meta-calendar.svg" width={16} height={16} />
+              <span>
+                <T>Dec 2nd, 2026</T>
+              </span>
+            </div>
+            <div className="program-detail-meta-item">
+              <Icon src="/assets/icons/program-detail/meta-clock.svg" width={16} height={16} />
+              <span>
+                <T>4 Pm</T>
+              </span>
+            </div>
+            <div className="program-detail-meta-item">
+              <Icon src="/assets/icons/program-detail/meta-monitor.svg" width={16} height={16} />
+              <span>
+                <T>Online</T>
+              </span>
+            </div>
           </div>
         </div>
       </div>

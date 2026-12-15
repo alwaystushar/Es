@@ -10,7 +10,7 @@ import { Why } from "@/components/sections/Why";
 export default function HomePage() {
   return (
     <main id="main">
-      <Hero />
+      <Hero titleLines={["From learning to", "impact you can see"]} />
       <HomePrograms />
       <Impact />
       <Why />

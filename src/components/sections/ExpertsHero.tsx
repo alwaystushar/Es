@@ -24,8 +24,8 @@ export function ExpertsHero() {
             <T>Our experts combine specialist knowledge with professional practice to create learning experiences grounded in real workplace challenges.</T>
           </p>
           <div className="experts-hero__actions">
-            <Button variant="white" href="/programs">
-              Explore Programs
+            <Button variant="white" href="#trainers">
+              View Trainee
             </Button>
           </div>
         </div>

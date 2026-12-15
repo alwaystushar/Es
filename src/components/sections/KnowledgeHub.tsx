@@ -11,6 +11,7 @@ import { Eyebrow } from "@/components/ui/Eyebrow";
 import { Icon } from "@/components/ui/Icon";
 import { RevealImage } from "@/components/animation/RevealImage";
 import { RevealLines } from "@/components/animation/RevealLines";
+import { DisplayTitleLines } from "@/components/ui/DisplayTitleLines";
 import { useDocumentDirection } from "@/hooks/useDocumentDirection";
 import { useMediaQuery } from "@/hooks/useMediaQuery";
 import { MQ_PHONE } from "@/lib/breakpoints";
@@ -75,9 +76,19 @@ export function KnowledgeHub() {
         <div className="knowledge__top">
           <div className="knowledge__heading">
             <Eyebrow>Knowledge Hub</Eyebrow>
-            <RevealLines id="knowledge-title" as="h2" className="section-title">
-              Insights for better decisions and growth
-            </RevealLines>
+            {isPhone ? (
+              <DisplayTitleLines
+                as="h2"
+                id="knowledge-title"
+                className="section-title knowledge__title"
+                title="Insights for better decisions and growth"
+                lines={["Insights for better", "decisions and growth"]}
+              />
+            ) : (
+              <RevealLines id="knowledge-title" as="h2" className="section-title">
+                Insights for better decisions and growth
+              </RevealLines>
+            )}
           </div>
           {isPhone === false ? (
             <div className="knowledge__arrows">

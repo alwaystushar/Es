@@ -778,6 +778,39 @@
   overflow-wrap: break-word;
 }
 
+/* Explicit breaks in headings — desktop flows inline; phone media block below */
+.display-title-line {
+  display: inline;
+}
+
+.display-title-line + .display-title-line::before {
+  content: " ";
+}
+
+.hero__title--lines .display-title-line,
+.areas__title--lines .display-title-line,
+.journey__title--lines .display-title-line,
+.programs-catalog__title--lines .display-title-line,
+.knowledge-page-hero__title--lines .display-title-line,
+.partners-page__title--lines .display-title-line,
+.partners-page__bodies-title--lines .display-title-line,
+.why__title--lines .display-title-line,
+.org-process__title--lines .display-title-line {
+  display: block;
+}
+
+.hero__title--lines .display-title-line + .display-title-line::before,
+.areas__title--lines .display-title-line + .display-title-line::before,
+.journey__title--lines .display-title-line + .display-title-line::before,
+.programs-catalog__title--lines .display-title-line + .display-title-line::before,
+.knowledge-page-hero__title--lines .display-title-line + .display-title-line::before,
+.partners-page__title--lines .display-title-line + .display-title-line::before,
+.partners-page__bodies-title--lines .display-title-line + .display-title-line::before,
+.why__title--lines .display-title-line + .display-title-line::before,
+.org-process__title--lines .display-title-line + .display-title-line::before {
+  content: none;
+}
+
 .hero--organization .hero__title {
   width: max-content;
   max-width: 100%;
@@ -785,6 +818,7 @@
   line-height: 1.15;
 }
 
+.hero__title-line,
 .hero--organization .hero__title-line {
   display: block;
   white-space: nowrap;
@@ -2444,6 +2478,8 @@
   height: 100%;
   max-width: none;
   object-fit: contain;
+  transform-origin: 50% 50%;
+  will-change: transform;
 }
 
 .about-mission__title {
@@ -4101,6 +4137,13 @@
   max-width: 18rem;
 }
 
+.site-footer__brand-lead {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.5rem;
+}
+
 .site-footer__logo img {
   width: 4.5rem; /* 72 */
   height: auto;
@@ -4126,6 +4169,12 @@
   align-items: center;
   gap: 1.5rem;
   margin-top: 0.5rem;
+}
+
+.site-footer__certifications img {
+  display: block;
+  width: auto;
+  height: auto;
 }
 
 .site-footer__partners {
@@ -4233,28 +4282,31 @@
 
 .payment-badges {
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: flex-end;
-  gap: clamp(1rem, 2vw, 1.75rem);
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 1.5rem;
   flex: 0 1 auto;
   max-width: 100%;
   opacity: 0.6;
 }
 
+.payment-badges__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: clamp(1rem, 2vw, 1.75rem);
+}
+
+.payment-badges__row--secondary {
+  justify-content: flex-end;
+}
+
 .payment-badges img {
-  height: 2.75rem;
+  height: auto;
   width: auto;
+  max-height: 1.75rem;
   object-fit: contain;
-}
-
-.payment-badges img:nth-child(2) {
-  height: 2.375rem;
-}
-
-.payment-badges img:nth-child(3),
-.payment-badges img:nth-child(4) {
-  height: 1.375rem;
 }
 
 .site-footer__legal {
@@ -4263,6 +4315,7 @@
   color: #1b2a22;
   font-size: 0.875rem;
   line-height: 1.4;
+  width: 100%;
 }
 
 .site-footer__legal-inner {
@@ -5631,6 +5684,27 @@
     --section-spacing: 3.5rem;
   }
 
+  .display-title-line {
+    display: block;
+  }
+
+  .display-title-line + .display-title-line::before {
+    content: none;
+  }
+
+  .hero--organization .hero__title--lines .display-title-line {
+    white-space: nowrap;
+  }
+
+  .programs-catalog__title--lines .display-title-line,
+  .journey--programs .journey__title--lines .display-title-line {
+    white-space: nowrap;
+  }
+
+  .partners__title {
+    white-space: normal;
+  }
+
   /* Stop page-level sideways drag — carousels still swipe via Swiper transforms */
   html,
   body {
@@ -5778,8 +5852,14 @@
     line-height: 1.2;
   }
 
-  .hero--organization .hero__title-line {
-    white-space: normal;
+  .hero__title-line,
+  .hero--organization .hero__title-line,
+  .home-programs__title-line,
+  .why__title-line,
+  .knowledge__title-line,
+  .journey__title-line {
+    display: block;
+    white-space: nowrap;
   }
 
   .hero__body {
@@ -6161,29 +6241,38 @@
     align-items: flex-start;
   }
 
-  /* Footer mobile — brand row, then 2-col nav + contact */
+  /* Footer mobile — Figma 3186:49767 */
   .site-footer {
-    padding-block: 2.5rem 0;
+    padding-block: 2.5rem; /* 40 */
   }
 
   .site-footer > .section-container {
+    display: flex;
+    flex-direction: column;
     min-height: 0;
-    gap: 0;
+    gap: 3rem; /* 48 */
   }
 
   .site-footer__main {
     display: flex;
     flex-direction: column;
     align-items: stretch;
-    gap: 3rem;
+    gap: 3rem; /* 48 between brand and menus */
   }
 
   .site-footer__brand {
-    display: grid;
-    grid-template-columns: auto 1fr;
-    align-items: center;
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    justify-content: space-between;
     max-width: 100%;
-    gap: 1.5rem;
+    gap: 2rem; /* 32 */
+  }
+
+  .site-footer__brand-lead {
+    flex: 1 1 auto;
+    min-width: 0;
+    gap: 2rem; /* 32 logo → tagline */
   }
 
   .site-footer__logo {
@@ -6191,33 +6280,45 @@
   }
 
   .site-footer__logo img {
-    width: 3rem;
+    width: 5.25rem; /* 84 */
+    height: 5.25rem;
   }
 
   .site-footer__certifications {
-    justify-self: end;
+    flex: none;
     margin-top: 0;
-    gap: 1rem;
+    gap: 2rem; /* 32 */
+    align-items: center;
+  }
+
+  .site-footer__certifications img:first-child {
+    width: 3.441rem; /* 55 */
+    height: 4.264rem; /* 68 */
+  }
+
+  .site-footer__certifications img:last-child {
+    width: 3.625rem; /* 58 */
+    height: 3.625rem;
   }
 
   .site-footer__tagline {
-    grid-column: 1 / -1;
     min-width: 0;
-    font-size: 1.125rem;
-    line-height: 1.2;
-    max-width: none;
+    font-size: 1.25rem; /* 20 — Figma 3186:39567 */
+    line-height: 1.15;
+    max-width: 11.25rem; /* 180 */
   }
 
   .site-footer__tagline-line {
-    white-space: normal;
+    white-space: nowrap;
   }
 
   .site-footer__columns {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-columns: minmax(0, auto) minmax(0, auto);
+    justify-content: space-between;
     align-items: start;
-    justify-content: stretch;
-    gap: 1.5rem 1.25rem;
+    column-gap: 2rem;
+    row-gap: 2rem; /* 32 nav → contact */
     width: 100%;
     max-width: none;
     flex: none;
@@ -6225,76 +6326,123 @@
 
   .site-footer__nav {
     min-width: 0;
-    gap: 0.625rem;
+    gap: 0.25rem; /* 4 */
   }
 
   .site-footer__nav > a {
+    display: flex;
+    align-items: center;
+    min-height: 1.875rem; /* 30 */
     font-size: 1rem;
-    line-height: 1.5;
+    line-height: 1.5; /* 24 */
+    color: #1b2a22;
   }
 
   .site-footer__contact {
     grid-column: 1 / -1;
     min-width: 0;
-    gap: 0.375rem;
+    gap: 0.5rem; /* 8 */
   }
 
   .site-footer__contact > a {
     font-size: 1rem;
+    line-height: 1.5;
+    color: #1b2a22;
+    opacity: 0.75;
   }
 
   .site-footer__contact .socials {
-    margin-block-start: 0.75rem;
+    margin-block-start: 1rem; /* 16 after contact texts */
+  }
+
+  .socials {
+    gap: 0.5rem; /* 8 */
+  }
+
+  .socials a {
+    width: 2.875rem; /* 46 */
+    height: 2.875rem;
+    padding: 0.75rem; /* 12 */
+    border-color: rgba(15, 36, 22, 0.4);
+  }
+
+  .socials img {
+    width: 1.25rem; /* 20 */
+    height: 1.25rem;
   }
 
   .site-footer__badges {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    gap: 2.5rem;
-    margin-block-start: 3.5rem;
+    gap: 3rem; /* 48 partners → payments */
+    margin-block-start: 0;
   }
 
   .site-footer__partners {
     width: 100%;
-    justify-content: space-between;
-    align-items: center;
-    gap: 1.5rem;
+    justify-content: flex-start;
+    align-items: flex-end;
+    gap: 2.138rem; /* ~34 */
   }
 
   .license {
-    width: min(10rem, 48%);
+    width: 10.106rem; /* 162 */
+    max-width: 48%;
   }
 
   .site-footer__bptrends {
-    width: min(8.5rem, 42%);
-    padding-bottom: 0;
+    width: 8.179rem; /* 131 */
+    max-width: 40%;
+    padding-bottom: 0.658rem; /* align to Figma pb */
   }
 
   .payment-badges {
     width: 100%;
+    align-items: stretch;
+    gap: 1.5rem; /* 24 */
+  }
+
+  .payment-badges__row {
+    width: 100%;
+    justify-content: space-between;
+    gap: 0;
+  }
+
+  .payment-badges__row--secondary {
     justify-content: flex-start;
-    flex-wrap: wrap;
-    gap: 1rem 1.25rem;
+  }
+
+  .payment-badges img {
+    max-height: none;
+    height: auto;
   }
 
   .site-footer__legal {
-    margin-block-start: 2rem;
+    margin-block-start: 3rem; /* 48 */
+    border-top: 0;
   }
 
   .site-footer__legal-inner {
     flex-direction: column;
     align-items: flex-start;
-    gap: 1rem;
+    gap: 1rem; /* 16 */
     min-height: 0;
-    padding-block: 1.25rem 1.5rem;
+    padding-block: 0 0;
+  }
+
+  .site-footer__legal p,
+  .site-footer__legal nav > a {
+    color: #818f87;
+    font-size: 0.875rem; /* 14 */
+    line-height: 1.5; /* 24 */
   }
 
   .site-footer__legal nav {
     width: 100%;
-    flex-wrap: wrap;
-    justify-content: flex-start;
-    gap: 0.75rem 1.25rem;
+    flex-wrap: nowrap;
+    justify-content: space-between;
+    gap: 0.5rem;
   }
 
   .areas__footer {
@@ -6473,9 +6621,11 @@
     padding-inline: 1.15rem;
   }
 
-  /* About · Mobile · 393 — Figma 3129:86706 (desktop rules above stay put) */
+  /* About · Mobile · 393 — Figma 3186:46989 (desktop rules above stay put) */
   .about-hero {
     height: auto;
+    /* Keep copy unclipped — section-level overflow-x:clip was trimming centered titles */
+    overflow-x: visible;
   }
 
   .about-hero__pin {
@@ -6500,10 +6650,6 @@
     gap: 1.5rem;
   }
 
-  .about-hero__title-line {
-    display: inline;
-  }
-
   .about-hero__title,
   .about-foundations__title,
   .about-values__title,
@@ -6512,6 +6658,92 @@
   .programs-catalog__title {
     font-size: 2.25rem;
     line-height: 1.2;
+  }
+
+  /* Figma mobile line breaks — DisplayTitleLines only on phone */
+  .about-hero__title--lines,
+  .about-foundations__title--lines,
+  .about-values__title--lines,
+  .about-experts__title--lines,
+  .programs-catalog__title--lines,
+  .knowledge-page-hero__title--lines,
+  .partners-page__title--lines,
+  .partners-page__bodies-title--lines,
+  .why__title--lines,
+  .org-process__title--lines,
+  .areas__title--lines,
+  .hero--organization .hero__title--lines,
+  .journey__title--lines {
+    text-wrap: unset;
+  }
+
+  .hero--organization .hero__title--lines {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+  }
+
+  .knowledge-page-hero__heading {
+    width: 100%;
+    max-width: 22.375rem;
+  }
+
+  .knowledge-page-hero__title--lines {
+    width: 100%;
+    max-width: 22.375rem;
+    margin-inline: auto;
+  }
+
+  .partners-page__hero-layout {
+    align-items: center;
+    text-align: center;
+  }
+
+  .partners-page__title--lines,
+  .partners-page__bodies-title--lines {
+    width: 100%;
+    max-width: 22.375rem;
+    margin-inline: auto;
+    text-align: center;
+  }
+
+  .partners-page__bodies-title--lines {
+    text-align: start;
+    margin-inline: 0;
+  }
+
+  .why__title--lines {
+    width: 100%;
+    max-width: 22.375rem;
+    margin-inline: auto;
+  }
+
+  .org-process__intro {
+    align-items: center;
+    text-align: center;
+    max-width: 22.375rem;
+    margin-inline: auto;
+  }
+
+  .org-process__title--lines {
+    width: 100%;
+    max-width: 22.375rem;
+    margin-inline: auto;
+  }
+
+  .areas__heading .areas__title--lines {
+    width: 100%;
+    max-width: 22.375rem;
+  }
+
+  .about-hero__title--lines {
+    width: 100%;
+    text-align: center;
+  }
+
+  .about-hero__content,
+  .about-hero__copy {
+    overflow-x: visible;
   }
 
   .about-hero__body,
@@ -6580,8 +6812,10 @@
     line-height: 1.2;
   }
 
+  .hero__title-line,
   .hero--organization .hero__title-line {
-    white-space: normal;
+    display: block;
+    white-space: nowrap;
   }
 
   .hero--organization .hero__body {
@@ -6621,12 +6855,6 @@
   .about-values__title {
     max-width: 22.375rem;
     line-height: 1.2;
-  }
-
-  /* Let the heading wrap like Figma (3 lines), not forced desktop breaks */
-  .about-values__title-line {
-    display: inline;
-    white-space: normal;
   }
 
   .about-values__track {
@@ -6756,6 +6984,10 @@
     background: var(--color-white);
     padding-block: 3rem;
     overflow-x: clip;
+  }
+
+  .about-foundations__inner.section-container {
+    width: min(100% - 2rem, var(--content-width));
   }
 
   .about-foundations__inner {
@@ -7296,12 +7528,8 @@
   }
 
   .areas__title-line {
-    display: inline;
-    white-space: normal;
-  }
-
-  .areas__title-line + .areas__title-line::before {
-    content: " ";
+    display: block;
+    white-space: nowrap;
   }
 
   /* Figma 3129:72140 — cards, 12px gutters, tighter media/type */
@@ -9778,6 +10006,10 @@ a.contact-detail__value:hover {
   gap: 0.5rem 1.25rem;
 }
 
+.program-detail-hero__info-row {
+  display: contents;
+}
+
 .program-detail-meta-item {
   display: inline-flex;
   align-items: center;
@@ -10836,11 +11068,27 @@ a.contact-detail__value:hover {
     line-height: 1.5;
   }
 
+  /* Figma 3186:43004 — trainer on row 1; date / time / online on row 2 */
   .program-detail-hero__info {
     position: static;
     inset-inline-start: auto;
     bottom: auto;
-    gap: 0.75rem 1.5rem;
+    flex-direction: column;
+    flex-wrap: nowrap;
+    align-items: flex-start;
+    gap: 1rem; /* 16 */
+  }
+
+  .program-detail-hero__info-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1.25rem; /* 20 */
+  }
+
+  .program-detail-meta-item {
+    font-size: 0.875rem;
+    line-height: 1.4;
   }
 
   .faq-section__title,
@@ -12146,6 +12394,11 @@ a.contact-detail__value:hover {
   font-size: calc(100vw * 20 / 1440);
   font-weight: 400;
   line-height: 1.5;
+}
+
+.article-hero__cta {
+  align-self: flex-start;
+  border-color: var(--color-white);
 }
 
 .article-hero__meta {

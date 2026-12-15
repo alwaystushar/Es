@@ -73,6 +73,9 @@ export function ArticleDetail({ article, related }: ArticleDetailProps) {
                 <T>{article.excerpt}</T>
               </p>
             )}
+            <Button href="#article" variant="outline-light" className="article-hero__cta">
+              Read the Article
+            </Button>
             <div className="article-hero__meta">
               <p>
                 <T>Published:</T>{" "}
@@ -93,7 +96,7 @@ export function ArticleDetail({ article, related }: ArticleDetailProps) {
         </div>
       </section>
 
-      <section className="article-body" aria-label={tr(locale, "Article")}>
+      <section id="article" className="article-body" aria-label={tr(locale, "Article")}>
         <div className="section-container article-body__grid">
           <aside className="article-sidebar">
             {article.contentType ? (

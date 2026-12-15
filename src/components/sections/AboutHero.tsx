@@ -3,6 +3,7 @@
 import { useRef } from "react";
 import { aboutHero } from "@/data/about";
 import { Button } from "@/components/ui/Button";
+import { DisplayTitleLines } from "@/components/ui/DisplayTitleLines";
 import { LocalizedImage, T } from "@/i18n/locale";
 import { RevealLines } from "@/components/animation/RevealLines";
 import { useIsomorphicLayoutEffect } from "@/hooks/useIsomorphicLayoutEffect";
@@ -10,6 +11,8 @@ import { useMediaQuery } from "@/hooks/useMediaQuery";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 import { MQ_PHONE } from "@/lib/breakpoints";
 import { gsap, registerGsap, ScrollTrigger } from "@/lib/gsap";
+
+const ABOUT_HERO_MOBILE_LINES = ["Building capabilities", "for better", "performance"] as const;
 
 export function AboutHero() {
   const section = useRef<HTMLElement>(null);
@@ -166,21 +169,31 @@ export function AboutHero() {
 
         <div ref={content} className="about-hero__content">
           <div className="about-hero__copy">
-            <h1 id="about-hero-title" className="about-hero__title">
-              <span className="loc-en">
-                <span className="about-hero__title-line">Building capabilities for </span>
-                <span className="about-hero__title-line">better performance</span>
-              </span>
-              <span className="loc-ar">
-                <T>{aboutHero.title}</T>
-              </span>
-            </h1>
+            {isPhone ? (
+              <DisplayTitleLines
+                as="h1"
+                id="about-hero-title"
+                className="about-hero__title about-hero__title--lines"
+                title={aboutHero.title}
+                lines={ABOUT_HERO_MOBILE_LINES}
+              />
+            ) : (
+              <h1 id="about-hero-title" className="about-hero__title">
+                <span className="loc-en">
+                  <span className="about-hero__title-line">Building capabilities for </span>
+                  <span className="about-hero__title-line">better performance</span>
+                </span>
+                <span className="loc-ar">
+                  <T>{aboutHero.title}</T>
+                </span>
+              </h1>
+            )}
             <RevealLines as="p" className="about-hero__body" playOnMount duration={0.7} stagger={0.08}>
               {aboutHero.body}
             </RevealLines>
           </div>
           <div className="about-hero__action">
-            <Button href="/programs">Explore Programs</Button>
+            <Button href="/programs">Learn More</Button>
           </div>
         </div>
 
