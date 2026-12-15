@@ -3,6 +3,7 @@ export const navigation = [
   { label: "Training Programs", href: "/programs" },
   { label: "Webinars", href: "/seminars" },
   { label: "Services", href: "/#areas" },
+  { label: "Partners", href: "/partners" },
   { label: "Knowledge Hub", href: "/knowledge" },
   { label: "Contact Us", href: "/contact" },
 ] as const;
@@ -13,8 +14,9 @@ export const mobileNavigation = [
   { label: "Programs", href: "/programs" },
   { label: "Webinars", href: "/seminars" },
   { label: "Trainee", href: "/experts" },
-  { label: "Knowledge Hub", href: "/knowledge" },
+  { label: "Services", href: "/#areas" },
   { label: "Partners", href: "/partners" },
+  { label: "Knowledge Hub", href: "/knowledge" },
   { label: "Contact Us", href: "/contact" },
 ] as const;
 
