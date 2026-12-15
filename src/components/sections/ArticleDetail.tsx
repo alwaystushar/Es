@@ -107,43 +107,6 @@ export function ArticleDetail({ article, related }: ArticleDetailProps) {
             </p>
           ) : null}
 
-          <aside className="article-sidebar">
-            {article.contentType ? (
-              <div className="article-sidebar__block">
-                <h2 className="article-sidebar__label">
-                  <T>Content Type</T>
-                </h2>
-                <p className="article-sidebar__value">
-                  <T>{article.contentType}</T>
-                </p>
-              </div>
-            ) : null}
-            {article.topic ? (
-              <div className="article-sidebar__block">
-                <h2 className="article-sidebar__label">
-                  <T>Topic</T>
-                </h2>
-                <p className="article-sidebar__value">
-                  <T>{article.topic}</T>
-                </p>
-              </div>
-            ) : null}
-            <div className="article-sidebar__block">
-              <h2 className="article-sidebar__label">
-                <T>Published</T>
-              </h2>
-              <p className="article-sidebar__value">
-                <T>{publishedText(article)}</T>
-              </p>
-            </div>
-            <div className="article-sidebar__block">
-              <h2 className="article-sidebar__label">
-                <T>Share</T>
-              </h2>
-              <ArticleShare title={article.title} />
-            </div>
-          </aside>
-
           <article className="article-content">
             {sections.length > 0 ? (
               sections.map((section, index) => (
@@ -199,6 +162,43 @@ export function ArticleDetail({ article, related }: ArticleDetailProps) {
               </aside>
             ) : null}
           </article>
+
+          <aside className="article-sidebar">
+            {article.contentType ? (
+              <div className="article-sidebar__block">
+                <h2 className="article-sidebar__label">
+                  <T>Content Type</T>
+                </h2>
+                <p className="article-sidebar__value">
+                  <T>{article.contentType}</T>
+                </p>
+              </div>
+            ) : null}
+            {article.topic ? (
+              <div className="article-sidebar__block">
+                <h2 className="article-sidebar__label">
+                  <T>Topic</T>
+                </h2>
+                <p className="article-sidebar__value">
+                  <T>{article.topic}</T>
+                </p>
+              </div>
+            ) : null}
+            <div className="article-sidebar__block">
+              <h2 className="article-sidebar__label">
+                <T>Published</T>
+              </h2>
+              <p className="article-sidebar__value">
+                <T>{publishedText(article)}</T>
+              </p>
+            </div>
+            <div className="article-sidebar__block">
+              <h2 className="article-sidebar__label">
+                <T>Share</T>
+              </h2>
+              <ArticleShare title={article.title} />
+            </div>
+          </aside>
         </div>
       </section>
 

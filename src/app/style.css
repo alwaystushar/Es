@@ -12603,8 +12603,8 @@ a.contact-detail__value:hover {
     grid-template-columns: 1fr;
     grid-template-areas:
       "intro"
-      "sidebar"
-      "body";
+      "body"
+      "sidebar";
     gap: 2rem;
   }
 
@@ -12872,8 +12872,8 @@ a.contact-detail__value:hover {
     grid-template-columns: 1fr;
     grid-template-areas:
       "intro"
-      "sidebar"
-      "body";
+      "body"
+      "sidebar";
     gap: 2rem;
   }
 
