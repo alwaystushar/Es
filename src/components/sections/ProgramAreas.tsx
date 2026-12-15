@@ -14,7 +14,7 @@ import { useDocumentDirection } from "@/hooks/useDocumentDirection";
 import { useIsomorphicLayoutEffect } from "@/hooks/useIsomorphicLayoutEffect";
 import { useMediaQuery } from "@/hooks/useMediaQuery";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
-import { MQ_PHONE, MQ_TABLET } from "@/lib/breakpoints";
+import { MQ_TABLET } from "@/lib/breakpoints";
 import { DisplayTitleLines } from "@/components/ui/DisplayTitleLines";
 import { T, tr, useLocale } from "@/i18n/locale";
 import { gsap, registerGsap, ScrollTrigger } from "@/lib/gsap";
@@ -33,6 +33,7 @@ type ProgramAreasProps = {
   eyebrow?: string;
   title?: string;
   titleLines?: readonly string[];
+  titleLinesMobile?: readonly string[];
   copy?: string;
   areas?: readonly AreaItem[] | AreaItem[];
   ctaHref?: string;
@@ -42,6 +43,7 @@ export function ProgramAreas({
   eyebrow = "Our Services",
   title = "Build the skills to perform better",
   titleLines,
+  titleLinesMobile,
   copy = "Explore specialized learning areas designed to build skills and knowledge directly relevant to your work.",
   areas = programAreas,
   ctaHref = "/programs",
@@ -52,10 +54,12 @@ export function ProgramAreas({
   const direction = useDocumentDirection();
   const reduced = useReducedMotion();
   const isTabletDown = useMediaQuery(MQ_TABLET);
-  const isPhone = useMediaQuery(MQ_PHONE);
   const { locale } = useLocale();
   const forced = !reduced && isTabletDown === false;
   const [generation, setGeneration] = useState(0);
+  /* Narrow viewports: shorter breaks so lines don’t wrap mid-phrase like home. */
+  const activeTitleLines =
+    isTabletDown && titleLinesMobile ? titleLinesMobile : titleLines;
 
   useIsomorphicLayoutEffect(() => {
     if (!forced || generation === 0) return;
@@ -114,13 +118,13 @@ export function ProgramAreas({
         <div className="areas__heading section-intro">
           <Eyebrow>{eyebrow}</Eyebrow>
           <div className="areas__split">
-            {titleLines && isPhone ? (
+            {activeTitleLines ? (
               <DisplayTitleLines
                 as="h2"
                 id="areas-title"
                 className="section-title section-title--display areas__title areas__title--lines"
                 title={title}
-                lines={titleLines}
+                lines={activeTitleLines}
               />
             ) : (
               <RevealLines id="areas-title" as="h2" className="section-title section-title--display areas__title">

@@ -18,6 +18,7 @@ import "swiper/css";
 
 const PROGRAMS_TITLE = "Find Your Next Program";
 const PROGRAMS_MOBILE_LINES = ["Find Your Next", "Program"] as const;
+const PROGRAMS_PAGE_SIZE = 6;
 
 const subjectOptions = programSubjectAreas.map((label) => ({
   value: label,
@@ -29,6 +30,7 @@ export function ProgramsCatalog() {
   const [filter, setFilter] = useState<(typeof programFilters)[number]>("All Programs");
   const [subject, setSubject] = useState<(typeof programSubjectAreas)[number]>("All Subject Areas");
   const [query, setQuery] = useState("");
+  const [limit, setLimit] = useState(PROGRAMS_PAGE_SIZE);
   const direction = useDocumentDirection();
   const isPhone = useMediaQuery(MQ_PHONE);
 
@@ -52,6 +54,11 @@ export function ProgramsCatalog() {
     });
   }, [filter, query, subject]);
 
+  const shown = visible.slice(0, limit);
+  const canLoadMore = limit < visible.length;
+
+  const resetPaging = () => setLimit(PROGRAMS_PAGE_SIZE);
+
   const filterChips = programFilters.map((item) => (
     <button
       key={item}
@@ -59,7 +66,10 @@ export function ProgramsCatalog() {
       role="tab"
       aria-selected={filter === item}
       className={["programs-catalog__chip", filter === item ? "is-active" : ""].filter(Boolean).join(" ")}
-      onClick={() => setFilter(item)}
+      onClick={() => {
+        setFilter(item);
+        resetPaging();
+      }}
     >
       <T>{item}</T>
     </button>
@@ -95,7 +105,10 @@ export function ProgramsCatalog() {
             <input
               type="search"
               value={query}
-              onChange={(event) => setQuery(event.target.value)}
+              onChange={(event) => {
+                setQuery(event.target.value);
+                resetPaging();
+              }}
               placeholder={tr(locale, "Find your perfect course.")}
             />
           </label>
@@ -105,7 +118,10 @@ export function ProgramsCatalog() {
             placeholder="All Subject Areas"
             ariaLabel="All Subject Areas"
             className="programs-catalog__subject-select"
-            onChange={(value) => setSubject(value as (typeof programSubjectAreas)[number])}
+            onChange={(value) => {
+              setSubject(value as (typeof programSubjectAreas)[number]);
+              resetPaging();
+            }}
           />
         </div>
 
@@ -126,7 +142,10 @@ export function ProgramsCatalog() {
                     role="tab"
                     aria-selected={filter === item}
                     className={["programs-catalog__chip", filter === item ? "is-active" : ""].filter(Boolean).join(" ")}
-                    onClick={() => setFilter(item)}
+                    onClick={() => {
+                      setFilter(item);
+                      resetPaging();
+                    }}
                   >
                     <T>{item}</T>
                   </button>
@@ -141,7 +160,7 @@ export function ProgramsCatalog() {
         )}
 
         <div className="programs-catalog__grid">
-          {visible.map((program) => (
+          {shown.map((program) => (
             <ProgramListCard key={program.slug} program={program} />
           ))}
         </div>
@@ -152,9 +171,13 @@ export function ProgramsCatalog() {
           </p>
         ) : null}
 
-        <div className="programs-catalog__more">
-          <Button>Load More Programs</Button>
-        </div>
+        {canLoadMore ? (
+          <div className="programs-catalog__more">
+            <Button type="button" onClick={() => setLimit((value) => value + PROGRAMS_PAGE_SIZE)}>
+              Load More Programs
+            </Button>
+          </div>
+        ) : null}
       </div>
     </section>
   );

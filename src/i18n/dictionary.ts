@@ -274,6 +274,7 @@ export const dictionary: Record<string, string> = {
   "We collaborate with local and global specialist organizations to deliver programs informed by established expertise, methodologies and professional recognition.":
     "نتعاون مع مؤسسات متخصصة محلية وعالمية لتقديم برامج تستند إلى خبرات ومنهجيات واعتراف مهني راسخ.",
   "Our partners & accrediting bodies": "شركاؤنا وجهات الاعتماد",
+  "Our partners": "شركاؤنا",
   "BPTrends Associates": "بي بي تريندز أسوشيتس",
   "Business process management — selected program accreditation and BPT-PS certification pathway.":
     "إدارة عمليات الأعمال — اعتماد برامج مختارة ومسار شهادة BPT-PS.",

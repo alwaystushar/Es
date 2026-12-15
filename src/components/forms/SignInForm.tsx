@@ -73,7 +73,7 @@ export function SignInForm() {
                 />
               </label>
 
-              <a href="#forgot" className="signin__forgot">
+              <a href="/contact" className="signin__forgot">
                 <T>Forgot Password?</T>
               </a>
             </div>

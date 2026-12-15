@@ -110,7 +110,7 @@ export function ProgramDetailTabs({ slug, price, compareAt, expert }: ProgramDet
   const activeIndex = tabs.findIndex((tab) => tab.id === activeTab);
 
   return (
-    <div className="program-tabs-section">
+    <div className="program-tabs-section" id="program-details">
       <div className="program-tabs-nav">
         <div className="section-container">
           <div className="program-tabs-bar" role="tablist" aria-label={tr(locale, "Program sections")}>

@@ -801,6 +801,7 @@
 .why__title--lines .display-title-line,
 .org-process__title--lines .display-title-line {
   display: block;
+  white-space: nowrap;
 }
 
 .hero__title--lines .display-title-line + .display-title-line::before,

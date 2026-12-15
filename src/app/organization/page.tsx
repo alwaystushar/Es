@@ -40,6 +40,7 @@ export default function OrganizationPage() {
         eyebrow={orgAreasIntro.eyebrow}
         title={orgAreasIntro.title}
         titleLines={orgAreasIntro.titleLines}
+        titleLinesMobile={orgAreasIntro.titleLinesMobile}
         copy={orgAreasIntro.copy}
         areas={orgProgramAreas}
       />

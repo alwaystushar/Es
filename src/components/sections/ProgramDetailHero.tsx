@@ -58,7 +58,7 @@ export function ProgramDetailHero({
               </p>
             </div>
             <div className="program-detail-hero__actions">
-              <Button variant="solid" href="#program-detail-panel-title" dot="start">
+              <Button variant="solid" href="#program-details" dot="start">
                 View Details
               </Button>
             </div>

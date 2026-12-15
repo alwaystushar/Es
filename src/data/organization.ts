@@ -6,7 +6,7 @@ export const orgHero = {
   image: "/assets/images/organization/hero.webp",
   alt: "Professionals studying together on amphitheater seating",
   primaryLabel: "Request a Tailored Solution",
-  primaryHref: "#contact-enquiry",
+  primaryHref: "/contact",
   secondaryLabel: "Talk to Our Experts",
   secondaryHref: "/experts",
 } as const;
@@ -65,7 +65,8 @@ export const orgProgramAreas = [
 export const orgAreasIntro = {
   eyebrow: "Program areas",
   title: "Learning solutions built around your organization",
-  titleLines: ["Learning solutions built around", "your organization"] as const,
+  titleLines: ["Learning solutions built", "around your organization"] as const,
+  titleLinesMobile: ["Learning solutions", "built around your", "organization"] as const,
   copy: "From needs analysis to solution design and impact measurement, we tailor the approach to your organization and audience.",
 } as const;
 

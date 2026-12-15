@@ -5,10 +5,7 @@ import Marquee from "react-fast-marquee";
 import { Button } from "@/components/ui/Button";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { RevealLines } from "@/components/animation/RevealLines";
-import { DisplayTitleLines } from "@/components/ui/DisplayTitleLines";
-import { useMediaQuery } from "@/hooks/useMediaQuery";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
-import { MQ_PHONE } from "@/lib/breakpoints";
 
 const BASE = "/assets/logos/home-partners";
 
@@ -160,11 +157,10 @@ function RowTwoLogos() {
   );
 }
 
-const PARTNERS_TITLE = "Our partners & accrediting bodies";
+const PARTNERS_TITLE = "Our partners";
 
 export function Partners() {
   const reduced = useReducedMotion();
-  const isPhone = useMediaQuery(MQ_PHONE);
 
   return (
     <section className="partners" id="partners" aria-labelledby="partners-title">
@@ -172,19 +168,9 @@ export function Partners() {
         <div className="partners__top">
           <div>
             <Eyebrow>Partners</Eyebrow>
-            {isPhone ? (
-              <DisplayTitleLines
-                as="h2"
-                id="partners-title"
-                className="section-title partners__title"
-                title={PARTNERS_TITLE}
-                lines={["Our partners &", "accrediting bodies"]}
-              />
-            ) : (
-              <RevealLines id="partners-title" as="h2" className="section-title partners__title">
-                {PARTNERS_TITLE}
-              </RevealLines>
-            )}
+            <RevealLines id="partners-title" as="h2" className="section-title partners__title">
+              {PARTNERS_TITLE}
+            </RevealLines>
           </div>
           <RevealLines as="p" className="section-copy" duration={0.7} stagger={0.08}>
             We collaborate with specialist organizations to deliver programs grounded in global methodologies and standards.
@@ -223,7 +209,7 @@ export function Partners() {
       </div>
 
       <div className="section-container partners__action">
-        <Button variant="outline">
+        <Button variant="outline" href="/partners">
           Meet Our Partners
         </Button>
       </div>

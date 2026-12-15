@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import type { Swiper as SwiperInstance } from "swiper";
 import { Navigation } from "swiper/modules";
@@ -26,7 +27,7 @@ function ArticleCard({
   locale: Locale;
 }) {
   return (
-    <article className="article-card">
+    <Link href={`/knowledge/${article.slug}`} className="article-card">
       <RevealImage className="article-card__media">
         <Image
           src={article.image}
@@ -49,7 +50,7 @@ function ArticleCard({
       <span className="article-card__link">
         <T>Read Article</T>
       </span>
-    </article>
+    </Link>
   );
 }
 
@@ -134,7 +135,7 @@ export function KnowledgeHub() {
         )}
 
         <div className="knowledge__action">
-          <Button variant="outline">
+          <Button variant="outline" href="/knowledge">
             Explore the Knowledge Hub
           </Button>
         </div>

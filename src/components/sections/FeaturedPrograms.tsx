@@ -98,7 +98,7 @@ export function FeaturedPrograms() {
                       <Odometer value={program.compareAt} />
                     </span>
                   </div>
-                  <Button variant="white" dot="none">
+                  <Button variant="white" dot="none" href={`/programs/${program.slug}`}>
                     Enroll Now
                   </Button>
                 </div>
@@ -110,7 +110,7 @@ export function FeaturedPrograms() {
 
       <div className="section-container">
         <div className="programs__action">
-          <Button variant="outline">
+          <Button variant="outline" href="/programs">
             View all programs
           </Button>
         </div>

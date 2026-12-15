@@ -35,7 +35,7 @@ export function Hero({
   image = "/assets/images/hero-classroom-v2.webp",
   alt = "Learners and a facilitator working together in a classroom",
   primaryLabel = "Explore Programs",
-  primaryHref,
+  primaryHref = "/programs",
   secondaryLabel,
   secondaryHref,
   showReviews = variant === "individual",

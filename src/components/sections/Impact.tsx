@@ -98,7 +98,7 @@ export function Impact() {
               </RevealLines>
             </div>
             <div>
-              <Button variant="outline">
+              <Button variant="outline" href="/about">
                 Learn More
               </Button>
             </div>
