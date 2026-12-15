@@ -6464,10 +6464,10 @@
     padding-bottom: 0.658rem; /* align to Figma pb */
   }
 
-  /* Mobile: Visa · Apple Pay · mada · tabby, then tamara (Figma 3214:68008) */
+  /* Mobile: Visa · Apple Pay · mada, then tamara · tabby */
   .payment-badges {
     display: grid;
-    grid-template-columns: repeat(4, max-content);
+    grid-template-columns: repeat(3, max-content);
     justify-content: start;
     align-items: center;
     width: 100%;
@@ -6475,19 +6475,14 @@
     margin-inline-start: 0;
     padding-block: 0.75rem;
     row-gap: 1.5rem; /* 24 */
-    column-gap: 1.25rem; /* space between Apple Pay / mada / tabby */
+    column-gap: 1.25rem;
   }
 
-  .payment-badges__item--tabby {
-    order: unset;
-    grid-column: 4;
-    grid-row: 1;
-  }
-
+  .payment-badges__item--tabby,
   .payment-badges__item--tamara {
     order: unset;
-    grid-column: 1;
-    grid-row: 2;
+    grid-column: auto;
+    grid-row: auto;
   }
 
   .site-footer__legal {
