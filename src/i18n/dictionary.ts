@@ -11,6 +11,7 @@ export const dictionary: Record<string, string> = {
   "For Organizations": "للمؤسسات",
   "Training Programs": "البرامج التدريبية",
   Webinars: "الندوات",
+  Services: "الخدمات",
   "Knowledge Hub": "مركز المعرفة",
   Partners: "الشركاء",
   "Contact Us": "تواصل معنا",
