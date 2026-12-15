@@ -4280,33 +4280,34 @@
   height: auto;
 }
 
+/* Desktop: one row aligned with nav columns (Figma ~646px @ 729 left) */
 .payment-badges {
   display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: 1.5rem;
-  flex: 0 1 auto;
-  max-width: 100%;
-  opacity: 0.6;
-}
-
-.payment-badges__row {
-  display: flex;
-  flex-wrap: wrap;
+  flex-direction: row;
+  flex-wrap: nowrap;
   align-items: center;
-  justify-content: flex-end;
-  gap: clamp(1rem, 2vw, 1.75rem);
+  justify-content: space-between;
+  width: min(40.375rem, 100%); /* 646 — matches columns / legal nav */
+  max-width: 40.375rem;
+  flex: 0 0 auto;
+  margin-inline-start: auto;
+  padding-block: 0.75rem;
+  opacity: 0.6;
+  gap: 0;
+  min-width: 0;
 }
 
-.payment-badges__row--secondary {
-  justify-content: flex-end;
-}
-
-.payment-badges img {
-  height: auto;
-  width: auto;
-  max-height: 1.75rem;
+.payment-badges__item {
+  flex: none;
   object-fit: contain;
+}
+
+.payment-badges__item--tamara {
+  order: 4;
+}
+
+.payment-badges__item--tabby {
+  order: 5;
 }
 
 .site-footer__legal {
@@ -4327,12 +4328,16 @@
   padding-block: 1.5rem 2.5rem; /* pb 40 */
 }
 
+/* Same width + justify as payment row / nav columns */
 .site-footer__legal nav {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 2rem;
-  width: min(40.4375rem, 55%);
+  width: min(40.4375rem, 100%); /* 647 */
+  max-width: 40.4375rem;
+  flex: 0 0 auto;
+  margin-inline-start: auto;
 }
 
 .site-footer__legal nav > a,
@@ -4601,28 +4606,7 @@
     flex-basis: calc(50% - 0.5rem);
   }
 
-  .site-footer__main,
-  .site-footer__columns,
-  .site-footer__legal-inner {
-    flex-direction: column;
-    align-items: flex-start;
-  }
-
-  .site-footer__main {
-    gap: var(--space-8);
-  }
-
-  .site-footer__columns {
-    width: 100%;
-    max-width: none;
-    gap: var(--space-8);
-  }
-
-  .site-footer__legal nav {
-    width: 100%;
-    flex-wrap: wrap;
-    justify-content: flex-start;
-  }
+  /* Keep desktop footer alignment until phone MQ — do not stack here */
 
   .impact__story,
   .areas__split,
@@ -6397,25 +6381,30 @@
     padding-bottom: 0.658rem; /* align to Figma pb */
   }
 
+  /* Mobile: Visa · Apple Pay · mada · tabby, then tamara (Figma 3214:68008) */
   .payment-badges {
-    width: 100%;
-    align-items: stretch;
-    gap: 1.5rem; /* 24 */
-  }
-
-  .payment-badges__row {
-    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(4, max-content);
     justify-content: space-between;
-    gap: 0;
+    align-items: center;
+    width: 100%;
+    max-width: none;
+    margin-inline-start: 0;
+    padding-block: 0.75rem;
+    row-gap: 1.5rem; /* 24 */
+    column-gap: 0;
   }
 
-  .payment-badges__row--secondary {
-    justify-content: flex-start;
+  .payment-badges__item--tabby {
+    order: unset;
+    grid-column: 4;
+    grid-row: 1;
   }
 
-  .payment-badges img {
-    max-height: none;
-    height: auto;
+  .payment-badges__item--tamara {
+    order: unset;
+    grid-column: 1;
+    grid-row: 2;
   }
 
   .site-footer__legal {
@@ -6440,6 +6429,8 @@
 
   .site-footer__legal nav {
     width: 100%;
+    max-width: none;
+    margin-inline-start: 0;
     flex-wrap: nowrap;
     justify-content: space-between;
     gap: 0.5rem;

@@ -156,6 +156,7 @@ export const dictionary: Record<string, string> = {
   "View Details": "عرض التفاصيل",
   "View Trainee": "عرض المتدربين",
   "Read the Article": "اقرأ المقال",
+  "Payment methods": "طرق الدفع",
   "320 Total Reviews": "٣٢٠ تقييمًا",
   "Learners and a facilitator working together in a classroom": "متعلمون وميسّر يعملون معًا في قاعة تدريب",
   "A Growing Record of Impact": "سجل متنامٍ من الأثر",

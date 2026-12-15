@@ -102,16 +102,42 @@ export function Footer() {
               height={52}
             />
           </div>
-          <div className="payment-badges">
-            <div className="payment-badges__row">
-              <Icon src="/assets/images/footer/badge-visa.svg" alt="Visa" width={53} height={19} />
-              <Icon src="/assets/images/footer/badge-apple-pay.svg" alt="Apple Pay" width={54} height={22} />
-              <Icon src="/assets/images/footer/badge-mada.svg" alt="mada" width={61} height={20} />
-              <Icon src="/assets/images/footer/badge-tabby.svg" alt="tabby" width={65} height={17} />
-            </div>
-            <div className="payment-badges__row payment-badges__row--secondary">
-              <Icon src="/assets/images/footer/badge-tamara.svg" alt="tamara" width={78} height={15} />
-            </div>
+          <div className="payment-badges" aria-label={tr(locale, "Payment methods")}>
+            <Icon
+              className="payment-badges__item"
+              src="/assets/images/footer/badge-visa.svg"
+              alt="Visa"
+              width={65}
+              height={23}
+            />
+            <Icon
+              className="payment-badges__item"
+              src="/assets/images/footer/badge-apple-pay.svg"
+              alt="Apple Pay"
+              width={67}
+              height={28}
+            />
+            <Icon
+              className="payment-badges__item"
+              src="/assets/images/footer/badge-mada.svg"
+              alt="mada"
+              width={77}
+              height={25}
+            />
+            <Icon
+              className="payment-badges__item payment-badges__item--tamara"
+              src="/assets/images/footer/badge-tamara.svg"
+              alt="tamara"
+              width={97}
+              height={19}
+            />
+            <Icon
+              className="payment-badges__item payment-badges__item--tabby"
+              src="/assets/images/footer/badge-tabby.svg"
+              alt="tabby"
+              width={80}
+              height={22}
+            />
           </div>
         </div>
 
