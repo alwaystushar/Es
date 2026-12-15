@@ -77,7 +77,7 @@ export function ProgramListCard({ program, heading = "h2", ctaLabel = "View Prog
               </span>
             </div>
             <div className="program-list-card__duration">
-              <Icon src="/assets/icons/clock.svg" width={16} height={16} />
+              <Icon src="/assets/icons/clock-muted.svg" width={16} height={16} />
               <span>
                 <T>Duration</T>
               </span>

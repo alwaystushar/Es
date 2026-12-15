@@ -30,7 +30,7 @@ export function Footer() {
           <div className="site-footer__brand">
             <div className="site-footer__brand-lead">
               <Link href="/" aria-label={tr(locale, "ES Learning home")} className="site-footer__logo">
-                <Icon src="/assets/logos/logo.svg" width={84} height={84} />
+                <Icon src="/assets/logos/logo.svg" width={72} height={72} />
               </Link>
               <p className="site-footer__tagline" aria-label={tr(locale, "From learning to impact you can see")}>
                 <span className="loc-en">

@@ -77,7 +77,7 @@ export function FeaturedPrograms() {
                     </div>
                     <div className="program-meta__row">
                       <span className="program-meta__cluster">
-                        <Icon src="/assets/icons/clock.svg" width={14} height={14} />
+                        <Icon src="/assets/icons/clock-muted.svg" width={14} height={14} />
                         <T>{program.duration}</T>
                       </span>
                       <span className="review-dot" aria-hidden="true" />

@@ -115,32 +115,21 @@ export function AboutValues() {
           <div className="about-values__track">
             <Swiper
               key={direction}
-              className={["about-values-swiper", active !== null ? "is-hot" : ""].filter(Boolean).join(" ")}
+              className="about-values-swiper"
               slidesPerView="auto"
               spaceBetween={16}
               dir={direction}
               watchOverflow
+              resistanceRatio={0.65}
               onSwiper={(instance) => {
                 swiper.current = instance;
               }}
             >
-              {aboutValues.map((value, index) => {
-                const isActive = active === index;
-                return (
-                  <SwiperSlide
-                    key={value.title}
-                    className={["about-values-swiper__slide", isActive ? "is-active" : ""]
-                      .filter(Boolean)
-                      .join(" ")}
-                  >
-                    <ValueCard
-                      value={value}
-                      isActive={isActive}
-                      onToggle={() => setActive((current) => (current === index ? null : index))}
-                    />
-                  </SwiperSlide>
-                );
-              })}
+              {aboutValues.map((value) => (
+                <SwiperSlide key={value.title} className="about-values-swiper__slide">
+                  <ValueCard value={value} isActive />
+                </SwiperSlide>
+              ))}
             </Swiper>
           </div>
         ) : (

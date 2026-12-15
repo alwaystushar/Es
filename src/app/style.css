@@ -2634,17 +2634,16 @@
   padding: 1.5rem;
   border: 0.125rem solid var(--color-white);
   border-radius: 1rem;
-  background: rgba(255, 255, 255, 0.2);
-  backdrop-filter: blur(0.1875rem);
+  background: rgba(255, 255, 255, 0.85);
   outline: none;
   cursor: pointer;
   overflow: hidden;
   transition:
-    flex-basis 0.45s var(--ease-standard),
-    width 0.45s var(--ease-standard),
-    height 0.45s var(--ease-standard),
-    background-color 0.45s var(--ease-standard),
-    box-shadow 0.45s var(--ease-standard);
+    flex-basis 0.28s var(--ease-standard),
+    width 0.28s var(--ease-standard),
+    height 0.28s var(--ease-standard),
+    background-color 0.28s var(--ease-standard),
+    box-shadow 0.28s var(--ease-standard);
 }
 
 /* Figma Component 136: Hover 316×400 vs inactive 274×340 */
@@ -2672,7 +2671,7 @@
   height: 3.5rem;
   border-radius: 0.5rem;
   background: var(--color-white);
-  transition: background-color 0.45s var(--ease-standard);
+  transition: background-color 0.2s var(--ease-standard);
 }
 
 .about-values__card:hover .about-values__icon,
@@ -2685,7 +2684,7 @@
   display: block;
   flex: none;
   max-width: none;
-  transition: filter 0.45s var(--ease-standard);
+  transition: filter 0.2s var(--ease-standard);
 }
 
 .about-values__card:hover .about-values__glyph,
@@ -2712,8 +2711,8 @@
   line-height: 1.1;
   text-align: center;
   transition:
-    font-size 0.45s var(--ease-standard),
-    line-height 0.45s var(--ease-standard);
+    font-size 0.2s var(--ease-standard),
+    line-height 0.2s var(--ease-standard);
 }
 
 .about-values__card.is-active h3 {
@@ -5657,7 +5656,7 @@
 .seminar-related {
   position: relative;
   padding-block: 5rem;
-  background: #f9fcfb; /* Figma desktop seminar detail */
+  background: #f1f5f3; /* differentiated from body #f9fcfb */
   overflow: hidden;
 }
 
@@ -6348,8 +6347,8 @@
   }
 
   .site-footer__logo img {
-    width: 5.25rem; /* 84 */
-    height: 5.25rem;
+    width: 2.625rem !important; /* 42 — match header; beat Icon inline size */
+    height: 2.625rem !important;
   }
 
   .site-footer__certifications {
@@ -6940,16 +6939,14 @@
     overflow: visible;
   }
 
+  /* Fixed slide size — no height animation (layout thrash on mobile) */
   .about-values-swiper__slide,
-  .about-values-swiper .swiper-slide {
-    width: 17.125rem;
-    height: 21.25rem;
-    transition: height 0.45s var(--ease-standard);
-  }
-
+  .about-values-swiper .swiper-slide,
   .about-values-swiper__slide.is-active,
   .about-values-swiper .swiper-slide.is-active {
+    width: 17.125rem;
     height: 25rem;
+    transition: none;
   }
 
   .about-values-swiper .about-values__card {
@@ -6960,16 +6957,25 @@
     align-items: center;
     justify-content: center;
     gap: 2rem;
-    background: rgba(255, 255, 255, 0.2);
+    background: #ffffff;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
     box-shadow: none;
     list-style: none;
-    cursor: pointer;
+    cursor: default;
+    transition: none;
     -webkit-tap-highlight-color: transparent;
   }
 
   .about-values-swiper .about-values__card.is-active {
-    background: var(--color-white);
-    box-shadow: 0 0.75rem 2rem rgba(27, 42, 34, 0.06);
+    background: #ffffff;
+    box-shadow: none;
+  }
+
+  .about-values-swiper .about-values__icon,
+  .about-values-swiper .about-values__glyph,
+  .about-values-swiper .about-values__card h3 {
+    transition: none;
   }
 
   .about-values__copy {
@@ -6984,13 +6990,19 @@
     line-height: 1.1;
   }
 
-  .about-values-swiper .about-values__card p {
-    display: none;
+  .about-values-swiper .about-values__card p,
+  .about-values-swiper .about-values__card.is-active p {
+    display: block;
     font-size: 1rem;
   }
 
-  .about-values-swiper .about-values__card.is-active p {
-    display: block;
+  /* Icon always in active (green) look on phone — no hover/expand work */
+  .about-values-swiper .about-values__icon {
+    background: var(--color-primary);
+  }
+
+  .about-values-swiper .about-values__glyph {
+    filter: brightness(0) invert(1);
   }
 
   .programs-catalog__grid,
@@ -7121,33 +7133,39 @@
     line-height: 1.5;
   }
 
-  /* Mission — Figma 3129:86771 (panel 390×560; coords relative to panel) */
+  /* Mission — centered cluster (title + copy + globe) on phone */
   .about-mission {
     min-height: 0;
-    padding-block: 3.125rem;
+    padding-block: 0;
   }
 
   .about-mission__pin {
-    display: block;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1.5rem;
     position: relative;
-    height: 35rem;
+    height: 100svh;
     min-height: 35rem;
-    padding: 0;
+    padding: 2rem 1.5rem;
     overflow: hidden;
+    text-align: center;
   }
 
   .about-mission__globe {
     position: absolute;
-    top: 5.039rem;
+    top: 50%;
     left: 50%;
     z-index: 0;
-    width: 99.28%;
+    width: min(99.28%, 24rem);
     max-width: none;
-    height: 24.922rem;
+    height: auto;
+    aspect-ratio: 587 / 669;
     margin: 0;
     opacity: 0.3;
-    transform: translateX(-50%);
-    aspect-ratio: auto;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
   }
 
   .about-mission__globe img {
@@ -7162,50 +7180,50 @@
 
   .about-mission__title,
   .about-mission__pin > .about-mission__title {
-    position: absolute;
-    top: 5.039rem;
-    inset-inline-start: 2rem;
-    inset-inline-end: auto;
+    position: relative;
+    top: auto;
+    inset-inline: auto;
     z-index: 1;
-    width: auto;
-    max-width: calc(100% - 4rem);
+    width: 100%;
+    max-width: 22.375rem;
     margin: 0;
     color: var(--color-white);
     font-size: 2.25rem;
     font-weight: 400;
     line-height: 1.2;
     white-space: normal;
-    text-align: start;
+    text-align: center;
     transform: none;
   }
 
   .about-mission__body,
   .about-mission__pin > .about-mission__body {
-    position: absolute;
-    top: 25.898rem;
-    inset-inline-start: 3rem;
-    inset-inline-end: auto;
+    position: relative;
+    top: auto;
+    inset-inline: auto;
     z-index: 1;
-    width: 19.375rem;
-    max-width: calc(100% - 5rem);
+    width: min(100%, 19.375rem);
+    max-width: 19.375rem;
     margin: 0;
     color: var(--color-white);
     font-size: 1rem;
     font-weight: 300;
     line-height: 1.5;
-    text-align: start;
+    text-align: center;
     transform: none;
   }
 
   .about-mission__swap {
     display: grid;
     overflow: hidden;
+    width: 100%;
   }
 
   .about-mission__swap-item {
     grid-area: 1 / 1;
     display: block;
     width: 100%;
+    text-align: center;
   }
 
   /* Journey CTA — Figma 3129:75057 (centered cluster, globe under CTAs) */
@@ -11373,15 +11391,6 @@ a.contact-detail__value:hover {
     max-width: 100%;
   }
 
-  .article-body {
-    padding-block: 1rem 2.5rem; /* pull meta card up under hero */
-  }
-
-  .article-body__grid {
-    grid-template-columns: 1fr;
-    gap: 2.5rem; /* space between meta card and body copy */
-  }
-
   .seminars-catalog {
     padding-block: 2rem 3.5rem;
   }
@@ -11619,6 +11628,7 @@ a.contact-detail__value:hover {
   /* Related overlay cards — Figma 3129:86367 */
   .seminar-related {
     padding-block: 2.5rem;
+    background: #f1f5f3; /* keep distinct from seminar-detail-body #f9fcfb */
   }
 
   .seminar-related__header {
@@ -12620,6 +12630,17 @@ a.contact-detail__value:hover {
   gap: calc(100vw * 52 / 1440);
   align-items: start;
   justify-content: start;
+}
+
+@media (max-width: 48rem) {
+  .article-body {
+    padding-block: 0.5rem 2.5rem;
+  }
+
+  .article-body__grid {
+    grid-template-columns: 1fr;
+    gap: 3.5rem;
+  }
 }
 
 .article-sidebar {
