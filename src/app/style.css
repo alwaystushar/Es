@@ -6764,12 +6764,32 @@
     margin-inline: auto;
   }
 
-  .partners-page__hero-layout {
+  .partners-page__hero-layout,
+  .partners-page__hero-copy,
+  .partners-page__hero-heading {
     align-items: center;
     text-align: center;
   }
 
+  .partners-page__title,
   .partners-page__title--lines,
+  .partners-page__body {
+    width: 100%;
+    max-width: 22.375rem;
+    margin-inline: auto;
+    text-align: center;
+  }
+
+  .partners-page__title--lines .display-title-line {
+    text-align: center;
+  }
+
+  .partners-page__action {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+  }
+
   .partners-page__bodies-title--lines {
     width: max-content;
     max-width: 100%;
