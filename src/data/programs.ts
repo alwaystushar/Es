@@ -23,8 +23,8 @@ export const programCatalog = [
     title: "Business Process Management Professional",
     description:
       "From process management fundamentals to analysis, future-state design and actionable recommendations.",
-    image: "/assets/images/programs/cards/bpm-professional.webp",
-    alt: "Two professionals reviewing documents at a desk",
+    image: "/assets/images/programs/home-card-bpm-v2.webp",
+    alt: "Two professionals reviewing documents together",
     rating: "4.8",
     reviews: "61 Reviews",
     duration: "5 days",
@@ -38,8 +38,8 @@ export const programCatalog = [
     title: "Advanced Business Process Management",
     description:
       "Advanced tools for process analysis, complex problem-solving and consulting project management.",
-    image: "/assets/images/programs/cards/advanced-bpm.webp",
-    alt: "Professionals collaborating around a laptop in a modern office",
+    image: "/assets/images/programs/home-card-advanced-bpm-v2.webp",
+    alt: "Professional presenting against a digital analytics backdrop",
     rating: "4.8",
     reviews: "61 Reviews",
     duration: "5 days",
@@ -53,8 +53,8 @@ export const programCatalog = [
     title: "Service Innovation & Design",
     description:
       "Understand market needs and develop stronger services through prototyping and testing.",
-    image: "/assets/images/programs/cards/service-innovation.webp",
-    alt: "Facilitator presenting to a team in a bright workshop space",
+    image: "/assets/images/programs/home-card-innovation-v2.webp",
+    alt: "Professionals collaborating around a table in a bright office",
     rating: "4.8",
     reviews: "61 Reviews",
     duration: "5 days",
@@ -98,8 +98,8 @@ export const programCatalog = [
     title: "Professional Process Documentation (PDxel)",
     description:
       "A practical approach to capturing, documenting and modeling processes using BPMN 2.0 and EPC.",
-    image: "/assets/images/programs/cards/process-documentation.webp",
-    alt: "Professionals reviewing process documentation together",
+    image: "/assets/images/programs/home-card-pdxel-v2.webp",
+    alt: "Three colleagues talking and laughing in an office",
     rating: "4.8",
     reviews: "61 Reviews",
     duration: "5 days",

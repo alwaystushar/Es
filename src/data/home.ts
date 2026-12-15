@@ -11,7 +11,7 @@ export const mobileNavigation = [
   { label: "Home", href: "/" },
   { label: "About Us", href: "/about" },
   { label: "Programs", href: "/programs" },
-  { label: "Seminars", href: "/seminars" },
+  { label: "Webinars", href: "/seminars" },
   { label: "Trainee", href: "/experts" },
   { label: "Knowledge Hub", href: "/knowledge" },
   { label: "Partners", href: "/partners" },
@@ -289,7 +289,7 @@ export const footerNavSecondary = [
 export const companyLinks = [
   { label: "About Us", href: "/about" },
   { label: "Training Programs", href: "/programs" },
-  { label: "Seminars", href: "/seminars" },
+  { label: "Webinars", href: "/seminars" },
   { label: "Knowledge Hub", href: "/knowledge" },
   { label: "Contact Us", href: "/contact" },
 ] as const;

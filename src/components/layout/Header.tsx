@@ -97,6 +97,7 @@ export function Header() {
   const arabic = locale === "ar";
   const [hidden, setHidden] = useState(false);
   const [onDark, setOnDark] = useState(pathname === "/");
+  const [scrolled, setScrolled] = useState(false);
   const headerRef = useRef<HTMLElement>(null);
   const navRef = useRef<HTMLElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
@@ -125,6 +126,7 @@ export function Header() {
       if (open || y < 72) setHidden(false);
       else if (delta > 8) setHidden(true);
       else if (delta < -8) setHidden(false);
+      setScrolled(y > 8);
       const headerH = headerRef.current?.getBoundingClientRect().height || 68;
       /* Require the dark zone to cover most of the header band — a leftover hero
          edge under the probe alone was keeping white Menu over light sections. */
@@ -269,6 +271,7 @@ export function Header() {
         "site-header",
         hidden && !open ? "is-hidden" : "",
         onDark && !menuChrome ? "is-on-dark" : "",
+        scrolled ? "is-scrolled" : "",
         menuMounted ? "is-menu-active" : "",
         menuChrome ? "is-menu-open" : "",
       ]

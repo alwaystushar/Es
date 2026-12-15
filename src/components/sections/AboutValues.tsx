@@ -24,6 +24,7 @@ function ValueCard({
   isDimmed,
   onActivate,
   onDeactivate,
+  onToggle,
 }: {
   value: (typeof aboutValues)[number];
   as?: "div" | "li";
@@ -31,6 +32,7 @@ function ValueCard({
   isDimmed?: boolean;
   onActivate?: () => void;
   onDeactivate?: () => void;
+  onToggle?: () => void;
 }) {
   return (
     <Tag
@@ -44,6 +46,19 @@ function ValueCard({
       onMouseEnter={onActivate}
       onFocus={onActivate}
       onBlur={onDeactivate}
+      onClick={onToggle}
+      onKeyDown={
+        onToggle
+          ? (event) => {
+              if (event.key === "Enter" || event.key === " ") {
+                event.preventDefault();
+                onToggle();
+              }
+            }
+          : undefined
+      }
+      role={onToggle ? "button" : undefined}
+      aria-expanded={onToggle ? Boolean(isActive) : undefined}
       tabIndex={0}
     >
       <span className="about-values__icon" aria-hidden="true">
@@ -100,7 +115,7 @@ export function AboutValues() {
           <div className="about-values__track">
             <Swiper
               key={direction}
-              className="about-values-swiper"
+              className={["about-values-swiper", active !== null ? "is-hot" : ""].filter(Boolean).join(" ")}
               slidesPerView="auto"
               spaceBetween={16}
               dir={direction}
@@ -109,11 +124,23 @@ export function AboutValues() {
                 swiper.current = instance;
               }}
             >
-              {aboutValues.map((value) => (
-                <SwiperSlide key={value.title} className="about-values-swiper__slide">
-                  <ValueCard value={value} />
-                </SwiperSlide>
-              ))}
+              {aboutValues.map((value, index) => {
+                const isActive = active === index;
+                return (
+                  <SwiperSlide
+                    key={value.title}
+                    className={["about-values-swiper__slide", isActive ? "is-active" : ""]
+                      .filter(Boolean)
+                      .join(" ")}
+                  >
+                    <ValueCard
+                      value={value}
+                      isActive={isActive}
+                      onToggle={() => setActive((current) => (current === index ? null : index))}
+                    />
+                  </SwiperSlide>
+                );
+              })}
             </Swiper>
           </div>
         ) : (
