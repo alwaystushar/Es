@@ -8,6 +8,9 @@ const nextConfig: NextConfig = {
   /* Off until Next.js client RSC navigation is stable — soft Link clicks were 404ing while refresh worked. */
   cacheComponents: false,
   partialPrefetching: false,
+  experimental: {
+    agentUpgrade: "security",
+  },
   images: {
     unoptimized: true,
     qualities: [75, 90],
