@@ -25,6 +25,10 @@
 .qa/
 .cursor/
 *.pem
+public/Untitled
+public/assets/images/seminars/hero-raw.png
+scripts/missing-data-strings.txt
+scripts/missing-ui-strings.txt
 
 # debug
 npm-debug.log*
