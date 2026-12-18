@@ -4253,7 +4253,7 @@
 
 .site-footer__nav > a {
   color: #1b2a22;
-  font-size: clamp(1.0625rem, 1.35vw, 1.25rem); /* ~20 */
+  font-size: 1rem;
   font-weight: 400;
   line-height: 1.5;
   white-space: nowrap;
@@ -4273,7 +4273,7 @@
   max-width: 100%;
   color: #1b2a22;
   opacity: 0.75;
-  font-size: clamp(1.0625rem, 1.35vw, 1.25rem);
+  font-size: 1rem;
   font-weight: 400;
   line-height: 1.5;
 }
@@ -6402,7 +6402,7 @@
     display: flex;
     align-items: center;
     min-height: 1.875rem; /* 30 */
-    font-size: 1rem;
+    font-size: 0.75rem;
     line-height: 1.5; /* 24 */
     color: #1b2a22;
   }
@@ -6414,7 +6414,7 @@
   }
 
   .site-footer__contact > a {
-    font-size: 1rem;
+    font-size: 0.75rem;
     line-height: 1.5;
     color: #1b2a22;
     opacity: 0.75;
